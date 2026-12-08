@@ -115,30 +115,32 @@
         </div>
       </div>
 
-      <div class="card">
+           <div class="card">
         <div class="row-2">
           <div>
             <label>ধরন</label>
-            <select id="uType">
+            <select id="uType" onchange="updatePersonalCats()">
               <option value="inc">💵 ব্যক্তিগত আয় / লাভ</option>
-              <option value="exp">🛒 ব্যক্তিগত খরচ / সংসার</option>
+              <option value="exp">🛒 ব্যক্তিগত খরচ / ব্যয়</option>
             </select>
           </div>
+          <div>
+            <label>ক্যাটাগরি</label>
+            <select id="uCat"></select>
+          </div>
+        </div>
+        <div class="row-2">
           <div>
             <label>তারিখ</label>
             <input type="date" id="uDate" />
           </div>
-        </div>
-        <div class="row-2">
           <div>
-            <label>বিবরণ</label>
-            <input type="text" id="uNote" placeholder="যেমন: সাইট লাভ, বাজার, গাড়ি ভাড়া" />
-          </div>
-          <div>
-            <label>টাকা (৳)</label>
+            <label>টাকার পরিমাণ (৳)</label>
             <input type="number" id="uAmt" placeholder="0" />
           </div>
         </div>
+        <label>নোট / বিবরণ (ঐচ্ছিক)</label>
+        <input type="text" id="uNote" placeholder="যেমন: প্রজেক্ট ১ থেকে লাভ বা সংসার খরচ" />
         <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ ব্যক্তিগত হিসাব সেভ করুন</button>
       </div>
 
@@ -217,7 +219,7 @@
 
   </div>
 
-  <script>
+    <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
     let db = JSON.parse(localStorage.getItem('nirman_hisab_db') || 'null') || {
@@ -230,49 +232,21 @@
     document.getElementById('pDate').value = todayStr;
     document.getElementById('uDate').value = todayStr;
 
+    const uCategories = {
+      inc: ['🏗️ সাইট লাভ / বিল', '💼 বেতন / সম্মানী', '🤝 ঋণ / ধার গ্রহণ', '💰 অন্যান্য আয়'],
+      exp: ['🛒 সংসার ও বাজার', '🏍️ যাতায়াত / তেল', '🏥 চিকিৎসা / ওষুধ', '📱 মোবাইল / বিল', '🏦 কিস্তি / ঋণ পরিশোধ', '🧾 অন্যান্য খরচ']
+    };
+
+    function updatePersonalCats() {
+      const t = document.getElementById('uType').value;
+      const catEl = document.getElementById('uCat');
+      if (catEl) catEl.innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+    updatePersonalCats();
+
     function saveDB() {
       localStorage.setItem('nirman_hisab_db', JSON.stringify(db));
       renderAll();
-    }
-    function renderReport() {
-      const filter = document.getElementById('reportFilter');
-      const cur = filter.value;
-      filter.innerHTML = `<option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option><option value="personal">শুধুমাত্র ব্যক্তিগত হিসাব</option>` +
-        db.projects.map(p => `<option value="${p.id}">সাইট: ${p.name}</option>`).join('');
-      if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
-
-      const val = filter.value;
-      let rows = [], totalIn = 0, totalOut = 0;
-
-      if (val === 'all' || val === 'personal') {
-        db.uEntries.forEach(e => {
-          const isIn = e.type === 'inc';
-          if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `👤 ${e.note}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
-        });
-      }
-      if (val !== 'personal') {
-        db.pEntries.filter(e => val === 'all' || e.pid === val).forEach(e => {
-          const p = db.projects.find(x => x.id === e.pid);
-          const isIn = e.type === 'recv';
-          if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `🏗️ ${p ? p.name + ' - ' : ''}${e.cat}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
-        });
-      }
-
-      document.getElementById('reportSummaryBox').innerHTML = `
-        <div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ${totalIn.toLocaleString('bn-BD')}</div></div>
-        <div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ${totalOut.toLocaleString('bn-BD')}</div></div>
-        <div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ${(totalIn - totalOut).toLocaleString('bn-BD')}</div></div>
-      `;
-
-      document.getElementById('reportTableBody').innerHTML = rows.length ? rows.map(r => `
-        <tr style="border-bottom:1px solid #e2e8f0;">
-          <td style="padding:7px;white-space:nowrap;">${r.date}</td>
-          <td style="padding:7px;">${r.title}</td>
-          <td style="padding:7px;text-align:right;color:#16a34a;font-weight:700;">${r.inAmt ? '৳ ' + r.inAmt : '-'}</td>
-          <td style="padding:7px;text-align:right;color:#dc2626;font-weight:700;">${r.outAmt ? '৳ ' + r.outAmt : '-'}</td>
-        </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;padding:12px;color:#94a3b8;">কোনো ডাটা পাওয়া যায়নি</td></tr>';
     }
 
     function switchTab(id, btn) {
@@ -308,6 +282,20 @@
       saveDB();
     }
 
+    function editPEntry(id) {
+      const item = db.pEntries.find(e => e.id === id);
+      if (!item) return;
+      const newCat = prompt('বিবরণ / খাত পরিবর্তন করুন:', item.cat);
+      if (newCat === null) return;
+      const newAmt = prompt('টাকার পরিমাণ পরিবর্তন করুন:', item.amt);
+      if (newAmt === null || isNaN(Number(newAmt)) || Number(newAmt) <= 0) return;
+      const newDate = prompt('তারিখ পরিবর্তন করুন (YYYY-MM-DD):', item.date);
+      item.cat = newCat.trim() || item.cat;
+      item.amt = Number(newAmt);
+      if (newDate && newDate.trim()) item.date = newDate.trim();
+      saveDB();
+    }
+
     function delPEntry(id) {
       if (!confirm('এই হিসাবটি মুছে ফেলবেন?')) return;
       db.pEntries = db.pEntries.filter(e => e.id !== id);
@@ -316,13 +304,27 @@
 
     function savePersonalEntry() {
       const type = document.getElementById('uType').value;
+      const catEl = document.getElementById('uCat');
+      const cat = catEl ? catEl.value : (type === 'inc' ? 'ব্যক্তিগত আয়' : 'ব্যক্তিগত খরচ');
       const date = document.getElementById('uDate').value || todayStr;
-      const note = document.getElementById('uNote').value.trim() || (type === 'inc' ? 'ব্যক্তিগত আয়' : 'ব্যক্তিগত খরচ');
+      const note = document.getElementById('uNote').value.trim();
       const amt = Number(document.getElementById('uAmt').value);
       if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
-      db.uEntries.unshift({ id: Date.now(), type, date, note, amt });
+      db.uEntries.unshift({ id: Date.now(), type, cat, date, note, amt });
       document.getElementById('uNote').value = '';
       document.getElementById('uAmt').value = '';
+      saveDB();
+    }
+
+    function editUEntry(id) {
+      const item = db.uEntries.find(e => e.id === id);
+      if (!item) return;
+      const newNote = prompt('নোট / বিবরণ পরিবর্তন করুন:', item.note || item.cat || '');
+      if (newNote === null) return;
+      const newAmt = prompt('টাকার পরিমাণ পরিবর্তন করুন:', item.amt);
+      if (newAmt === null || isNaN(Number(newAmt)) || Number(newAmt) <= 0) return;
+      item.note = newNote.trim();
+      item.amt = Number(newAmt);
       saveDB();
     }
 
@@ -352,7 +354,11 @@
             <span class="badge ${e.type==='recv'?'bg-in':'bg-out'}">${e.type==='recv'?'জমা':'খরচ'}</span>
             <b>${e.cat}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
           </div>
-          <div><b class="${e.type==='recv'?'green':'red'}">৳ ${e.amt}</b><button class="del-btn" onclick="delPEntry(${e.id})">✕</button></div>
+          <div style="display:flex;align-items:center;">
+            <b class="${e.type==='recv'?'green':'red'}">৳ ${e.amt}</b>
+            <button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editPEntry(${e.id})">✏️</button>
+            <button class="del-btn" onclick="delPEntry(${e.id})">✕</button>
+          </div>
         </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
 
       let uInc = 0, uExp = 0;
@@ -364,10 +370,14 @@
       document.getElementById('uList').innerHTML = db.uEntries.length ? db.uEntries.map(e => `
         <div class="list-item">
           <div>
-            <span class="badge ${e.type==='inc'?'bg-in':'bg-out'}">${e.type==='inc'?'আয়':'ব্যয়'}</span>
-            <b>${e.note}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
+            <span class="badge ${e.type==='inc'?'bg-in':'bg-out'}">${e.cat || (e.type==='inc'?'আয়':'ব্যয়')}</span>
+            <b>${e.note || ''}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
           </div>
-          <div><b class="${e.type==='inc'?'green':'red'}">৳ ${e.amt}</b><button class="del-btn" onclick="delUEntry(${e.id})">✕</button></div>
+          <div style="display:flex;align-items:center;">
+            <b class="${e.type==='inc'?'green':'red'}">৳ ${e.amt}</b>
+            <button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editUEntry(${e.id})">✏️</button>
+            <button class="del-btn" onclick="delUEntry(${e.id})">✕</button>
+          </div>
         </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
 
       document.getElementById('allProjSummary').innerHTML = db.projects.map(p => {
@@ -379,20 +389,62 @@
     }
     renderAll();
 
+    function renderReport() {
+      const filter = document.getElementById('reportFilter');
+      if (!filter) return;
+      const cur = filter.value;
+      filter.innerHTML = `<option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option><option value="personal">শুধুমাত্র ব্যক্তিগত হিসাব</option>` +
+        db.projects.map(p => `<option value="${p.id}">সাইট: ${p.name}</option>`).join('');
+      if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
+
+      const val = filter.value;
+      let rows = [], totalIn = 0, totalOut = 0;
+
+      if (val === 'all' || val === 'personal') {
+        db.uEntries.forEach(e => {
+          const isIn = e.type === 'inc';
+          if (isIn) totalIn += e.amt; else totalOut += e.amt;
+          rows.push({ date: e.date, title: `👤 ${e.cat || ''} ${e.note ? '- ' + e.note : ''}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+        });
+      }
+      if (val !== 'personal') {
+        db.pEntries.filter(e => val === 'all' || e.pid === val).forEach(e => {
+          const p = db.projects.find(x => x.id === e.pid);
+          const isIn = e.type === 'recv';
+          if (isIn) totalIn += e.amt; else totalOut += e.amt;
+          rows.push({ date: e.date, title: `🏗️ ${p ? p.name + ' - ' : ''}${e.cat}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+        });
+      }
+
+      document.getElementById('reportSummaryBox').innerHTML = `
+        <div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ${totalIn.toLocaleString('bn-BD')}</div></div>
+        <div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ${totalOut.toLocaleString('bn-BD')}</div></div>
+        <div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ${(totalIn - totalOut).toLocaleString('bn-BD')}</div></div>
+      `;
+
+      document.getElementById('reportTableBody').innerHTML = rows.length ? rows.map(r => `
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:7px;white-space:nowrap;">${r.date}</td>
+          <td style="padding:7px;">${r.title}</td>
+          <td style="padding:7px;text-align:right;color:#16a34a;font-weight:700;">${r.inAmt ? '৳ ' + r.inAmt : '-'}</td>
+          <td style="padding:7px;text-align:right;color:#dc2626;font-weight:700;">${r.outAmt ? '৳ ' + r.outAmt : '-'}</td>
+        </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;padding:12px;color:#94a3b8;">কোনো ডাটা পাওয়া যায়নি</td></tr>';
+    }
+
     function exportCSV() {
       let csv = "\uFEFFCategory,Project/Note,Type,Date,Amount\n";
       db.pEntries.forEach(e => {
         const p = db.projects.find(x => x.id === e.pid);
         csv += `"Site: ${p?p.name:''}","${e.cat}","${e.type}","${e.date}",${e.amt}\n`;
       });
-      db.uEntries.forEach(e => { csv += `"Personal","${e.note}","${e.type}","${e.date}",${e.amt}\n`; });
+      db.uEntries.forEach(e => { csv += `"Personal (${e.cat || ''})","${e.note || ''}","${e.type}","${e.date}",${e.amt}\n`; });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = 'Nirman_Hisab_Report.csv';
       a.click();
     }
-  </script>
-  <script>
+
+    // === GOOGLE DRIVE AUTO-BACKUP & RESTORE ===
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -447,6 +499,7 @@
           headers: { Authorization: "Bearer " + gAccessToken, "Content-Type": `multipart/related; boundary=${b}` },
           body
         });
+        if (upRes.status === 401 && gTokenClient) { gTokenClient.requestAccessToken({ prompt: "" }); return; }
         if (!upRes.ok) throw new Error();
         const now = new Date().toLocaleString("bn-BD");
         _rawSave("g_nirman_last", now);
@@ -491,5 +544,6 @@
       else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
     }
   </script>
+
 </body>
 </html>
