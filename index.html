@@ -26,8 +26,9 @@
     input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #fff; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-primary { width: 100%; background: #ea580c; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-chip { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
     .list-item:last-child { border-bottom: none; }
     .badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
@@ -60,12 +61,11 @@
     <!-- TAB 1: PROJECT / SITE HISAB -->
     <div id="tabProject" class="tab-sec active">
       <div class="card">
-        <div style="display:flex;gap:5px;align-items:center;margin-bottom:8px;">
-          <select id="projectSelect" onchange="renderAll()" style="margin:0;font-weight:700;flex:1;"></select>
-          <button class="btn-blue" onclick="addNewProject()" style="white-space:nowrap;">+ নতুন</button>
-          <button class="del-btn" style="background:#e0f2fe;color:#0284c7;padding:8px;" onclick="editProjectName()" title="মালিকের নাম এডিট">✏️</button>
-          <button class="del-btn" style="padding:8px;" onclick="deleteProject()" title="সাইট ডিলিট">🗑️</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="margin:0;">বাড়ির মালিক / সাইট নির্বাচন</label>
+          <button type="button" class="btn-chip" onclick="openManageModal('project')">+ মালিক এডিট / যোগ</button>
         </div>
+        <select id="projectSelect" onchange="renderAll()" style="font-weight:700;"></select>
         <div class="grid-3">
           <div class="stat-box"><div class="stat-lbl">মালিক থেকে জমা</div><div id="pRecv" class="stat-val green">৳ 0</div></div>
           <div class="stat-box"><div class="stat-lbl">সাইট মোট খরচ</div><div id="pExp" class="stat-val red">৳ 0</div></div>
@@ -121,38 +121,32 @@
       <div class="card">
         <div class="row-2">
           <div>
-            <label>ধরন</label>
-            <select id="uType" onchange="updatePersonalCats()">
-              <option value="inc">💵 ব্যক্তিগত আয় / লাভ</option>
-              <option value="exp">🛒 ব্যক্তিগত খরচ / ব্যয়</option>
-            </select>
-          </div>
-          <div>
-            <label>ক্যাটাগরি</label>
-                     <div>
-            <label>ক্যাটাগরি</label>
-            <div style="display:flex;gap:4px;">
-              <select id="uCat" style="margin:0;flex:1;"></select>
-              <button type="button" class="btn-blue" style="padding:6px 8px;" onclick="addUCat()" title="নতুন ক্যাটাগরি">+</button>
-              <button type="button" class="del-btn" style="background:#e0f2fe;color:#0284c7;margin:0;padding:6px 8px;" onclick="editUCat()" title="ক্যাটাগরি এডিট">✏️</button>
-              <button type="button" class="del-btn" style="margin:0;padding:6px 8px;" onclick="delUCat()" title="ক্যাটাগরি ডিলিট">🗑️</button>
-            </div>
-          </div>
-
-          </div>
-        </div>
-        <div class="row-2">
-          <div>
             <label>তারিখ</label>
             <input type="date" id="uDate" />
+          </div>
+          <div>
+            <label>ধরন</label>
+            <select id="uType" onchange="updatePersonalCats()">
+              <option value="inc">💵 ব্যক্তিগত আয়</option>
+              <option value="exp">🛒 ব্যক্তিগত ব্যয়</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <label style="margin:0;">ক্যাটাগরি</label>
+          <button type="button" class="btn-chip" onclick="openManageModal('category')">+ ক্যাটাগরি এডিট / যোগ</button>
+        </div>
+        <select id="uCat"></select>
+        <div class="row-2">
+          <div>
+            <label>বিবরণ (ঐচ্ছিক)</label>
+            <input type="text" id="uNote" placeholder="না লিখলেও চলবে..." />
           </div>
           <div>
             <label>টাকার পরিমাণ (৳)</label>
             <input type="number" id="uAmt" placeholder="0" />
           </div>
         </div>
-        <label>নোট / বিবরণ (ঐচ্ছিক)</label>
-        <input type="text" id="uNote" placeholder="যেমন: প্রজেক্ট ১ থেকে লাভ বা সংসার খরচ" />
         <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ ব্যক্তিগত হিসাব সেভ করুন</button>
       </div>
 
@@ -182,20 +176,23 @@
         </div>
         <select id="reportFilter" class="no-print" onchange="renderReport()" style="font-weight:700;"></select>
         <div id="reportSummaryBox" class="grid-3" style="margin-bottom:10px;"></div>
-        <div style="overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:12px;">
-            <thead>
-              <tr style="background:#f1f5f9;text-align:left;border-bottom:2px solid #cbd5e1;">
-                <th style="padding:7px;">তারিখ</th>
-                <th style="padding:7px;">বিবরণ / সাইট</th>
-                <th style="padding:7px;text-align:right;">জমা/আয়</th>
-                <th style="padding:7px;text-align:right;">খরচ/ব্যয়</th>
-              </tr>
-            </thead>
-            <tbody id="reportTableBody"></tbody>
-          </table>
-        </div>
+        <div id="reportTableBox"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED MANAGE MODAL (MALIK & CATEGORY) -->
+  <div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <b id="manageTitle" style="font-size:15px;color:#0f172a;">ম্যানেজ করুন</b>
+        <button onclick="closeModal('manageModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <input type="text" id="manageNewInput" placeholder="নতুন নাম লিখুন..." style="margin:0;flex:1;" />
+        <button type="button" class="btn-blue" onclick="addManageItem()">যোগ</button>
+      </div>
+      <div id="manageListBox"></div>
     </div>
   </div>
 
@@ -248,7 +245,6 @@
     <button class="nav-btn" onclick="switchTab('tabSummary', this)">📊<span>সব প্রজেক্ট</span></button>
     <button class="nav-btn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
   </div>
-
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
@@ -258,14 +254,14 @@
       uEntries: []
     };
 
-    const todayStr = new Date().toISOString().slice(0, 10);
-    document.getElementById('pDate').value = todayStr;
-    document.getElementById('uDate').value = todayStr;
-
     let uCategories = JSON.parse(localStorage.getItem('nirman_u_cats') || 'null') || {
       inc: ['🏗️ সাইট লাভ / বিল', '💼 বেতন / সম্মানী', '🤝 ঋণ / ধার গ্রহণ', '💰 অন্যান্য আয়'],
       exp: ['🛒 সংসার ও বাজার', '🏍️ যাতায়াত / তেল', '🏥 চিকিৎসা / ওষুধ', '📱 মোবাইল / বিল', '🏦 কিস্তি / ঋণ পরিশোধ', '🧾 অন্যান্য খরচ']
     };
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('pDate').value = todayStr;
+    document.getElementById('uDate').value = todayStr;
 
     function saveUCats() {
       localStorage.setItem('nirman_u_cats', JSON.stringify(uCategories));
@@ -280,37 +276,6 @@
       if (cur && uCategories[t].includes(cur)) sel.value = cur;
     }
     updatePersonalCats();
-
-    function addUCat() {
-      const t = document.getElementById('uType').value;
-      const name = prompt(t === 'inc' ? 'নতুন আয়ের ক্যাটাগরির নাম লিখুন:' : 'নতুন খরচের ক্যাটাগরির নাম লিখুন:');
-      if (!name || !name.trim()) return;
-      uCategories[t].push(name.trim());
-      saveUCats();
-      document.getElementById('uCat').value = name.trim();
-    }
-
-    function editUCat() {
-      const t = document.getElementById('uType').value;
-      const oldName = document.getElementById('uCat').value;
-      if (!oldName) return;
-      const newName = prompt('ক্যাটাগরির নতুন নাম লিখুন:', oldName);
-      if (!newName || !newName.trim()) return;
-      const idx = uCategories[t].indexOf(oldName);
-      if (idx !== -1) uCategories[t][idx] = newName.trim();
-      db.uEntries.forEach(e => { if (e.type === t && e.cat === oldName) e.cat = newName.trim(); });
-      saveUCats();
-      saveDB();
-    }
-
-    function delUCat() {
-      const t = document.getElementById('uType').value;
-      if (uCategories[t].length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
-      const name = document.getElementById('uCat').value;
-      if (!confirm(`"${name}" ক্যাটাগরিটি মুছে ফেলবেন?`)) return;
-      uCategories[t] = uCategories[t].filter(c => c !== name);
-      saveUCats();
-    }
 
     function saveDB() {
       localStorage.setItem('nirman_hisab_db', JSON.stringify(db));
@@ -327,39 +292,100 @@
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-    function addNewProject() {
-      const name = prompt('নতুন বাড়ির মালিক বা প্রজেক্টের নাম লিখুন:');
-      if (!name || !name.trim()) return;
-      const id = 'p' + Date.now();
-      db.projects.push({ id, name: name.trim() });
-      saveDB();
-      document.getElementById('projectSelect').value = id;
-      renderAll();
-    }
-
-    function editProjectName() {
-      const pid = document.getElementById('projectSelect').value;
-      const proj = db.projects.find(p => p.id === pid);
-      if (!proj) return;
-      const newName = prompt('বাড়ির মালিক বা প্রজেক্টের নতুন নাম লিখুন:', proj.name);
-      if (!newName || !newName.trim()) return;
-      proj.name = newName.trim();
-      saveDB();
-    }
-
-    function deleteProject() {
-      if (db.projects.length <= 1) return alert('কমপক্ষে ১টি প্রজেক্ট থাকতে হবে!');
-      const pid = document.getElementById('projectSelect').value;
-      const hasEntries = db.pEntries.some(e => e.pid === pid);
-      if (hasEntries) {
-        return alert('⚠️ এই মালিকের নামে ইতিমধ্যে হিসাব এন্ট্রি করা আছে! হিসাব থাকা অবস্থায় প্রজেক্ট ডিলিট করা যাবে না—শুধু নাম এডিট (✏️) করতে পারবেন।');
+    let _manageMode = 'project';
+    function openManageModal(mode) {
+      _manageMode = mode;
+      document.getElementById('manageNewInput').value = '';
+      if (mode === 'project') {
+        document.getElementById('manageTitle').innerText = 'বাড়ির মালিক / সাইট ম্যানেজ করুন';
+      } else {
+        const t = document.getElementById('uType').value;
+        document.getElementById('manageTitle').innerText = (t === 'inc' ? 'আয়-এর ক্যাটাগরি ম্যানেজ করুন' : 'ব্যয়-এর ক্যাটাগরি ম্যানেজ করুন');
       }
-      const proj = db.projects.find(p => p.id === pid);
-      if (!confirm(`"${proj.name}" প্রজেক্টটি মুছে ফেলবেন?`)) return;
-      db.projects = db.projects.filter(p => p.id !== pid);
-      saveDB();
+      renderManageList();
+      openModal('manageModal');
     }
 
+    function renderManageList() {
+      const box = document.getElementById('manageListBox');
+      if (_manageMode === 'project') {
+        box.innerHTML = db.projects.map(p =>
+          '<div class="list-item"><b style="font-size:13px;">' + p.name + '</b>' +
+          '<div><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editManageItem(\'' + p.id + '\')">Edit</button>' +
+          '<button class="del-btn" onclick="delManageItem(\'' + p.id + '\')">Del</button></div></div>'
+        ).join('');
+      } else {
+        const t = document.getElementById('uType').value;
+        box.innerHTML = uCategories[t].map((c, idx) =>
+          '<div class="list-item"><b style="font-size:13px;">' + c + '</b>' +
+          '<div><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editManageItem(' + idx + ')">Edit</button>' +
+          '<button class="del-btn" onclick="delManageItem(' + idx + ')">Del</button></div></div>'
+        ).join('');
+      }
+    }
+
+    function addManageItem() {
+      const val = document.getElementById('manageNewInput').value.trim();
+      if (!val) return alert('নাম লিখুন!');
+      if (_manageMode === 'project') {
+        const id = 'p' + Date.now();
+        db.projects.push({ id, name: val });
+        saveDB();
+        document.getElementById('projectSelect').value = id;
+        renderAll();
+      } else {
+        const t = document.getElementById('uType').value;
+        if (!uCategories[t].includes(val)) uCategories[t].push(val);
+        saveUCats();
+        document.getElementById('uCat').value = val;
+      }
+      document.getElementById('manageNewInput').value = '';
+      renderManageList();
+    }
+
+    function editManageItem(key) {
+      if (_manageMode === 'project') {
+        const proj = db.projects.find(p => p.id === key);
+        if (!proj) return;
+        const n = prompt('নতুন নাম লিখুন:', proj.name);
+        if (!n || !n.trim()) return;
+        proj.name = n.trim();
+        saveDB();
+      } else {
+        const t = document.getElementById('uType').value;
+        const oldName = uCategories[t][key];
+        const n = prompt('ক্যাটাগরির নতুন নাম লিখুন:', oldName);
+        if (!n || !n.trim()) return;
+        uCategories[t][key] = n.trim();
+        db.uEntries.forEach(e => { if (e.type === t && e.cat === oldName) e.cat = n.trim(); });
+        saveUCats();
+        saveDB();
+      }
+      renderManageList();
+    }
+
+    function delManageItem(key) {
+      if (_manageMode === 'project') {
+        if (db.projects.length <= 1) return alert('কমপক্ষে ১টি প্রজেক্ট থাকতে হবে!');
+        if (db.pEntries.some(e => e.pid === key)) {
+          return alert('⚠️ এই মালিকের নামে হিসাব এন্ট্রি করা আছে! ডাটা থাকা অবস্থায় ডিলিট করা যাবে না—শুধু Edit করতে পারবেন।');
+        }
+        if (!confirm('মুছে ফেলবেন?')) return;
+        db.projects = db.projects.filter(p => p.id !== key);
+        saveDB();
+      } else {
+        const t = document.getElementById('uType').value;
+        if (uCategories[t].length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
+        const catName = uCategories[t][key];
+        if (db.uEntries.some(e => e.type === t && e.cat === catName)) {
+          return alert('⚠️ এই ক্যাটাগরিতে হিসাব এন্ট্রি করা আছে! ডাটা থাকা অবস্থায় ডিলিট করা যাবে না—শুধু Edit করতে পারবেন।');
+        }
+        if (!confirm('মুছে ফেলবেন?')) return;
+        uCategories[t].splice(key, 1);
+        saveUCats();
+      }
+      renderManageList();
+    }
 
     function saveProjectEntry() {
       const pid = document.getElementById('projectSelect').value;
@@ -398,13 +424,12 @@
       db.uEntries = db.uEntries.filter(e => e.id !== id);
       saveDB();
     }
-
     function editPEntry(id) {
       const item = db.pEntries.find(e => e.id === id);
       if (!item) return;
       document.getElementById('editMode').value = 'project';
       document.getElementById('editId').value = id;
-      document.getElementById('editType').innerHTML = `<option value="recv">💰 মালিক থেকে টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>`;
+      document.getElementById('editType').innerHTML = '<option value="recv">💰 মালিক থেকে টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>';
       document.getElementById('editType').value = item.type;
       document.getElementById('editDate').value = item.date;
       document.getElementById('editTitle').value = item.cat;
@@ -417,7 +442,7 @@
       if (!item) return;
       document.getElementById('editMode').value = 'personal';
       document.getElementById('editId').value = id;
-      document.getElementById('editType').innerHTML = `<option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত খরচ</option>`;
+      document.getElementById('editType').innerHTML = '<option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত খরচ</option>';
       document.getElementById('editType').value = item.type;
       document.getElementById('editDate').value = item.date;
       document.getElementById('editTitle').value = item.note || item.cat || '';
@@ -448,7 +473,7 @@
     function renderAll() {
       const sel = document.getElementById('projectSelect');
       const curVal = sel.value;
-      sel.innerHTML = db.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      sel.innerHTML = db.projects.map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('');
       if (curVal && db.projects.some(p => p.id === curVal)) sel.value = curVal;
 
       const activePid = sel.value;
@@ -513,21 +538,17 @@
         '<div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ' + totalOut.toLocaleString('bn-BD') + '</div></div>' +
         '<div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ' + (totalIn - totalOut).toLocaleString('bn-BD') + '</div></div>';
 
-      const tbody = document.getElementById('reportTableBody');
-      tbody.innerHTML = '';
+      const box = document.getElementById('reportTableBox');
       if (!rows.length) {
-        tbody.innerHTML = '<tr style="text-align:center;color:#94a3b8;"><td colspan="4" style="padding:12px;">কোনো ডাটা পাওয়া যায়নি</td></tr>';
-      } else {
-        rows.forEach(r => {
-          const tr = document.createElement('tr');
-          tr.style.borderBottom = '1px solid #e2e8f0';
-          tr.innerHTML = '<td style="padding:7px;white-space:nowrap;">' + r.date + '</td>' +
-            '<td style="padding:7px;">' + r.title + '</td>' +
-            '<td style="padding:7px;text-align:right;color:#16a34a;font-weight:700;">' + (r.inAmt ? '৳ ' + r.inAmt : '-') + '</td>' +
-            '<td style="padding:7px;text-align:right;color:#dc2626;font-weight:700;">' + (r.outAmt ? '৳ ' + r.outAmt : '-') + '</td>';
-          tbody.appendChild(tr);
-        });
+        box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">কোনো ডাটা পাওয়া যায়নি</div>';
+        return;
       }
+      let html = '<div style="display:flex;justify-content:space-between;background:#f1f5f9;padding:7px;font-weight:800;font-size:12px;border-bottom:2px solid #cbd5e1;"><span>তারিখ ও বিবরণ</span><span>জমা / খরচ</span></div>';
+      rows.forEach(r => {
+        html += '<div class="list-item"><div><b>' + r.title + '</b><div style="font-size:11px;color:#64748b;">' + r.date + '</div></div>' +
+          (r.inAmt ? '<b class="green">+ ৳' + r.inAmt + '</b>' : '<b class="red">- ৳' + r.outAmt + '</b>') + '</div>';
+      });
+      box.innerHTML = html;
     }
 
     function exportCSV() {
@@ -583,7 +604,7 @@
       const st = document.getElementById("gDriveStatus");
       try {
         if (st) st.innerText = "⏳ Google Drive-এ ব্যাকআপ হচ্ছে...";
-        const content = localStorage.getItem("nirman_hisab_db") || "{}";
+        const content = JSON.stringify({ db, uCategories });
         const sRes = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
         if (sRes.status === 401 && gTokenClient) { gTokenClient.requestAccessToken({ prompt: "" }); return; }
         const sJson = await sRes.json();
@@ -620,8 +641,10 @@
         const file = sJson.files && sJson.files[0];
         if (!file) return alert("❌ কোনো ব্যাকআপ পাওয়া যায়নি!");
         const dlRes = await fetch(`${G_API_FILES}/${file.id}?alt=media`, { headers: { Authorization: "Bearer " + gAccessToken } });
-        const txt = await dlRes.text();
-        _rawSave("nirman_hisab_db", txt);
+        const parsed = await dlRes.json();
+        if (parsed.db) _rawSave("nirman_hisab_db", JSON.stringify(parsed.db));
+        else _rawSave("nirman_hisab_db", JSON.stringify(parsed));
+        if (parsed.uCategories) _rawSave("nirman_u_cats", JSON.stringify(parsed.uCategories));
         alert("✅ সব হিসাব রিস্টোর হয়েছে!");
         location.reload();
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে।"); }
@@ -630,7 +653,7 @@
     let _t = null;
     localStorage.setItem = function(k, v) {
       _rawSave(k, v);
-      if (k === "nirman_hisab_db" && localStorage.getItem("g_nirman_linked") === "1" && navigator.onLine) {
+      if ((k === "nirman_hisab_db" || k === "nirman_u_cats") && localStorage.getItem("g_nirman_linked") === "1" && navigator.onLine) {
         clearTimeout(_t); _t = setTimeout(() => executeDriveUpload(false), 5000);
       }
     };
