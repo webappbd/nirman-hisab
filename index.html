@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nirman Hisab - নির্মাণ ও কন্ট্রাক্টর হিসাব</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#ea580c" />
+  <script src="https://google.com" async defer></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 135px; }
+    header { background: linear-gradient(135deg, #c2410c, #ea580c); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .hdr-top { display: flex; justify-content: space-between; align-items: center; }
+    .hdr-title { font-size: 18px; font-weight: 800; }
+    .hdr-sub { font-size: 11px; opacity: 0.9; }
+    .btn-sm { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .container { max-width: 540px; margin: 0 auto; padding: 12px; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat-box { background: #f8fafc; padding: 10px 6px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .stat-lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+    .stat-val { font-size: 14px; font-weight: 800; margin-top: 3px; }
+    .green { color: #16a34a; } .red { color: #dc2626; } .orange { color: #ea580c; } .blue { color: #0284c7; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #fff; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary { width: 100%; background: #ea580c; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .list-item:last-child { border-bottom: none; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
+    .bg-in { background: #dcfce7; color: #166534; } .bg-out { background: #fee2e2; color: #991b1b; }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 6px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 1000; padding: 6px 0; }
+    .nav-btn { background: none; border: none; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-btn.active { color: #ea580c; }
+    .tab-sec { display: none; } .tab-sec.active { display: block; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-top">
+      <div>
+        <div class="hdr-title">🏗️ নির্মাণ হিসাব (Nirman Hisab)</div>
+        <div class="hdr-sub">কন্ট্রাক্টর প্রজেক্ট ও ব্যক্তিগত আয়-ব্যয়</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-sm" onclick="exportCSV()">📊 Excel</button>
+        <button class="btn-sm" onclick="openModal('backupModal')">⚙ ব্যাকআপ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- TAB 1: PROJECT / SITE HISAB -->
+    <div id="tabProject" class="tab-sec active">
+      <div class="card">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+          <select id="projectSelect" onchange="renderAll()" style="margin:0;font-weight:700;"></select>
+          <button class="btn-blue" onclick="addNewProject()" style="white-space:nowrap;">+ নতুন সাইট</button>
+        </div>
+        <div class="grid-3">
+          <div class="stat-box"><div class="stat-lbl">মালিক থেকে জমা</div><div id="pRecv" class="stat-val green">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">সাইট মোট খরচ</div><div id="pExp" class="stat-val red">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">হাতে আছে / পাওনা</div><div id="pBal" class="stat-val orange">৳ 0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:14px;margin-bottom:10px;color:#c2410c;">➕ প্রজেক্ট / সাইট এন্ট্রি</div>
+        <div class="row-2">
+          <div>
+            <label>ধরন</label>
+            <select id="pType">
+              <option value="recv">💰 মালিক থেকে টাকা জমা</option>
+              <option value="exp">🧱 সাইট খরচ (রড/সিমেন্ট/লেবার)</option>
+            </select>
+          </div>
+          <div>
+            <label>তারিখ</label>
+            <input type="date" id="pDate" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>খাত / বিবরণ</label>
+            <input type="text" id="pCat" placeholder="যেমন: রড, সিমেন্ট, মিস্ত্রি বিল" />
+          </div>
+          <div>
+            <label>টাকার পরিমাণ (৳)</label>
+            <input type="number" id="pAmt" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="saveProjectEntry()">✅ সাইট হিসাব সেভ করুন</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📋 এই সাইটের লেনদেন তালিকা</div>
+        <div id="pList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PERSONAL INCOME/EXPENSE -->
+    <div id="tabPersonal" class="tab-sec">
+      <div class="card">
+        <div style="font-weight:800;font-size:14px;margin-bottom:8px;color:#0284c7;">👤 কন্ট্রাক্টরের ব্যক্তিগত হিসাব</div>
+        <div class="grid-3">
+          <div class="stat-box"><div class="stat-lbl">ব্যক্তিগত আয়</div><div id="uInc" class="stat-val green">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">ব্যক্তিগত ব্যয়</div><div id="uExp" class="stat-val red">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div id="uBal" class="stat-val blue">৳ 0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-2">
+          <div>
+            <label>ধরন</label>
+            <select id="uType">
+              <option value="inc">💵 ব্যক্তিগত আয় / লাভ</option>
+              <option value="exp">🛒 ব্যক্তিগত খরচ / সংসার</option>
+            </select>
+          </div>
+          <div>
+            <label>তারিখ</label>
+            <input type="date" id="uDate" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>বিবরণ</label>
+            <input type="text" id="uNote" placeholder="যেমন: সাইট লাভ, বাজার, গাড়ি ভাড়া" />
+          </div>
+          <div>
+            <label>টাকা (৳)</label>
+            <input type="number" id="uAmt" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ ব্যক্তিগত হিসাব সেভ করুন</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📋 ব্যক্তিগত লেনদেন তালিকা</div>
+        <div id="uList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ALL PROJECTS SUMMARY -->
+    <div id="tabSummary" class="tab-sec">
+      <div class="card">
+        <div style="font-weight:800;font-size:14px;margin-bottom:10px;color:#166534;">📊 সব প্রজেক্টের একনজরে রিপোর্ট</div>
+        <div id="allProjSummary"></div>
+      </div>
+    </div>
+  </div>
+  <!-- BACKUP MODAL -->
+  <div id="backupModal" class="modal" onclick="if(event.target===this)closeModal('backupModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:15px;">☁️ ডাটা ব্যাকআপ ও শেয়ার</b>
+        <button onclick="closeModal('backupModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:800;">✕</button>
+      </div>
+      <div id="gDriveCard" style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-weight:800;font-size:13px;color:#166534;margin-bottom:4px;">Google Drive অটো-ব্যাকআপ</div>
+        <div id="gDriveStatus" style="font-size:11px;color:#15803d;margin-bottom:8px;">এখনো Google Drive যুক্ত করা হয়নি</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-green" onclick="connectAndBackupDrive(true)">🔄 এখনই ব্যাকআপ নিন</button>
+          <button class="btn-blue" onclick="restoreFromGoogleDrive()">📥 Drive থেকে রিস্টোর</button>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #86efac;">
+          <button onclick="shareNirmanApp()" style="background:#059669;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">📤 কন্ট্রাক্টর বন্ধুদের শেয়ার করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('tabProject', this)">🏗️<span>সাইট হিসাব</span></button>
+    <button class="nav-btn" onclick="switchTab('tabPersonal', this)">👤<span>ব্যক্তিগত</span></button>
+    <button class="nav-btn" onclick="switchTab('tabSummary', this)">📊<span>সব প্রজেক্ট</span></button>
+    <button class="nav-btn" onclick="openModal('backupModal')">☁️<span>ব্যাকআপ</span></button>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+    let db = JSON.parse(localStorage.getItem('nirman_hisab_db') || 'null') || {
+      projects: [{ id: 'p1', name: 'প্রজেক্ট ১ (বাড়ির মালিক)' }],
+      pEntries: [],
+      uEntries: []
+    };
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    document.getElementById('pDate').value = todayStr;
+    document.getElementById('uDate').value = todayStr;
+
+    function saveDB() {
+      localStorage.setItem('nirman_hisab_db', JSON.stringify(db));
+      renderAll();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-sec').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function addNewProject() {
+      const name = prompt('নতুন বাড়ির মালিক বা প্রজেক্টের নাম লিখুন:');
+      if (!name || !name.trim()) return;
+      const id = 'p' + Date.now();
+      db.projects.push({ id, name: name.trim() });
+      saveDB();
+      document.getElementById('projectSelect').value = id;
+      renderAll();
+    }
+
+    function saveProjectEntry() {
+      const pid = document.getElementById('projectSelect').value;
+      const type = document.getElementById('pType').value;
+      const date = document.getElementById('pDate').value || todayStr;
+      const cat = document.getElementById('pCat').value.trim() || (type === 'recv' ? 'মালিকের জমা' : 'নির্মাণ খরচ');
+      const amt = Number(document.getElementById('pAmt').value);
+      if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
+      db.pEntries.unshift({ id: Date.now(), pid, type, date, cat, amt });
+      document.getElementById('pCat').value = '';
+      document.getElementById('pAmt').value = '';
+      saveDB();
+    }
+
+    function delPEntry(id) {
+      if (!confirm('এই হিসাবটি মুছে ফেলবেন?')) return;
+      db.pEntries = db.pEntries.filter(e => e.id !== id);
+      saveDB();
+    }
+
+    function savePersonalEntry() {
+      const type = document.getElementById('uType').value;
+      const date = document.getElementById('uDate').value || todayStr;
+      const note = document.getElementById('uNote').value.trim() || (type === 'inc' ? 'ব্যক্তিগত আয়' : 'ব্যক্তিগত খরচ');
+      const amt = Number(document.getElementById('uAmt').value);
+      if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
+      db.uEntries.unshift({ id: Date.now(), type, date, note, amt });
+      document.getElementById('uNote').value = '';
+      document.getElementById('uAmt').value = '';
+      saveDB();
+    }
+
+    function delUEntry(id) {
+      if (!confirm('মুছে ফেলবেন?')) return;
+      db.uEntries = db.uEntries.filter(e => e.id !== id);
+      saveDB();
+    }
+
+    function renderAll() {
+      const sel = document.getElementById('projectSelect');
+      const curVal = sel.value;
+      sel.innerHTML = db.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      if (curVal && db.projects.some(p => p.id === curVal)) sel.value = curVal;
+
+      const activePid = sel.value;
+      const pList = db.pEntries.filter(e => e.pid === activePid);
+      let recv = 0, exp = 0;
+      pList.forEach(e => { if (e.type === 'recv') recv += e.amt; else exp += e.amt; });
+      document.getElementById('pRecv').innerText = '৳ ' + recv.toLocaleString('bn-BD');
+      document.getElementById('pExp').innerText = '৳ ' + exp.toLocaleString('bn-BD');
+      document.getElementById('pBal').innerText = '৳ ' + (recv - exp).toLocaleString('bn-BD');
+
+      document.getElementById('pList').innerHTML = pList.length ? pList.map(e => `
+        <div class="list-item">
+          <div>
+            <span class="badge ${e.type==='recv'?'bg-in':'bg-out'}">${e.type==='recv'?'জমা':'খরচ'}</span>
+            <b>${e.cat}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
+          </div>
+          <div><b class="${e.type==='recv'?'green':'red'}">৳ ${e.amt}</b><button class="del-btn" onclick="delPEntry(${e.id})">✕</button></div>
+        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+
+      let uInc = 0, uExp = 0;
+      db.uEntries.forEach(e => { if (e.type === 'inc') uInc += e.amt; else uExp += e.amt; });
+      document.getElementById('uInc').innerText = '৳ ' + uInc.toLocaleString('bn-BD');
+      document.getElementById('uExp').innerText = '৳ ' + uExp.toLocaleString('bn-BD');
+      document.getElementById('uBal').innerText = '৳ ' + (uInc - uExp).toLocaleString('bn-BD');
+
+      document.getElementById('uList').innerHTML = db.uEntries.length ? db.uEntries.map(e => `
+        <div class="list-item">
+          <div>
+            <span class="badge ${e.type==='inc'?'bg-in':'bg-out'}">${e.type==='inc'?'আয়':'ব্যয়'}</span>
+            <b>${e.note}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
+          </div>
+          <div><b class="${e.type==='inc'?'green':'red'}">৳ ${e.amt}</b><button class="del-btn" onclick="delUEntry(${e.id})">✕</button></div>
+        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+
+      document.getElementById('allProjSummary').innerHTML = db.projects.map(p => {
+        const list = db.pEntries.filter(e => e.pid === p.id);
+        const r = list.filter(e => e.type === 'recv').reduce((a, b) => a + b.amt, 0);
+        const x = list.filter(e => e.type === 'exp').reduce((a, b) => a + b.amt, 0);
+        return `<div class="list-item"><div><b>${p.name}</b><div style="font-size:11px;color:#64748b">জমা: ৳${r} | খরচ: ৳${x}</div></div><b class="${r-x>=0?'green':'red'}">৳ ${r-x}</b></div>`;
+      }).join('');
+    }
+    renderAll();
+
+    function exportCSV() {
+      let csv = "\uFEFFCategory,Project/Note,Type,Date,Amount\n";
+      db.pEntries.forEach(e => {
+        const p = db.projects.find(x => x.id === e.pid);
+        csv += `"Site: ${p?p.name:''}","${e.cat}","${e.type}","${e.date}",${e.amt}\n`;
+      });
+      db.uEntries.forEach(e => { csv += `"Personal","${e.note}","${e.type}","${e.date}",${e.amt}\n`; });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Nirman_Hisab_Report.csv';
+      a.click();
+    }
+  </script>
+  <script>
+    const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
+    const G_HOST = ["https://www", "googleapis", "com"].join(".");
+    const G_SCOPE = G_HOST + "/auth/drive.appdata";
+    const G_API_FILES = G_HOST + "/drive/v3/files";
+    const G_API_UPLOAD = G_HOST + "/upload/drive/v3/files";
+    let gTokenClient = null;
+    let gAccessToken = localStorage.getItem("g_nirman_token") || "";
+    const _rawSave = localStorage.setItem.bind(localStorage);
+
+    function initDriveAuth() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) { setTimeout(initDriveAuth, 800); return; }
+      gTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: G_CLIENT_ID,
+        scope: G_SCOPE,
+        callback: (resp) => {
+          if (resp && resp.access_token) {
+            gAccessToken = resp.access_token;
+            _rawSave("g_nirman_token", gAccessToken);
+            _rawSave("g_nirman_linked", "1");
+            if (window._pRestore) { window._pRestore = false; executeDriveRestore(); }
+            else executeDriveUpload(window._mBackup || false);
+          }
+        }
+      });
+      const last = localStorage.getItem("g_nirman_last");
+      if (last) document.getElementById("gDriveStatus").innerText = "✅ শেষ ব্যাকআপ: " + last;
+    }
+    initDriveAuth();
+
+    function connectAndBackupDrive(isManual) {
+      if (!navigator.onLine) return alert("ইন্টারনেট সংযোগ চালু করুন!");
+      window._mBackup = isManual; window._pRestore = false;
+      if (gAccessToken && localStorage.getItem("g_nirman_linked") === "1") { executeDriveUpload(isManual); return; }
+      if (gTokenClient) gTokenClient.requestAccessToken({ prompt: localStorage.getItem("g_nirman_linked") === "1" ? "" : "consent" });
+    }
+
+    async function executeDriveUpload(isManual) {
+      const st = document.getElementById("gDriveStatus");
+      try {
+        if (st) st.innerText = "⏳ Google Drive-এ ব্যাকআপ হচ্ছে...";
+        const content = localStorage.getItem("nirman_hisab_db") || "{}";
+        const sRes = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
+        if (sRes.status === 401 && gTokenClient) { gTokenClient.requestAccessToken({ prompt: "" }); return; }
+        const sJson = await sRes.json();
+        const file = sJson.files && sJson.files[0];
+        const meta = { name: "nirman_hisab_backup.json" };
+        if (!file) meta.parents = ["appDataFolder"];
+        const b = "-------314159265358979323846";
+        const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${b}--`;
+        const upRes = await fetch(file ? `${G_API_UPLOAD}/${file.id}?uploadType=multipart` : `${G_API_UPLOAD}?uploadType=multipart`, {
+          method: file ? "PATCH" : "POST",
+          headers: { Authorization: "Bearer " + gAccessToken, "Content-Type": `multipart/related; boundary=${b}` },
+          body
+        });
+        if (!upRes.ok) throw new Error();
+        const now = new Date().toLocaleString("bn-BD");
+        _rawSave("g_nirman_last", now);
+        if (st) st.innerText = "✅ শেষ ব্যাকআপ: " + now;
+        if (isManual) alert("✅ সব নির্মাণ হিসাব Google Drive-এ ব্যাকআপ হয়েছে!");
+      } catch (e) { if (st) st.innerText = "❌ ব্যাকআপ ব্যর্থ হয়েছে"; }
+    }
+
+    function restoreFromGoogleDrive() {
+      if (!navigator.onLine) return alert("ইন্টারনেট সংযোগ চালু করুন!");
+      if (!confirm("Google Drive থেকে আগের ব্যাকআপ রিস্টোর করবেন?")) return;
+      window._pRestore = true;
+      if (gTokenClient) gTokenClient.requestAccessToken({ prompt: "select_account" });
+    }
+
+    async function executeDriveRestore() {
+      try {
+        const sRes = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
+        const sJson = await sRes.json();
+        const file = sJson.files && sJson.files[0];
+        if (!file) return alert("❌ কোনো ব্যাকআপ পাওয়া যায়নি!");
+        const dlRes = await fetch(`${G_API_FILES}/${file.id}?alt=media`, { headers: { Authorization: "Bearer " + gAccessToken } });
+        const txt = await dlRes.text();
+        _rawSave("nirman_hisab_db", txt);
+        alert("✅ সব হিসাব রিস্টোর হয়েছে!");
+        location.reload();
+      } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে।"); }
+    }
+
+    let _t = null;
+    localStorage.setItem = function(k, v) {
+      _rawSave(k, v);
+      if (k === "nirman_hisab_db" && localStorage.getItem("g_nirman_linked") === "1" && navigator.onLine) {
+        clearTimeout(_t); _t = setTimeout(() => executeDriveUpload(false), 5000);
+      }
+    };
+
+    function shareNirmanApp() {
+      const url = window.location.origin + window.location.pathname;
+      const msg = "🏗️ কন্ট্রাক্টরদের জন্য দারুণ ফ্রি অ্যাপ! বাড়ির মালিকের টাকা জমা, সাইট খরচ ও ব্যক্তিগত আয়-ব্যয়ের হিসাব রাখুন Nirman Hisab অ্যাপে:\n" + url;
+      if (navigator.share) navigator.share({ title: "Nirman Hisab", text: msg }).catch(()=>{});
+      else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
+    }
+  </script>
+</body>
+</html>
