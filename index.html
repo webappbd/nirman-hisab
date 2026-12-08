@@ -129,7 +129,16 @@
           </div>
           <div>
             <label>ক্যাটাগরি</label>
-            <select id="uCat"></select>
+                     <div>
+            <label>ক্যাটাগরি</label>
+            <div style="display:flex;gap:4px;">
+              <select id="uCat" style="margin:0;flex:1;"></select>
+              <button type="button" class="btn-blue" style="padding:6px 8px;" onclick="addUCat()" title="নতুন ক্যাটাগরি">+</button>
+              <button type="button" class="del-btn" style="background:#e0f2fe;color:#0284c7;margin:0;padding:6px 8px;" onclick="editUCat()" title="ক্যাটাগরি এডিট">✏️</button>
+              <button type="button" class="del-btn" style="margin:0;padding:6px 8px;" onclick="delUCat()" title="ক্যাটাগরি ডিলিট">🗑️</button>
+            </div>
+          </div>
+
           </div>
         </div>
         <div class="row-2">
@@ -253,16 +262,55 @@
     document.getElementById('pDate').value = todayStr;
     document.getElementById('uDate').value = todayStr;
 
-    const uCategories = {
+    let uCategories = JSON.parse(localStorage.getItem('nirman_u_cats') || 'null') || {
       inc: ['🏗️ সাইট লাভ / বিল', '💼 বেতন / সম্মানী', '🤝 ঋণ / ধার গ্রহণ', '💰 অন্যান্য আয়'],
       exp: ['🛒 সংসার ও বাজার', '🏍️ যাতায়াত / তেল', '🏥 চিকিৎসা / ওষুধ', '📱 মোবাইল / বিল', '🏦 কিস্তি / ঋণ পরিশোধ', '🧾 অন্যান্য খরচ']
     };
 
+    function saveUCats() {
+      localStorage.setItem('nirman_u_cats', JSON.stringify(uCategories));
+      updatePersonalCats();
+    }
+
     function updatePersonalCats() {
       const t = document.getElementById('uType').value;
-      document.getElementById('uCat').innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+      const sel = document.getElementById('uCat');
+      const cur = sel.value;
+      sel.innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+      if (cur && uCategories[t].includes(cur)) sel.value = cur;
     }
     updatePersonalCats();
+
+    function addUCat() {
+      const t = document.getElementById('uType').value;
+      const name = prompt(t === 'inc' ? 'নতুন আয়ের ক্যাটাগরির নাম লিখুন:' : 'নতুন খরচের ক্যাটাগরির নাম লিখুন:');
+      if (!name || !name.trim()) return;
+      uCategories[t].push(name.trim());
+      saveUCats();
+      document.getElementById('uCat').value = name.trim();
+    }
+
+    function editUCat() {
+      const t = document.getElementById('uType').value;
+      const oldName = document.getElementById('uCat').value;
+      if (!oldName) return;
+      const newName = prompt('ক্যাটাগরির নতুন নাম লিখুন:', oldName);
+      if (!newName || !newName.trim()) return;
+      const idx = uCategories[t].indexOf(oldName);
+      if (idx !== -1) uCategories[t][idx] = newName.trim();
+      db.uEntries.forEach(e => { if (e.type === t && e.cat === oldName) e.cat = newName.trim(); });
+      saveUCats();
+      saveDB();
+    }
+
+    function delUCat() {
+      const t = document.getElementById('uType').value;
+      if (uCategories[t].length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
+      const name = document.getElementById('uCat').value;
+      if (!confirm(`"${name}" ক্যাটাগরিটি মুছে ফেলবেন?`)) return;
+      uCategories[t] = uCategories[t].filter(c => c !== name);
+      saveUCats();
+    }
 
     function saveDB() {
       localStorage.setItem('nirman_hisab_db', JSON.stringify(db));
@@ -302,12 +350,16 @@
     function deleteProject() {
       if (db.projects.length <= 1) return alert('কমপক্ষে ১টি প্রজেক্ট থাকতে হবে!');
       const pid = document.getElementById('projectSelect').value;
+      const hasEntries = db.pEntries.some(e => e.pid === pid);
+      if (hasEntries) {
+        return alert('⚠️ এই মালিকের নামে ইতিমধ্যে হিসাব এন্ট্রি করা আছে! হিসাব থাকা অবস্থায় প্রজেক্ট ডিলিট করা যাবে না—শুধু নাম এডিট (✏️) করতে পারবেন।');
+      }
       const proj = db.projects.find(p => p.id === pid);
-      if (!confirm(`"${proj.name}" প্রজেক্ট এবং এর সব হিসাব স্থায়ীভাবে মুছে ফেলবেন?`)) return;
+      if (!confirm(`"${proj.name}" প্রজেক্টটি মুছে ফেলবেন?`)) return;
       db.projects = db.projects.filter(p => p.id !== pid);
-      db.pEntries = db.pEntries.filter(e => e.pid !== pid);
       saveDB();
     }
+
 
     function saveProjectEntry() {
       const pid = document.getElementById('projectSelect').value;
