@@ -9,7 +9,7 @@
   <script src="https://google.com" async defer></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 135px; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 100px; }
     header { background: linear-gradient(135deg, #c2410c, #ea580c); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     .hdr-top { display: flex; justify-content: space-between; align-items: center; }
     .hdr-title { font-size: 18px; font-weight: 800; }
@@ -26,19 +26,20 @@
     input, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; margin-bottom: 10px; background: #fff; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-primary { width: 100%; background: #ea580c; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: #16a34a; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
     .list-item:last-child { border-bottom: none; }
     .badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 700; }
     .bg-in { background: #dcfce7; color: #166534; } .bg-out { background: #fee2e2; color: #991b1b; }
-    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 6px; }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 5px; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 1000; padding: 6px 0; }
     .nav-btn { background: none; border: none; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav-btn.active { color: #ea580c; }
     .tab-sec { display: none; } .tab-sec.active { display: block; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 16px; }
     .modal-box { background: #fff; border-radius: 14px; padding: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
+    @media print { header, .bottom-nav, .no-print { display: none !important; } body { padding: 0; background: #fff; } .card { box-shadow: none; border: none; } }
   </style>
 </head>
 <body>
@@ -59,9 +60,11 @@
     <!-- TAB 1: PROJECT / SITE HISAB -->
     <div id="tabProject" class="tab-sec active">
       <div class="card">
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
-          <select id="projectSelect" onchange="renderAll()" style="margin:0;font-weight:700;"></select>
-          <button class="btn-blue" onclick="addNewProject()" style="white-space:nowrap;">+ নতুন সাইট</button>
+        <div style="display:flex;gap:5px;align-items:center;margin-bottom:8px;">
+          <select id="projectSelect" onchange="renderAll()" style="margin:0;font-weight:700;flex:1;"></select>
+          <button class="btn-blue" onclick="addNewProject()" style="white-space:nowrap;">+ নতুন</button>
+          <button class="del-btn" style="background:#e0f2fe;color:#0284c7;padding:8px;" onclick="editProjectName()" title="মালিকের নাম এডিট">✏️</button>
+          <button class="del-btn" style="padding:8px;" onclick="deleteProject()" title="সাইট ডিলিট">🗑️</button>
         </div>
         <div class="grid-3">
           <div class="stat-box"><div class="stat-lbl">মালিক থেকে জমা</div><div id="pRecv" class="stat-val green">৳ 0</div></div>
@@ -115,7 +118,7 @@
         </div>
       </div>
 
-           <div class="card">
+      <div class="card">
         <div class="row-2">
           <div>
             <label>ধরন</label>
@@ -157,21 +160,18 @@
         <div id="allProjSummary"></div>
       </div>
     </div>
-  </div>
-      <!-- TAB 4: FULL REPORT & PRINT -->
+
+    <!-- TAB 4: FULL REPORT & PRINT -->
     <div id="tabReport" class="tab-sec">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <b style="font-size:14px;color:#c2410c;">📄 বিস্তারিত হিসাব রিপোর্ট</b>
-          <div style="display:flex;gap:6px;">
+          <div class="no-print" style="display:flex;gap:6px;">
             <button class="btn-blue" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
             <button class="btn-green" onclick="exportCSV()">📊 Excel</button>
           </div>
         </div>
-        <select id="reportFilter" onchange="renderReport()" style="font-weight:700;">
-          <option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option>
-          <option value="personal">শুধুমাত্র কন্ট্রাক্টরের ব্যক্তিগত হিসাব</option>
-        </select>
+        <select id="reportFilter" class="no-print" onchange="renderReport()" style="font-weight:700;"></select>
         <div id="reportSummaryBox" class="grid-3" style="margin-bottom:10px;"></div>
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:12px;">
@@ -188,6 +188,28 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- UNIFIED EDIT MODAL -->
+  <div id="editModal" class="modal" onclick="if(event.target===this)closeModal('editModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:15px;color:#0284c7;">✏️ হিসাব পরিবর্তন করুন</b>
+        <button onclick="closeModal('editModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:800;">✕</button>
+      </div>
+      <input type="hidden" id="editMode" />
+      <input type="hidden" id="editId" />
+      <label>ধরন</label>
+      <select id="editType"></select>
+      <label>তারিখ</label>
+      <input type="date" id="editDate" />
+      <label>বিবরণ / খাত</label>
+      <input type="text" id="editTitle" />
+      <label>টাকার পরিমাণ (৳)</label>
+      <input type="number" id="editAmt" />
+      <button class="btn-primary" style="background:#0284c7;" onclick="saveEditedEntry()">💾 পরিবর্তন সেভ করুন</button>
+    </div>
+  </div>
 
   <!-- BACKUP MODAL -->
   <div id="backupModal" class="modal" onclick="if(event.target===this)closeModal('backupModal')">
@@ -215,11 +237,10 @@
     <button class="nav-btn active" onclick="switchTab('tabProject', this)">🏗️<span>সাইট হিসাব</span></button>
     <button class="nav-btn" onclick="switchTab('tabPersonal', this)">👤<span>ব্যক্তিগত</span></button>
     <button class="nav-btn" onclick="switchTab('tabSummary', this)">📊<span>সব প্রজেক্ট</span></button>
-       <button class="nav-btn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
-
+    <button class="nav-btn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
   </div>
 
-    <script>
+  <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
     let db = JSON.parse(localStorage.getItem('nirman_hisab_db') || 'null') || {
@@ -239,8 +260,7 @@
 
     function updatePersonalCats() {
       const t = document.getElementById('uType').value;
-      const catEl = document.getElementById('uCat');
-      if (catEl) catEl.innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('uCat').innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
     }
     updatePersonalCats();
 
@@ -269,6 +289,26 @@
       renderAll();
     }
 
+    function editProjectName() {
+      const pid = document.getElementById('projectSelect').value;
+      const proj = db.projects.find(p => p.id === pid);
+      if (!proj) return;
+      const newName = prompt('বাড়ির মালিক বা প্রজেক্টের নতুন নাম লিখুন:', proj.name);
+      if (!newName || !newName.trim()) return;
+      proj.name = newName.trim();
+      saveDB();
+    }
+
+    function deleteProject() {
+      if (db.projects.length <= 1) return alert('কমপক্ষে ১টি প্রজেক্ট থাকতে হবে!');
+      const pid = document.getElementById('projectSelect').value;
+      const proj = db.projects.find(p => p.id === pid);
+      if (!confirm(`"${proj.name}" প্রজেক্ট এবং এর সব হিসাব স্থায়ীভাবে মুছে ফেলবেন?`)) return;
+      db.projects = db.projects.filter(p => p.id !== pid);
+      db.pEntries = db.pEntries.filter(e => e.pid !== pid);
+      saveDB();
+    }
+
     function saveProjectEntry() {
       const pid = document.getElementById('projectSelect').value;
       const type = document.getElementById('pType').value;
@@ -282,20 +322,6 @@
       saveDB();
     }
 
-    function editPEntry(id) {
-      const item = db.pEntries.find(e => e.id === id);
-      if (!item) return;
-      const newCat = prompt('বিবরণ / খাত পরিবর্তন করুন:', item.cat);
-      if (newCat === null) return;
-      const newAmt = prompt('টাকার পরিমাণ পরিবর্তন করুন:', item.amt);
-      if (newAmt === null || isNaN(Number(newAmt)) || Number(newAmt) <= 0) return;
-      const newDate = prompt('তারিখ পরিবর্তন করুন (YYYY-MM-DD):', item.date);
-      item.cat = newCat.trim() || item.cat;
-      item.amt = Number(newAmt);
-      if (newDate && newDate.trim()) item.date = newDate.trim();
-      saveDB();
-    }
-
     function delPEntry(id) {
       if (!confirm('এই হিসাবটি মুছে ফেলবেন?')) return;
       db.pEntries = db.pEntries.filter(e => e.id !== id);
@@ -304,8 +330,7 @@
 
     function savePersonalEntry() {
       const type = document.getElementById('uType').value;
-      const catEl = document.getElementById('uCat');
-      const cat = catEl ? catEl.value : (type === 'inc' ? 'ব্যক্তিগত আয়' : 'ব্যক্তিগত খরচ');
+      const cat = document.getElementById('uCat').value;
       const date = document.getElementById('uDate').value || todayStr;
       const note = document.getElementById('uNote').value.trim();
       const amt = Number(document.getElementById('uAmt').value);
@@ -316,21 +341,55 @@
       saveDB();
     }
 
-    function editUEntry(id) {
-      const item = db.uEntries.find(e => e.id === id);
-      if (!item) return;
-      const newNote = prompt('নোট / বিবরণ পরিবর্তন করুন:', item.note || item.cat || '');
-      if (newNote === null) return;
-      const newAmt = prompt('টাকার পরিমাণ পরিবর্তন করুন:', item.amt);
-      if (newAmt === null || isNaN(Number(newAmt)) || Number(newAmt) <= 0) return;
-      item.note = newNote.trim();
-      item.amt = Number(newAmt);
-      saveDB();
-    }
-
     function delUEntry(id) {
       if (!confirm('মুছে ফেলবেন?')) return;
       db.uEntries = db.uEntries.filter(e => e.id !== id);
+      saveDB();
+    }
+
+    function editPEntry(id) {
+      const item = db.pEntries.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('editMode').value = 'project';
+      document.getElementById('editId').value = id;
+      document.getElementById('editType').innerHTML = `<option value="recv">💰 মালিক থেকে টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>`;
+      document.getElementById('editType').value = item.type;
+      document.getElementById('editDate').value = item.date;
+      document.getElementById('editTitle').value = item.cat;
+      document.getElementById('editAmt').value = item.amt;
+      openModal('editModal');
+    }
+
+    function editUEntry(id) {
+      const item = db.uEntries.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('editMode').value = 'personal';
+      document.getElementById('editId').value = id;
+      document.getElementById('editType').innerHTML = `<option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত খরচ</option>`;
+      document.getElementById('editType').value = item.type;
+      document.getElementById('editDate').value = item.date;
+      document.getElementById('editTitle').value = item.note || item.cat || '';
+      document.getElementById('editAmt').value = item.amt;
+      openModal('editModal');
+    }
+
+    function saveEditedEntry() {
+      const mode = document.getElementById('editMode').value;
+      const id = Number(document.getElementById('editId').value);
+      const type = document.getElementById('editType').value;
+      const date = document.getElementById('editDate').value || todayStr;
+      const title = document.getElementById('editTitle').value.trim();
+      const amt = Number(document.getElementById('editAmt').value);
+      if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
+
+      if (mode === 'project') {
+        const item = db.pEntries.find(e => e.id === id);
+        if (item) { item.type = type; item.date = date; item.cat = title || item.cat; item.amt = amt; }
+      } else {
+        const item = db.uEntries.find(e => e.id === id);
+        if (item) { item.type = type; item.date = date; item.note = title; item.amt = amt; }
+      }
+      closeModal('editModal');
       saveDB();
     }
 
@@ -348,18 +407,9 @@
       document.getElementById('pExp').innerText = '৳ ' + exp.toLocaleString('bn-BD');
       document.getElementById('pBal').innerText = '৳ ' + (recv - exp).toLocaleString('bn-BD');
 
-      document.getElementById('pList').innerHTML = pList.length ? pList.map(e => `
-        <div class="list-item">
-          <div>
-            <span class="badge ${e.type==='recv'?'bg-in':'bg-out'}">${e.type==='recv'?'জমা':'খরচ'}</span>
-            <b>${e.cat}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
-          </div>
-          <div style="display:flex;align-items:center;">
-            <b class="${e.type==='recv'?'green':'red'}">৳ ${e.amt}</b>
-            <button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editPEntry(${e.id})">✏️</button>
-            <button class="del-btn" onclick="delPEntry(${e.id})">✕</button>
-          </div>
-        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+      document.getElementById('pList').innerHTML = pList.length ? pList.map(e =>
+        '<div class="list-item"><div><span class="badge ' + (e.type==='recv'?'bg-in':'bg-out') + '">' + (e.type==='recv'?'জমা':'খরচ') + '</span> <b>' + e.cat + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='recv'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editPEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delPEntry(' + e.id + ')">✕</button></div></div>'
+      ).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
 
       let uInc = 0, uExp = 0;
       db.uEntries.forEach(e => { if (e.type === 'inc') uInc += e.amt; else uExp += e.amt; });
@@ -367,34 +417,24 @@
       document.getElementById('uExp').innerText = '৳ ' + uExp.toLocaleString('bn-BD');
       document.getElementById('uBal').innerText = '৳ ' + (uInc - uExp).toLocaleString('bn-BD');
 
-      document.getElementById('uList').innerHTML = db.uEntries.length ? db.uEntries.map(e => `
-        <div class="list-item">
-          <div>
-            <span class="badge ${e.type==='inc'?'bg-in':'bg-out'}">${e.cat || (e.type==='inc'?'আয়':'ব্যয়')}</span>
-            <b>${e.note || ''}</b> <div style="font-size:11px;color:#64748b">${e.date}</div>
-          </div>
-          <div style="display:flex;align-items:center;">
-            <b class="${e.type==='inc'?'green':'red'}">৳ ${e.amt}</b>
-            <button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editUEntry(${e.id})">✏️</button>
-            <button class="del-btn" onclick="delUEntry(${e.id})">✕</button>
-          </div>
-        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+      document.getElementById('uList').innerHTML = db.uEntries.length ? db.uEntries.map(e =>
+        '<div class="list-item"><div><span class="badge ' + (e.type==='inc'?'bg-in':'bg-out') + '">' + (e.cat || (e.type==='inc'?'আয়':'ব্যয়')) + '</span> <b>' + (e.note || '') + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='inc'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editUEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delUEntry(' + e.id + ')">✕</button></div></div>'
+      ).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
 
       document.getElementById('allProjSummary').innerHTML = db.projects.map(p => {
         const list = db.pEntries.filter(e => e.pid === p.id);
         const r = list.filter(e => e.type === 'recv').reduce((a, b) => a + b.amt, 0);
         const x = list.filter(e => e.type === 'exp').reduce((a, b) => a + b.amt, 0);
-        return `<div class="list-item"><div><b>${p.name}</b><div style="font-size:11px;color:#64748b">জমা: ৳${r} | খরচ: ৳${x}</div></div><b class="${r-x>=0?'green':'red'}">৳ ${r-x}</b></div>`;
+        return '<div class="list-item"><div><b>' + p.name + '</b><div style="font-size:11px;color:#64748b">জমা: ৳' + r + ' | খরচ: ৳' + x + '</div></div><b class="' + (r-x>=0?'green':'red') + '">৳ ' + (r-x) + '</b></div>';
       }).join('');
     }
     renderAll();
 
     function renderReport() {
       const filter = document.getElementById('reportFilter');
-      if (!filter) return;
       const cur = filter.value;
-      filter.innerHTML = `<option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option><option value="personal">শুধুমাত্র ব্যক্তিগত হিসাব</option>` +
-        db.projects.map(p => `<option value="${p.id}">সাইট: ${p.name}</option>`).join('');
+      filter.innerHTML = '<option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option><option value="personal">শুধুমাত্র ব্যক্তিগত হিসাব</option>' +
+        db.projects.map(p => '<option value="' + p.id + '">সাইট: ' + p.name + '</option>').join('');
       if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
 
       const val = filter.value;
@@ -404,7 +444,7 @@
         db.uEntries.forEach(e => {
           const isIn = e.type === 'inc';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `👤 ${e.cat || ''} ${e.note ? '- ' + e.note : ''}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: e.date, title: '👤 ' + (e.cat || '') + (e.note ? ' - ' + e.note : ''), inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
       if (val !== 'personal') {
@@ -412,23 +452,30 @@
           const p = db.projects.find(x => x.id === e.pid);
           const isIn = e.type === 'recv';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `🏗️ ${p ? p.name + ' - ' : ''}${e.cat}`, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: e.date, title: '🏗️ ' + (p ? p.name + ' - ' : '') + e.cat, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
 
-      document.getElementById('reportSummaryBox').innerHTML = `
-        <div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ${totalIn.toLocaleString('bn-BD')}</div></div>
-        <div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ${totalOut.toLocaleString('bn-BD')}</div></div>
-        <div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ${(totalIn - totalOut).toLocaleString('bn-BD')}</div></div>
-      `;
+      document.getElementById('reportSummaryBox').innerHTML =
+        '<div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ' + totalIn.toLocaleString('bn-BD') + '</div></div>' +
+        '<div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ' + totalOut.toLocaleString('bn-BD') + '</div></div>' +
+        '<div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ' + (totalIn - totalOut).toLocaleString('bn-BD') + '</div></div>';
 
-      document.getElementById('reportTableBody').innerHTML = rows.length ? rows.map(r => `
-        <tr style="border-bottom:1px solid #e2e8f0;">
-          <td style="padding:7px;white-space:nowrap;">${r.date}</td>
-          <td style="padding:7px;">${r.title}</td>
-          <td style="padding:7px;text-align:right;color:#16a34a;font-weight:700;">${r.inAmt ? '৳ ' + r.inAmt : '-'}</td>
-          <td style="padding:7px;text-align:right;color:#dc2626;font-weight:700;">${r.outAmt ? '৳ ' + r.outAmt : '-'}</td>
-        </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;padding:12px;color:#94a3b8;">কোনো ডাটা পাওয়া যায়নি</td></tr>';
+      const tbody = document.getElementById('reportTableBody');
+      tbody.innerHTML = '';
+      if (!rows.length) {
+        tbody.innerHTML = '<tr style="text-align:center;color:#94a3b8;"><td colspan="4" style="padding:12px;">কোনো ডাটা পাওয়া যায়নি</td></tr>';
+      } else {
+        rows.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.style.borderBottom = '1px solid #e2e8f0';
+          tr.innerHTML = '<td style="padding:7px;white-space:nowrap;">' + r.date + '</td>' +
+            '<td style="padding:7px;">' + r.title + '</td>' +
+            '<td style="padding:7px;text-align:right;color:#16a34a;font-weight:700;">' + (r.inAmt ? '৳ ' + r.inAmt : '-') + '</td>' +
+            '<td style="padding:7px;text-align:right;color:#dc2626;font-weight:700;">' + (r.outAmt ? '৳ ' + r.outAmt : '-') + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
     }
 
     function exportCSV() {
@@ -444,7 +491,6 @@
       a.click();
     }
 
-    // === GOOGLE DRIVE AUTO-BACKUP & RESTORE ===
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -544,6 +590,5 @@
       else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
     }
   </script>
-
 </body>
 </html>
