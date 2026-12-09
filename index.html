@@ -9,7 +9,7 @@
   <script src="https://google.com" async defer></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 100px; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 135px; }
     header { background: linear-gradient(135deg, #c2410c, #ea580c); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     .hdr-top { display: flex; justify-content: space-between; align-items: center; }
     .hdr-title { font-size: 18px; font-weight: 800; }
@@ -79,8 +79,8 @@
           <div>
             <label>ধরন</label>
             <select id="pType">
-              <option value="recv">💰 মালিক থেকে টাকা জমা</option>
-              <option value="exp">🧱 সাইট খরচ (রড/সিমেন্ট/লেবার)</option>
+              <option value="recv">💰 মালিকের টাকা জমা</option>
+              <option value="exp">🧱 সাইট খরচ</option>
             </select>
           </div>
           <div>
@@ -175,17 +175,20 @@
           </div>
         </div>
         <select id="reportFilter" class="no-print" onchange="renderReport()" style="font-weight:700;"></select>
+        <div class="row-2 no-print">
+          <div><label>শুরুর তারিখ</label><input type="date" id="repFrom" onchange="renderReport()" /></div>
+          <div><label>শেষ তারিখ</label><input type="date" id="repTo" onchange="renderReport()" /></div>
+        </div>
         <div id="reportSummaryBox" class="grid-3" style="margin-bottom:10px;"></div>
         <div id="reportTableBox"></div>
       </div>
     </div>
   </div>
-
-  <!-- UNIFIED MANAGE MODAL (MALIK & CATEGORY) -->
+  <!-- MANAGE MODAL -->
   <div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <b id="manageTitle" style="font-size:15px;color:#0f172a;">ম্যানেজ করুন</b>
+        <b id="manageTitle" style="font-size:15px;">ম্যানেজ করুন</b>
         <button onclick="closeModal('manageModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;font-weight:800;cursor:pointer;">✕</button>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -196,7 +199,7 @@
     </div>
   </div>
 
-  <!-- UNIFIED EDIT MODAL -->
+  <!-- EDIT MODAL -->
   <div id="editModal" class="modal" onclick="if(event.target===this)closeModal('editModal')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -207,6 +210,7 @@
       <input type="hidden" id="editId" />
       <label>ধরন</label>
       <select id="editType"></select>
+      <div id="editCatWrap" style="display:none;"><label>ক্যাটাগরি</label><select id="editCat"></select></div>
       <label>তারিখ</label>
       <input type="date" id="editDate" />
       <label>বিবরণ / খাত</label>
@@ -272,7 +276,7 @@
       const t = document.getElementById('uType').value;
       const sel = document.getElementById('uCat');
       const cur = sel.value;
-      sel.innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+      sel.innerHTML = uCategories[t].map(c => '<option value="' + c + '">' + c + '</option>').join('');
       if (cur && uCategories[t].includes(cur)) sel.value = cur;
     }
     updatePersonalCats();
@@ -391,7 +395,7 @@
       const pid = document.getElementById('projectSelect').value;
       const type = document.getElementById('pType').value;
       const date = document.getElementById('pDate').value || todayStr;
-      const cat = document.getElementById('pCat').value.trim() || (type === 'recv' ? 'মালিকের জমা' : 'নির্মাণ খরচ');
+      const cat = document.getElementById('pCat').value.trim() || (type === 'recv' ? 'মালিকের টাকা জমা' : 'নির্মাণ খরচ');
       const amt = Number(document.getElementById('pAmt').value);
       if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
       db.pEntries.unshift({ id: Date.now(), pid, type, date, cat, amt });
@@ -424,12 +428,22 @@
       db.uEntries = db.uEntries.filter(e => e.id !== id);
       saveDB();
     }
+
+    function updateEditCats() {
+      const t = document.getElementById('editType').value;
+      if (uCategories[t]) {
+        document.getElementById('editCat').innerHTML = uCategories[t].map(c => '<option value="' + c + '">' + c + '</option>').join('');
+      }
+    }
+
     function editPEntry(id) {
       const item = db.pEntries.find(e => e.id === id);
       if (!item) return;
       document.getElementById('editMode').value = 'project';
       document.getElementById('editId').value = id;
-      document.getElementById('editType').innerHTML = '<option value="recv">💰 মালিক থেকে টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>';
+      document.getElementById('editCatWrap').style.display = 'none';
+      document.getElementById('editType').onchange = null;
+      document.getElementById('editType').innerHTML = '<option value="recv">💰 মালিকের টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>';
       document.getElementById('editType').value = item.type;
       document.getElementById('editDate').value = item.date;
       document.getElementById('editTitle').value = item.cat;
@@ -442,10 +456,14 @@
       if (!item) return;
       document.getElementById('editMode').value = 'personal';
       document.getElementById('editId').value = id;
+      document.getElementById('editCatWrap').style.display = 'block';
       document.getElementById('editType').innerHTML = '<option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত খরচ</option>';
       document.getElementById('editType').value = item.type;
+      document.getElementById('editType').onchange = updateEditCats;
+      updateEditCats();
+      if (item.cat) document.getElementById('editCat').value = item.cat;
       document.getElementById('editDate').value = item.date;
-      document.getElementById('editTitle').value = item.note || item.cat || '';
+      document.getElementById('editTitle').value = item.note || '';
       document.getElementById('editAmt').value = item.amt;
       openModal('editModal');
     }
@@ -464,7 +482,8 @@
         if (item) { item.type = type; item.date = date; item.cat = title || item.cat; item.amt = amt; }
       } else {
         const item = db.uEntries.find(e => e.id === id);
-        if (item) { item.type = type; item.date = date; item.note = title; item.amt = amt; }
+        const cat = document.getElementById('editCat').value;
+        if (item) { item.type = type; item.cat = cat; item.date = date; item.note = title; item.amt = amt; }
       }
       closeModal('editModal');
       saveDB();
@@ -506,7 +525,6 @@
       }).join('');
     }
     renderAll();
-
     function renderReport() {
       const filter = document.getElementById('reportFilter');
       const cur = filter.value;
@@ -515,17 +533,21 @@
       if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
 
       const val = filter.value;
+      const dFrom = document.getElementById('repFrom') ? document.getElementById('repFrom').value : '';
+      const dTo = document.getElementById('repTo') ? document.getElementById('repTo').value : '';
+      const inRange = (d) => (!dFrom || d >= dFrom) && (!dTo || d <= dTo);
+
       let rows = [], totalIn = 0, totalOut = 0;
 
       if (val === 'all' || val === 'personal') {
-        db.uEntries.forEach(e => {
+        db.uEntries.filter(e => inRange(e.date)).forEach(e => {
           const isIn = e.type === 'inc';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
           rows.push({ date: e.date, title: '👤 ' + (e.cat || '') + (e.note ? ' - ' + e.note : ''), inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
       if (val !== 'personal') {
-        db.pEntries.filter(e => val === 'all' || e.pid === val).forEach(e => {
+        db.pEntries.filter(e => (val === 'all' || e.pid === val) && inRange(e.date)).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid);
           const isIn = e.type === 'recv';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
@@ -540,7 +562,7 @@
 
       const box = document.getElementById('reportTableBox');
       if (!rows.length) {
-        box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">কোনো ডাটা পাওয়া যায়নি</div>';
+        box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">এই তারিখে কোনো ডাটা পাওয়া যায়নি</div>';
         return;
       }
       let html = '<div style="display:flex;justify-content:space-between;background:#f1f5f9;padding:7px;font-weight:800;font-size:12px;border-bottom:2px solid #cbd5e1;"><span>তারিখ ও বিবরণ</span><span>জমা / খরচ</span></div>';
@@ -563,7 +585,6 @@
       a.download = 'Nirman_Hisab_Report.csv';
       a.click();
     }
-
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -665,5 +686,10 @@
       else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
     }
   </script>
+
+  <!-- FIXED BANNER AD BOX -->
+  <div class="no-print" style="position:fixed !important;bottom:56px !important;left:0 !important;right:0 !important;z-index:9999 !important;background:#ffffff;text-align:center;padding:3px 0;border-top:1px solid #cbd5e1;min-height:50px;">
+    <!-- এখানে আপনার Adsterra 320x50 Banner কোডটি পেস্ট করুন -->
+  </div>
 </body>
 </html>
