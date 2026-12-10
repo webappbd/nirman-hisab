@@ -687,10 +687,13 @@
       if (navigator.share) navigator.share({ title: "Nirman Hisab", text: msg }).catch(()=>{});
       else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
     }
+</script>
+  
 <script>
 // === FIXED GOOGLE SIGN-IN & BACKUP BUTTON ===
 (function() {
-  const gsiUrl = "https://accounts." + "https://google.com";
+const gsiUrl = ["https://accounts", "google", "com/gsi/client"].join(".");
+
   document.querySelectorAll('script[src*="gsi"]').forEach(el => el.remove());
   const s = document.createElement("script");
   s.src = gsiUrl;
