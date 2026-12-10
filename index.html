@@ -496,7 +496,8 @@
       if (curVal && db.projects.some(p => p.id === curVal)) sel.value = curVal;
 
       const activePid = sel.value;
-      const pList = db.pEntries.filter(e => e.pid === activePid);
+     const pList = db.pEntries.filter(e => e.pid === activePid).sort((a, b) => b.date.localeCompare(a.date));
+
       let recv = 0, exp = 0;
       pList.forEach(e => { if (e.type === 'recv') recv += e.amt; else exp += e.amt; });
       document.getElementById('pRecv').innerText = '৳ ' + recv.toLocaleString('bn-BD');
@@ -512,7 +513,7 @@
       document.getElementById('uInc').innerText = '৳ ' + uInc.toLocaleString('bn-BD');
       document.getElementById('uExp').innerText = '৳ ' + uExp.toLocaleString('bn-BD');
       document.getElementById('uBal').innerText = '৳ ' + (uInc - uExp).toLocaleString('bn-BD');
-
+    db.uEntries.sort((a, b) => b.date.localeCompare(a.date));
       document.getElementById('uList').innerHTML = db.uEntries.length ? db.uEntries.map(e =>
         '<div class="list-item"><div><span class="badge ' + (e.type==='inc'?'bg-in':'bg-out') + '">' + (e.cat || (e.type==='inc'?'আয়':'ব্যয়')) + '</span> <b>' + (e.note || '') + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='inc'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editUEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delUEntry(' + e.id + ')">✕</button></div></div>'
       ).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
