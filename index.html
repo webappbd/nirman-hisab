@@ -699,7 +699,6 @@
   s.onload = () => { if (typeof initDriveAuth === "function") initDriveAuth(); };
   document.head.appendChild(s);
 })();
-
 function connectAndBackupDrive(isManual) {
   if (!navigator.onLine) return alert("ইন্টারনেট সংযোগ চালু করুন!");
   window._mBackup = isManual;
@@ -715,22 +714,5 @@ function connectAndBackupDrive(isManual) {
   gTokenClient.requestAccessToken({ prompt: localStorage.getItem("g_nirman_linked") === "1" ? "" : "consent" });
 }
 </script>
-
-<script>
-// === AUTOMATIC APP UPDATE WITHOUT CLEARING CACHE ===
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(reg => {
-    reg.update();
-  });
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing) {
-      refreshing = true;
-      window.location.reload();
-    }
-  });
-}
-</script>
-
 </body>
 </html>
