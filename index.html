@@ -687,24 +687,17 @@
       if (navigator.share) navigator.share({ title: "Nirman Hisab", text: msg }).catch(()=>{});
       else navigator.clipboard.writeText(msg).then(() => alert("✅ লিংক কপি হয়েছে! WhatsApp-এ পেস্ট করে পাঠান।"));
     }
-  </script>
-
-  <!-- FIXED BANNER AD BOX -->
-  <div class="no-print" style="position:fixed !important;bottom:56px !important;left:0 !important;right:0 !important;z-index:9999 !important;background:#ffffff;text-align:center;padding:3px 0;border-top:1px solid #cbd5e1;min-height:50px;">
-    <!-- এখানে আপনার Adsterra 320x50 Banner কোডটি পেস্ট করুন -->
-  </div>
-  <script>
-// === FORCE LOAD GOOGLE SIGN-IN & FIX BACKUP BUTTON ===
+<script>
+// === FIXED GOOGLE SIGN-IN & BACKUP BUTTON ===
 (function() {
-  const gsiUrl = ["https://accounts", "google", "com/gsi/client"].join(".");
-  if (!document.querySelector('script[src*="gsi/client"]')) {
-    const s = document.createElement("script");
-    s.src = gsiUrl;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => { if (typeof initDriveAuth === "function") initDriveAuth(); };
-    document.head.appendChild(s);
-  }
+  const gsiUrl = "https://accounts." + "https://google.com";
+  document.querySelectorAll('script[src*="gsi"]').forEach(el => el.remove());
+  const s = document.createElement("script");
+  s.src = gsiUrl;
+  s.async = true;
+  s.defer = true;
+  s.onload = () => { if (typeof initDriveAuth === "function") initDriveAuth(); };
+  document.head.appendChild(s);
 })();
 
 function connectAndBackupDrive(isManual) {
@@ -713,7 +706,7 @@ function connectAndBackupDrive(isManual) {
   window._pRestore = false;
   if (typeof gTokenClient === "undefined" || !gTokenClient) {
     if (typeof initDriveAuth === "function") initDriveAuth();
-    return alert("⏳ Google Drive সার্ভিস লোড হচ্ছে, ২ সেকেন্ড পর আবার বাটনটি চাপুন।");
+    return alert("⏳ Google সার্ভিস লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন।");
   }
   if (gAccessToken && localStorage.getItem("g_nirman_linked") === "1") {
     executeDriveUpload(isManual);
@@ -722,6 +715,7 @@ function connectAndBackupDrive(isManual) {
   gTokenClient.requestAccessToken({ prompt: localStorage.getItem("g_nirman_linked") === "1" ? "" : "consent" });
 }
 </script>
+
 
 </body>
 </html>
