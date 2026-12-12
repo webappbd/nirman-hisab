@@ -2,6 +2,7 @@
   "name": "Nirman Hisab - নির্মাণ হিসাব",
   "short_name": "Nirman Hisab",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#ea580c",
@@ -9,8 +10,8 @@
     {
       "src": "https://flaticon.com",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
-
