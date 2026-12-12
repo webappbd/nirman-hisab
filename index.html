@@ -744,27 +744,22 @@ if ('serviceWorker' in navigator) {
 (function() {
   const defaultAvatar = "https://flaticon.com";
 
-  function applyUserProfile() {
+    function applyUserProfile() {
     const uName = localStorage.getItem("app_custom_user_name") || "";
     const uPhoto = localStorage.getItem("app_custom_user_photo") || defaultAvatar;
     const hdrTitle = document.querySelector(".hdr-title");
     if (!hdrTitle) return;
 
-    hdrTitle.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:800;";
-    let inlineSpan = document.getElementById("inlineUserHeader");
-    if (!inlineSpan) {
-      inlineSpan = document.createElement("span");
-      inlineSpan.id = "inlineUserHeader";
-      inlineSpan.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);padding:2px 10px 2px 3px;border-radius:20px;border:1px solid rgba(255,255,255,0.35);font-size:15px;font-weight:800;";
-      hdrTitle.appendChild(inlineSpan);
-    }
+    if (!window._origHdrTitle) window._origHdrTitle = hdrTitle.innerHTML;
+
     if (uName) {
-      inlineSpan.style.display = "inline-flex";
-      inlineSpan.innerHTML = `<img src="${uPhoto}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff;" /><span>${uName}</span>`;
+      hdrTitle.style.cssText = "display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;";
+      hdrTitle.innerHTML = `<img src="${uPhoto}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;" /><span>${uName}</span>`;
     } else {
-      inlineSpan.style.display = "none";
+      hdrTitle.innerHTML = window._origHdrTitle;
     }
   }
+
 
   // ব্যাকআপ পপ-আপের ভেতরে নাম ও ছবি পরিবর্তনের বাটন যুক্ত করা
   setInterval(() => {
