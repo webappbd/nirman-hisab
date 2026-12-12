@@ -740,28 +740,43 @@ if ('serviceWorker' in navigator) {
 <script data-cfasync="false" src="https://bicea.org/22/ee5a4e3eda4a92712215051cdacd4037"></script>
   </div>
 <script>
-// === USER CUSTOM NAME & PHOTO PROFILE ===
+// === SLIM HEADER PROFILE + SETTINGS INSIDE BACKUP MODAL ===
 (function() {
   const defaultAvatar = "https://flaticon.com";
 
   function applyUserProfile() {
     const uName = localStorage.getItem("app_custom_user_name") || "";
     const uPhoto = localStorage.getItem("app_custom_user_photo") || defaultAvatar;
-    const hdrTitle = document.querySelector(".hdr-title, header h1, header div");
+    const hdrTitle = document.querySelector(".hdr-title");
     if (!hdrTitle) return;
 
-    let badge = document.getElementById("userProfileBadge");
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.id = "userProfileBadge";
-      badge.style.cssText = "display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.18);padding:3px 9px 3px 4px;border-radius:20px;margin-top:5px;cursor:pointer;border:1px solid rgba(255,255,255,0.35);";
-      badge.title = "আপনার নাম ও ছবি পরিবর্তন করতে ক্লিক করুন";
-      badge.onclick = openUserProfileBox;
-      hdrTitle.parentNode.appendChild(badge);
+    hdrTitle.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;font-weight:800;";
+    let inlineSpan = document.getElementById("inlineUserHeader");
+    if (!inlineSpan) {
+      inlineSpan = document.createElement("span");
+      inlineSpan.id = "inlineUserHeader";
+      inlineSpan.style.cssText = "display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);padding:2px 10px 2px 3px;border-radius:20px;border:1px solid rgba(255,255,255,0.35);font-size:15px;font-weight:800;";
+      hdrTitle.appendChild(inlineSpan);
     }
-    badge.innerHTML = `<img src="${uPhoto}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff;" />` +
-      `<span style="font-size:11px;font-weight:700;color:#fff;">${uName ? uName : "👤 নাম ও ছবি সেট করুন"}</span>`;
+    if (uName) {
+      inlineSpan.style.display = "inline-flex";
+      inlineSpan.innerHTML = `<img src="${uPhoto}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;background:#fff;" /><span>${uName}</span>`;
+    } else {
+      inlineSpan.style.display = "none";
+    }
   }
+
+  // ব্যাকআপ পপ-আপের ভেতরে নাম ও ছবি পরিবর্তনের বাটন যুক্ত করা
+  setInterval(() => {
+    const card = document.getElementById("gDriveCard");
+    if (card && !document.getElementById("profileBtnInBackup")) {
+      const div = document.createElement("div");
+      div.id = "profileBtnInBackup";
+      div.style.cssText = "margin-top:8px;";
+      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 প্রোফাইল (নাম ও ছবি) পরিবর্তন করুন</button>`;
+      card.appendChild(div);
+    }
+  }, 800);
 
   window.openUserProfileBox = function() {
     let modal = document.getElementById("userProfileModal");
@@ -772,14 +787,14 @@ if ('serviceWorker' in navigator) {
       modal.innerHTML = `
         <div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:360px;color:#0f172a;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <b style="font-size:15px;">👤 আপনার নাম ও ছবি সেট করুন</b>
+            <b style="font-size:15px;">👤 নাম ও ছবি পরিবর্তন করুন</b>
             <button onclick="document.getElementById('userProfileModal').style.display='none'" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:800;cursor:pointer;">✕</button>
           </div>
           <div style="text-align:center;margin-bottom:10px;">
             <img id="upPreview" src="${localStorage.getItem("app_custom_user_photo") || defaultAvatar}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #0284c7;" />
           </div>
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">আপনার বা প্রতিষ্ঠানের নাম</label>
-          <input type="text" id="upNameInput" value="${localStorage.getItem("app_custom_user_name") || ""}" placeholder="যেমন: মোঃ সুমন মিয়া / সুমন এন্টারপ্রাইজ" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;" />
+          <input type="text" id="upNameInput" value="${localStorage.getItem("app_custom_user_name") || ""}" placeholder="যেমন: Sumon Enterprise" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;" />
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">গ্যালারি থেকে ছবি নির্বাচন করুন</label>
           <input type="file" id="upPhotoInput" accept="image/*" style="width:100%;font-size:12px;margin-bottom:12px;" />
           <button onclick="saveUserProfileData()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;">💾 সেভ করুন</button>
@@ -819,9 +834,10 @@ if ('serviceWorker' in navigator) {
     applyUserProfile();
   };
 
-  setTimeout(applyUserProfile, 500);
+  setTimeout(applyUserProfile, 400);
 })();
 </script>
+
 
 </body>
 </html>
