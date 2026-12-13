@@ -256,6 +256,10 @@
   </div>
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+  window.location.reload();
+});
+
 
     let db = JSON.parse(localStorage.getItem('nirman_hisab_db') || 'null') || {
       projects: [{ id: 'p1', name: 'প্রজেক্ট ১ (বাড়ির মালিক)' }],
