@@ -81,19 +81,32 @@
       <div class="card">
         <div style="font-weight:800;font-size:14px;margin-bottom:10px;color:#c2410c;">➕ প্রজেক্ট / সাইট এন্ট্রি</div>
         <div class="row-2">
-          <div>
+                   <div>
             <label>ধরন</label>
-            <select id="pType">
+            <select id="pType" onchange="toggleLaborInputs()">
               <option value="recv">💰 মালিকের টাকা জমা</option>
               <option value="exp">🧱 সাইট খরচ</option>
+              <option value="labor">👷 লেবার / শ্রমিক</option>
             </select>
           </div>
+
           <div>
             <label>তারিখ</label>
             <input type="date" id="pDate" />
           </div>
         </div>
         <div class="row-2">
+        <div id="laborBox" class="row-2" style="display:none;background:#fff7ed;padding:8px;border-radius:8px;border:1px solid #fed7aa;margin-bottom:10px;">
+          <div>
+            <label>শ্রমিকের সংখ্যা (জন)</label>
+            <input type="number" id="pLaborCount" placeholder="যেমন: 5" oninput="calcLaborTotal()" style="margin-bottom:0;" />
+          </div>
+          <div>
+            <label>দৈনিক মজুরি (৳)</label>
+            <input type="number" id="pLaborRate" placeholder="যেমন: 600" oninput="calcLaborTotal()" style="margin-bottom:0;" />
+          </div>
+        </div>
+
           <div>
             <label>খাত / বিবরণ</label>
             <input type="text" id="pCat" placeholder="যেমন: রড, সিমেন্ট, মিস্ত্রি বিল" />
@@ -400,18 +413,51 @@
       renderManageList();
     }
 
+       function toggleLaborInputs() {
+      const isLabor = document.getElementById('pType').value === 'labor';
+      document.getElementById('laborBox').style.display = isLabor ? 'grid' : 'none';
+      document.getElementById('pCat').placeholder = isLabor ? 'যেমন: রাজমিস্ত্রি, হেলপার (ঐচ্ছিক)' : 'যেমন: রড, সিমেন্ট, মিস্ত্রি বিল';
+      if (!isLabor) {
+        document.getElementById('pLaborCount').value = '';
+        document.getElementById('pLaborRate').value = '';
+      }
+    }
+
+    function calcLaborTotal() {
+      const count = Number(document.getElementById('pLaborCount').value) || 0;
+      const rate = Number(document.getElementById('pLaborRate').value) || 0;
+      if (count > 0 && rate > 0) {
+        document.getElementById('pAmt').value = count * rate;
+      }
+    }
+
     function saveProjectEntry() {
       const pid = document.getElementById('projectSelect').value;
       const type = document.getElementById('pType').value;
       const date = document.getElementById('pDate').value || todayStr;
-      const cat = document.getElementById('pCat').value.trim() || (type === 'recv' ? 'মালিকের টাকা জমা' : 'নির্মাণ খরচ');
+      let cat = document.getElementById('pCat').value.trim();
       const amt = Number(document.getElementById('pAmt').value);
+      const lCount = Number(document.getElementById('pLaborCount').value) || 0;
+      const lRate = Number(document.getElementById('pLaborRate').value) || 0;
+
+      if (type === 'labor') {
+        if (lCount <= 0 || lRate <= 0) return alert('শ্রমিকের সংখ্যা ও দৈনিক মজুরি সঠিকভাবে লিখুন!');
+        const detail = `${lCount} জন × ৳${lRate}`;
+        cat = cat ? `${cat} (${detail})` : `শ্রমিক মজুরি (${detail})`;
+      } else if (!cat) {
+        cat = (type === 'recv' ? 'মালিকের টাকা জমা' : 'নির্মাণ খরচ');
+      }
+
       if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
-      db.pEntries.unshift({ id: Date.now(), pid, type, date, cat, amt });
+      db.pEntries.unshift({ id: Date.now(), pid, type, date, cat, amt, lCount, lRate });
+
       document.getElementById('pCat').value = '';
       document.getElementById('pAmt').value = '';
+      document.getElementById('pLaborCount').value = '';
+      document.getElementById('pLaborRate').value = '';
       saveDB();
     }
+
 
     function delPEntry(id) {
       if (!confirm('এই হিসাবটি মুছে ফেলবেন?')) return;
@@ -452,7 +498,7 @@
       document.getElementById('editId').value = id;
       document.getElementById('editCatWrap').style.display = 'none';
       document.getElementById('editType').onchange = null;
-      document.getElementById('editType').innerHTML = '<option value="recv">💰 মালিকের টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option>';
+          document.getElementById('editType').innerHTML = '<option value="recv">💰 মালিকের টাকা জমা</option><option value="exp">🧱 সাইট খরচ</option><option value="labor">👷 লেবার / শ্রমিক</option>';
       document.getElementById('editType').value = item.type;
       document.getElementById('editDate').value = item.date;
       document.getElementById('editTitle').value = item.cat;
@@ -507,15 +553,18 @@
       const activePid = sel.value;
      const pList = db.pEntries.filter(e => e.pid === activePid).sort((a, b) => b.date.localeCompare(a.date));
 
-      let recv = 0, exp = 0;
+            let recv = 0, exp = 0;
       pList.forEach(e => { if (e.type === 'recv') recv += e.amt; else exp += e.amt; });
       document.getElementById('pRecv').innerText = '৳ ' + recv.toLocaleString('bn-BD');
       document.getElementById('pExp').innerText = '৳ ' + exp.toLocaleString('bn-BD');
       document.getElementById('pBal').innerText = '৳ ' + (recv - exp).toLocaleString('bn-BD');
 
-      document.getElementById('pList').innerHTML = pList.length ? pList.map(e =>
-        '<div class="list-item"><div><span class="badge ' + (e.type==='recv'?'bg-in':'bg-out') + '">' + (e.type==='recv'?'জমা':'খরচ') + '</span> <b>' + e.cat + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='recv'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editPEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delPEntry(' + e.id + ')">✕</button></div></div>'
-      ).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+      document.getElementById('pList').innerHTML = pList.length ? pList.map(e => {
+        const badgeCls = e.type === 'recv' ? 'bg-in' : 'bg-out';
+        const badgeTxt = e.type === 'recv' ? 'জমা' : (e.type === 'labor' ? '👷 লেবার' : 'খরচ');
+        return '<div class="list-item"><div><span class="badge ' + badgeCls + '">' + badgeTxt + '</span> <b>' + e.cat + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='recv'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editPEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delPEntry(' + e.id + ')">✕</button></div></div>';
+      }).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+
 
       let uInc = 0, uExp = 0;
       db.uEntries.forEach(e => { if (e.type === 'inc') uInc += e.amt; else uExp += e.amt; });
@@ -556,14 +605,16 @@
           rows.push({ date: e.date, title: '👤 ' + (e.cat || '') + (e.note ? ' - ' + e.note : ''), inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
-      if (val !== 'personal') {
+            if (val !== 'personal') {
         db.pEntries.filter(e => (val === 'all' || e.pid === val) && inRange(e.date)).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid);
           const isIn = e.type === 'recv';
+          const icon = e.type === 'labor' ? '👷 ' : '🏗️ ';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: '🏗️ ' + (p ? p.name + ' - ' : '') + e.cat, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: e.date, title: icon + (p ? p.name + ' - ' : '') + e.cat, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
+
 
       document.getElementById('reportSummaryBox').innerHTML =
         '<div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ' + totalIn.toLocaleString('bn-BD') + '</div></div>' +
