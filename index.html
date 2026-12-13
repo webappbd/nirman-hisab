@@ -828,30 +828,40 @@ if ('serviceWorker' in navigator) {
 
   // ৪. নেভিগেশন বার বড় করা যাতে অ্যাড ব্যানার ও বারের মাঝের ফাঁকা জায়গা পূরণ হয়
   const navFixStyle = document.createElement("style");
-    navFixStyle.innerHTML = `
+      navFixStyle.innerHTML = `
     .bottom-nav {
       display: grid !important;
       grid-template-columns: repeat(4, 1fr) !important;
       width: 100% !important;
-      height: 75px !important;
-      padding: 10px 0 12px 0 !important;
+      height: 68px !important; /* 75px থেকে কমিয়ে 68px করায় অ্যাড ব্যানারের সাথে সামান্য গ্যাপ থাকবে */
+      padding: 0 !important;
       align-items: center !important;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.08) !important;
     }
     .nav-btn {
       width: 100% !important;
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
       justify-content: center !important;
+      padding: 0 !important;
+      margin: 0 !important;
       font-size: 11px !important;
-      gap: 3px !important;
+      gap: 4px !important;
+    }
+    .hdr-title img {
+      margin-top: 6px !important;
     }
     .hdr-sub {
       margin-left: 52px !important;
-      margin-top: -4px !important;
+      margin-top: -6px !important;
     }
     body {
-      padding-bottom: 140px !important;
+      padding-bottom: 135px !important;
     }
   `;
+
 
   document.head.appendChild(navFixStyle);
 
