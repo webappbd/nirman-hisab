@@ -744,10 +744,52 @@ if ('serviceWorker' in navigator) {
   </div>
 <script>
 <script>
-// --- SLIM HEADER PROFILE + PIN SETTINGS INSIDE BACKUP MODAL ---
+<script>
+// --- SLIM HEADER PROFILE + FULL PIN LOGIN & SETUP SYSTEM ---
 (function() {
   const defaultAvatar = "https://flaticon.com";
 
+  // ১. অ্যাপ ওপেন হলে পিন স্ক্রিন দেখানো (যদি পিন সেট করা থাকে)
+  function initPinLock() {
+    const activePin = localStorage.getItem("app_custom_pin");
+    if (!activePin) return; // পিন সেট করা না থাকলে সরাসরি অ্যাপ খুলবে
+
+    const lockDiv = document.createElement("div");
+    lockDiv.id = "customPinLockScreen";
+    lockDiv.style.cssText = "position:fixed;inset:0;background:#0f172a;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif;";
+    lockDiv.innerHTML = `
+      <div style="background:#ffffff;padding:24px 20px;border-radius:16px;width:100%;max-width:320px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+        <div style="font-size:36px;margin-bottom:8px;">🔒</div>
+        <h3 style="margin:0 0 6px 0;color:#0f172a;font-size:18px;font-weight:800;">পিন দিয়ে প্রবেশ করুন</h3>
+        <p style="margin:0 0 16px 0;color:#64748b;font-size:12px;">নিরাপত্তার জন্য আপনার গোপন পিন নম্বরটি দিন</p>
+        <input type="password" inputmode="numeric" id="loginPinInput" placeholder="••••" style="width:100%;padding:12px;font-size:20px;text-align:center;letter-spacing:6px;border:2px solid #cbd5e1;border-radius:10px;margin-bottom:12px;box-sizing:border-box;outline:none;" />
+        <p id="pinErrorMsg" style="color:#dc2626;font-size:12px;margin:0 0 10px 0;display:none;font-weight:bold;">❌ ভুল পিন দিয়েছেন! আবার চেষ্টা করুন।</p>
+        <button id="unlockAppBtn" style="width:100%;background:#0284c7;color:#ffffff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;">প্রবেশ করুন</button>
+      </div>
+    `;
+    document.body.appendChild(lockDiv);
+
+    const inputEl = document.getElementById("loginPinInput");
+    const errEl = document.getElementById("pinErrorMsg");
+    const btnEl = document.getElementById("unlockAppBtn");
+
+    function verifyPin() {
+      if (inputEl.value.trim() === activePin) {
+        lockDiv.remove();
+      } else {
+        errEl.style.display = "block";
+        inputEl.value = "";
+        inputEl.focus();
+      }
+    }
+
+    btnEl.onclick = verifyPin;
+    inputEl.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") verifyPin();
+    });
+  }
+
+  // ২. হেডারে প্রোফাইল নাম ও গোল ছবি দেখানো
   function applyUserProfile() {
     const uName = localStorage.getItem("app_custom_user_name") || "";
     const uPhoto = localStorage.getItem("app_custom_user_photo") || defaultAvatar;
@@ -764,21 +806,22 @@ if ('serviceWorker' in navigator) {
     }
   }
 
-  // ব্যাকআপ পপ-আপের ভেতরে নাম, ছবি ও পিন পরিবর্তনের বাটন যুক্ত করা
+  // ৩. ব্যাকআপ পপ-আপের ভেতরে নাম, ছবি ও পিন সেটআপ বাটন যুক্ত করা
   setInterval(() => {
     const card = document.getElementById("gDriveCard");
     if (card && !document.getElementById("profileBtnInBackup")) {
       const div = document.createElement("div");
       div.id = "profileBtnInBackup";
       div.style.cssText = "margin-top:8px;";
-      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 নাম, ছবি ও পিন (PIN) পরিবর্তন করুন</button>`;
+      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 নাম, ছবি ও পিন (PIN) সেটআপ করুন</button>`;
       card.appendChild(div);
     }
   }, 800);
 
+  // ৪. প্রোফাইল ও পিন সেটআপ পপ-আপ বক্স
   window.openUserProfileBox = function() {
     let modal = document.getElementById("userProfileModal");
-    const savedPin = localStorage.getItem("app_custom_pin") || localStorage.getItem("appPin") || "";
+    const savedPin = localStorage.getItem("app_custom_pin") || "";
 
     if (!modal) {
       modal = document.createElement("div");
@@ -801,8 +844,8 @@ if ('serviceWorker' in navigator) {
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">গ্যালারি থেকে ছবি নির্বাচন করুন</label>
           <input type="file" id="upPhotoInput" accept="image/*" style="width:100%;font-size:12px;margin-bottom:10px;" />
 
-          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">নতুন অ্যাপ পিন (PIN) সেট/পরিবর্তন করুন</label>
-          <input type="number" id="upPinInput" value="${savedPin}" placeholder="৪ সংখ্যার পিন দিন (যেমন: 1234)" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px;box-sizing:border-box;" />
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">অ্যাপ লক পিন (PIN) সেট করুন (বন্ধ রাখতে ফাঁকা রাখুন)</label>
+          <input type="number" id="upPinInput" value="${savedPin}" placeholder="যেমন: 1234" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px;box-sizing:border-box;" />
 
           <button onclick="saveUserProfileData()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;">সেভ করুন</button>
         </div>`;
@@ -821,7 +864,6 @@ if ('serviceWorker' in navigator) {
             canvas.height = size;
             const ctx = canvas.getContext("2d");
             
-            // ছবি চ্যাপ্টা না হয়ে মাঝখান থেকে পারফেক্ট স্কয়ার ক্রপ হবে
             const minSide = Math.min(img.width, img.height);
             const sx = (img.width - minSide) / 2;
             const sy = (img.height - minSide) / 2;
@@ -848,11 +890,9 @@ if ('serviceWorker' in navigator) {
     localStorage.setItem("app_custom_user_name", name);
     
     if (pin) {
-      // আপনার অ্যাপের পিন যে কী-তেই সেভ থাকুক না কেন, সবগুলোতে আপডেট হবে
       localStorage.setItem("app_custom_pin", pin);
-      localStorage.setItem("appPin", pin);
-      localStorage.setItem("userPin", pin);
-      localStorage.setItem("pin", pin);
+    } else {
+      localStorage.removeItem("app_custom_pin"); // ফাঁকা রাখলে পিন লক বন্ধ হয়ে যাবে
     }
 
     if (window._tempUserPhoto) {
@@ -863,11 +903,10 @@ if ('serviceWorker' in navigator) {
     alert("প্রোফাইল ও পিন সফলভাবে সেভ হয়েছে!");
   };
 
+  initPinLock();
   setTimeout(applyUserProfile, 400);
 })();
 </script>
-
-
 
 </body>
 </html>
