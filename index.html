@@ -963,20 +963,21 @@ if ('serviceWorker' in navigator) {
     header {
       padding: 4px 16px 12px 16px !important; /* ওপরের জায়গা কমিয়ে লেখাগুলো ওপরে তুলবে */
     }
-       .bottom-nav {
+          .bottom-nav {
       display: grid !important;
       grid-template-columns: repeat(4, 1fr) !important;
       width: 100% !important;
-      height: 56px !important; /* 68px থেকে কমিয়ে 56px করা হলো */
-      padding: 0 !important;
+      height: 56px !important;
+      padding: 0 6px !important;
       align-items: center !important;
-      box-shadow: 0 -3px 10px rgba(0,0,0,0.08) !important;
+      justify-items: center !important;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important;
       background: #ffffff !important;
     }
-
     .nav-btn {
-      width: 100% !important;
-      height: 100% !important;
+      width: 90% !important;
+      height: 42px !important; /* হালকা রঙের শেডটির উচ্চতা কমিয়ে ৪২ পিক্সেল করা হলো */
+      border-radius: 10px !important; /* চারপাশ হালকা গোল হবে */
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
@@ -984,15 +985,16 @@ if ('serviceWorker' in navigator) {
       padding: 0 !important;
       margin: 0 !important;
       font-size: 11px !important;
-      gap: 4px !important;
-      border-top: 3px solid transparent !important;
+      gap: 2px !important;
+      border-top: none !important;
       transition: all 0.2s ease !important;
     }
     .nav-btn.active {
       background: #fff7ed !important;
       color: #ea580c !important;
-      border-top: 3px solid #ea580c !important;
+      border-top: none !important;
     }
+
     .hdr-title img {
       margin-top: 0 !important;
       transform: translateY(9px) !important; /* হেডার চিকন হওয়ায় ছবির পজিশন সামঞ্জস্য করা হলো */
