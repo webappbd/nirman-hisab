@@ -828,7 +828,10 @@ if ('serviceWorker' in navigator) {
 
   // ৪. নেভিগেশন বার বড় করা যাতে অ্যাড ব্যানার ও বারের মাঝের ফাঁকা জায়গা পূরণ হয়
   const navFixStyle = document.createElement("style");
-        navFixStyle.innerHTML = `
+         navFixStyle.innerHTML = `
+    header {
+      padding: 8px 16px !important; /* হেডারের ওপর-নিচের জায়গা কমাবে */
+    }
     .bottom-nav {
       display: grid !important;
       grid-template-columns: repeat(4, 1fr) !important;
@@ -841,7 +844,7 @@ if ('serviceWorker' in navigator) {
     }
     .nav-btn {
       width: 100% !important;
-      height: 75% !important;
+      height: 100% !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
@@ -853,16 +856,14 @@ if ('serviceWorker' in navigator) {
       border-top: 3px solid transparent !important;
       transition: all 0.2s ease !important;
     }
-    /* দ্বিতীয় ছবির মতো অ্যাক্টিভ বাটনে হালকা শেড ও ওপরের হাইলাইট বর্ডার */
     .nav-btn.active {
-      background: #fff7ed !important; /* হালকা কমলা শেড */
+      background: #fff7ed !important;
       color: #ea580c !important;
       border-top: 3px solid #ea580c !important;
     }
-    /* ছবিটিকে নাম ও সাব-টাইটেল দুই লাইনের ঠিক মাঝামাঝি বসানো */
     .hdr-title img {
       margin-top: 0 !important;
-      transform: translateY(11px) !important; /* দুই লেখার ঠিক মাঝখানে নামিয়ে আনবে */
+      transform: translateY(9px) !important; /* হেডার চিকন হওয়ায় ছবির পজিশন সামঞ্জস্য করা হলো */
     }
     .hdr-sub {
       margin-left: 52px !important;
