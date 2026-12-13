@@ -576,15 +576,20 @@
         '<div class="list-item"><div><span class="badge ' + (e.type==='inc'?'bg-in':'bg-out') + '">' + (e.cat || (e.type==='inc'?'আয়':'ব্যয়')) + '</span> <b>' + (e.note || '') + '</b><div style="font-size:11px;color:#64748b">' + e.date + '</div></div><div style="display:flex;align-items:center;"><b class="' + (e.type==='inc'?'green':'red') + '">৳ ' + e.amt + '</b><button class="del-btn" style="background:#e0f2fe;color:#0284c7;" onclick="editUEntry(' + e.id + ')">✏️</button><button class="del-btn" onclick="delUEntry(' + e.id + ')">✕</button></div></div>'
       ).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
 
-      document.getElementById('allProjSummary').innerHTML = db.projects.map(p => {
+     document.getElementById('allProjSummary').innerHTML = db.projects.map(p => {
         const list = db.pEntries.filter(e => e.pid === p.id);
         const r = list.filter(e => e.type === 'recv').reduce((a, b) => a + b.amt, 0);
-        const x = list.filter(e => e.type === 'exp').reduce((a, b) => a + b.amt, 0);
-        return '<div class="list-item"><div><b>' + p.name + '</b><div style="font-size:11px;color:#64748b">জমা: ৳' + r + ' | খরচ: ৳' + x + '</div></div><b class="' + (r-x>=0?'green':'red') + '">৳ ' + (r-x) + '</b></div>';
+        // সাধারণ খরচ (exp) এবং লেবার খরচ (labor) দুটোই যোগ হবে
+        const x = list.filter(e => e.type === 'exp' || e.type === 'labor').reduce((a, b) => a + b.amt, 0);
+        const totalWorkers = list.filter(e => e.type === 'labor').reduce((a, b) => a + (Number(b.lCount) || 0), 0);
+        
+        return '<div class="list-item"><div><b>' + p.name + '</b>' +
+          '<div style="font-size:11px;color:#64748b;margin-top:2px;">জমা: ৳' + r.toLocaleString('bn-BD') + ' | খরচ: ৳' + x.toLocaleString('bn-BD') + ' | 👷 শ্রমিক: ' + totalWorkers + ' জন</div></div>' +
+          '<b class="' + (r - x >= 0 ? 'green' : 'red') + '">৳ ' + (r - x).toLocaleString('bn-BD') + '</b></div>';
       }).join('');
-    }
+
     renderAll();
-    function renderReport() {
+       function renderReport() {
       const filter = document.getElementById('reportFilter');
       const cur = filter.value;
       filter.innerHTML = '<option value="all">সব প্রজেক্ট ও ব্যক্তিগত হিসাব</option><option value="personal">শুধুমাত্র ব্যক্তিগত হিসাব</option>' +
@@ -596,41 +601,96 @@
       const dTo = document.getElementById('repTo') ? document.getElementById('repTo').value : '';
       const inRange = (d) => (!dFrom || d >= dFrom) && (!dTo || d <= dTo);
 
-      let rows = [], totalIn = 0, totalOut = 0;
+      let rows = [], totalIn = 0, totalOut = 0, totalWorkers = 0;
 
       if (val === 'all' || val === 'personal') {
         db.uEntries.filter(e => inRange(e.date)).forEach(e => {
           const isIn = e.type === 'inc';
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: '👤 ' + (e.cat || '') + (e.note ? ' - ' + e.note : ''), inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({
+            date: e.date,
+            title: '👤 ' + (e.cat || '') + (e.note ? ' - ' + e.note : ''),
+            workers: '-',
+            inAmt: isIn ? e.amt : 0,
+            outAmt: !isIn ? e.amt : 0
+          });
         });
       }
-            if (val !== 'personal') {
+
+      if (val !== 'personal') {
         db.pEntries.filter(e => (val === 'all' || e.pid === val) && inRange(e.date)).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid);
           const isIn = e.type === 'recv';
           const icon = e.type === 'labor' ? '👷 ' : '🏗️ ';
+          const wCount = (e.type === 'labor' && e.lCount) ? Number(e.lCount) : 0;
+          
+          totalWorkers += wCount;
           if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: icon + (p ? p.name + ' - ' : '') + e.cat, inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+
+          rows.push({
+            date: e.date,
+            title: icon + (p ? p.name + ' - ' : '') + e.cat,
+            workers: wCount > 0 ? wCount + ' জন' : '-',
+            inAmt: isIn ? e.amt : 0,
+            outAmt: !isIn ? e.amt : 0
+          });
         });
       }
 
-
-      document.getElementById('reportSummaryBox').innerHTML =
+      // সামারি বক্স (মোট শ্রমিকসহ ৪টি বক্স)
+      const sumBox = document.getElementById('reportSummaryBox');
+      sumBox.style.gridTemplateColumns = 'repeat(2, 1fr)';
+      sumBox.innerHTML =
         '<div class="stat-box"><div class="stat-lbl">মোট জমা / আয়</div><div class="stat-val green">৳ ' + totalIn.toLocaleString('bn-BD') + '</div></div>' +
         '<div class="stat-box"><div class="stat-lbl">মোট খরচ / ব্যয়</div><div class="stat-val red">৳ ' + totalOut.toLocaleString('bn-BD') + '</div></div>' +
-        '<div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ' + (totalIn - totalOut).toLocaleString('bn-BD') + '</div></div>';
+        '<div class="stat-box"><div class="stat-lbl">নিট ব্যালেন্স</div><div class="stat-val orange">৳ ' + (totalIn - totalOut).toLocaleString('bn-BD') + '</div></div>' +
+        '<div class="stat-box"><div class="stat-lbl">👷 মোট শ্রমিক সংখ্যা</div><div class="stat-val blue">' + totalWorkers.toLocaleString('bn-BD') + ' জন</div></div>';
 
       const box = document.getElementById('reportTableBox');
       if (!rows.length) {
         box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">এই তারিখে কোনো ডাটা পাওয়া যায়নি</div>';
         return;
       }
-      let html = '<div style="display:flex;justify-content:space-between;background:#f1f5f9;padding:7px;font-weight:800;font-size:12px;border-bottom:2px solid #cbd5e1;"><span>তারিখ ও বিবরণ</span><span>জমা / খরচ</span></div>';
+
+      // প্রফেশনাল টেবিল ফরম্যাট (প্রিন্ট ও PDF-এর জন্য উপযোগী)
+      let html = `
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left;">
+            <thead>
+              <tr style="background:#f1f5f9;color:#334155;border-bottom:2px solid #cbd5e1;">
+                <th style="padding:8px 6px;border:1px solid #e2e8f0;">তারিখ</th>
+                <th style="padding:8px 6px;border:1px solid #e2e8f0;">বিবরণ</th>
+                <th style="padding:8px 6px;border:1px solid #e2e8f0;text-align:center;">শ্রমিক</th>
+                <th style="padding:8px 6px;border:1px solid #e2e8f0;text-align:right;">জমা (৳)</th>
+                <th style="padding:8px 6px;border:1px solid #e2e8f0;text-align:right;">খরচ (৳)</th>
+              </tr>
+            </thead>
+            <tbody>`;
+
       rows.forEach(r => {
-        html += '<div class="list-item"><div><b>' + r.title + '</b><div style="font-size:11px;color:#64748b;">' + r.date + '</div></div>' +
-          (r.inAmt ? '<b class="green">+ ৳' + r.inAmt + '</b>' : '<b class="red">- ৳' + r.outAmt + '</b>') + '</div>';
+        html += `
+          <tr>
+            <td style="padding:7px 6px;border:1px solid #e2e8f0;white-space:nowrap;color:#64748b;font-size:11px;">${r.date}</td>
+            <td style="padding:7px 6px;border:1px solid #e2e8f0;font-weight:600;">${r.title}</td>
+            <td style="padding:7px 6px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;font-weight:700;">${r.workers}</td>
+            <td style="padding:7px 6px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;font-weight:700;">${r.inAmt ? r.inAmt.toLocaleString('bn-BD') : '-'}</td>
+            <td style="padding:7px 6px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;font-weight:700;">${r.outAmt ? r.outAmt.toLocaleString('bn-BD') : '-'}</td>
+          </tr>`;
       });
+
+      html += `
+            </tbody>
+            <tfoot>
+              <tr style="background:#f8fafc;font-weight:800;border-top:2px solid #94a3b8;">
+                <td colspan="2" style="padding:8px 6px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>
+                <td style="padding:8px 6px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${totalWorkers} জন</td>
+                <td style="padding:8px 6px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">৳ ${totalIn.toLocaleString('bn-BD')}</td>
+                <td style="padding:8px 6px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">৳ ${totalOut.toLocaleString('bn-BD')}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>`;
+
       box.innerHTML = html;
     }
 
