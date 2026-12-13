@@ -587,7 +587,7 @@
           '<div style="font-size:11px;color:#64748b;margin-top:2px;">জমা: ৳' + r.toLocaleString('bn-BD') + ' | খরচ: ৳' + x.toLocaleString('bn-BD') + ' | 👷 শ্রমিক: ' + totalWorkers + ' জন</div></div>' +
           '<b class="' + (r - x >= 0 ? 'green' : 'red') + '">৳ ' + (r - x).toLocaleString('bn-BD') + '</b></div>';
       }).join('');
-
+      }
     renderAll();
        function renderReport() {
       const filter = document.getElementById('reportFilter');
