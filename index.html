@@ -743,11 +743,12 @@ if ('serviceWorker' in navigator) {
 <script data-cfasync="false" src="https://bicea.org/22/ee5a4e3eda4a92712215051cdacd4037"></script>
   </div>
 <script>
-// === SLIM HEADER PROFILE + SETTINGS INSIDE BACKUP MODAL ===
+<script>
+// --- SLIM HEADER PROFILE + PIN SETTINGS INSIDE BACKUP MODAL ---
 (function() {
   const defaultAvatar = "https://flaticon.com";
 
-    function applyUserProfile() {
+  function applyUserProfile() {
     const uName = localStorage.getItem("app_custom_user_name") || "";
     const uPhoto = localStorage.getItem("app_custom_user_photo") || defaultAvatar;
     const hdrTitle = document.querySelector(".hdr-title");
@@ -757,27 +758,28 @@ if ('serviceWorker' in navigator) {
 
     if (uName) {
       hdrTitle.style.cssText = "display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;";
-      hdrTitle.innerHTML = `<img src="${uPhoto}" style="width:45px;height:45px;border-radius:50%;object-fit:cover;padding: 0;background:#fff;" /><span>${uName}</span>`;
+      hdrTitle.innerHTML = `<img src="${uPhoto}" style="width:42px;height:42px;min-width:42px;border-radius:50%;object-fit:cover;object-position:center;padding:0;background:#fff;border:2px solid rgba(255,255,255,0.3);display:block;" /><span>${uName}</span>`;
     } else {
       hdrTitle.innerHTML = window._origHdrTitle;
     }
   }
 
-
-  // ব্যাকআপ পপ-আপের ভেতরে নাম ও ছবি পরিবর্তনের বাটন যুক্ত করা
+  // ব্যাকআপ পপ-আপের ভেতরে নাম, ছবি ও পিন পরিবর্তনের বাটন যুক্ত করা
   setInterval(() => {
     const card = document.getElementById("gDriveCard");
     if (card && !document.getElementById("profileBtnInBackup")) {
       const div = document.createElement("div");
       div.id = "profileBtnInBackup";
       div.style.cssText = "margin-top:8px;";
-      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 প্রোফাইল (নাম ও ছবি) পরিবর্তন করুন</button>`;
+      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 নাম, ছবি ও পিন (PIN) পরিবর্তন করুন</button>`;
       card.appendChild(div);
     }
   }, 800);
 
   window.openUserProfileBox = function() {
     let modal = document.getElementById("userProfileModal");
+    const savedPin = localStorage.getItem("app_custom_pin") || localStorage.getItem("appPin") || "";
+
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "userProfileModal";
@@ -785,17 +787,24 @@ if ('serviceWorker' in navigator) {
       modal.innerHTML = `
         <div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:360px;color:#0f172a;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <b style="font-size:15px;">👤 নাম ও ছবি পরিবর্তন করুন</b>
-            <button onclick="document.getElementById('userProfileModal').style.display='none'" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:800;cursor:pointer;">✕</button>
+            <b style="font-size:15px;">👤 প্রোফাইল ও পিন সেটআপ</b>
+            <button onclick="document.getElementById('userProfileModal').style.display='none'" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:bold;cursor:pointer;">✕</button>
           </div>
+          
           <div style="text-align:center;margin-bottom:10px;">
-            <img id="upPreview" src="${localStorage.getItem("app_custom_user_photo") || defaultAvatar}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #0284c7;" />
+            <img id="upPreview" src="${localStorage.getItem("app_custom_user_photo") || defaultAvatar}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid #0284c7;display:inline-block;" />
           </div>
+
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">আপনার বা প্রতিষ্ঠানের নাম</label>
-          <input type="text" id="upNameInput" value="${localStorage.getItem("app_custom_user_name") || ""}" placeholder="যেমন: Sumon Enterprise" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;" />
+          <input type="text" id="upNameInput" value="${localStorage.getItem("app_custom_user_name") || ""}" placeholder="যেমন: Sumon Enterprise" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;box-sizing:border-box;" />
+
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">গ্যালারি থেকে ছবি নির্বাচন করুন</label>
-          <input type="file" id="upPhotoInput" accept="image/*" style="width:100%;font-size:12px;margin-bottom:12px;" />
-          <button onclick="saveUserProfileData()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;">💾 সেভ করুন</button>
+          <input type="file" id="upPhotoInput" accept="image/*" style="width:100%;font-size:12px;margin-bottom:10px;" />
+
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">নতুন অ্যাপ পিন (PIN) সেট/পরিবর্তন করুন</label>
+          <input type="number" id="upPinInput" value="${savedPin}" placeholder="৪ সংখ্যার পিন দিন (যেমন: 1234)" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px;box-sizing:border-box;" />
+
+          <button onclick="saveUserProfileData()" style="width:100%;background:#0284c7;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;">সেভ করুন</button>
         </div>`;
       document.body.appendChild(modal);
 
@@ -807,9 +816,18 @@ if ('serviceWorker' in navigator) {
           const img = new Image();
           img.onload = function() {
             const canvas = document.createElement("canvas");
-            canvas.width = 150; canvas.height = 150;
-            canvas.getContext("2d").drawImage(img, 0, 0, 150, 150);
-            const compressed = canvas.toDataURL("image/jpeg", 0.8);
+            const size = 200;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            
+            // ছবি চ্যাপ্টা না হয়ে মাঝখান থেকে পারফেক্ট স্কয়ার ক্রপ হবে
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+            const compressed = canvas.toDataURL("image/jpeg", 0.85);
             document.getElementById("upPreview").src = compressed;
             window._tempUserPhoto = compressed;
           };
@@ -818,23 +836,37 @@ if ('serviceWorker' in navigator) {
         reader.readAsDataURL(file);
       };
     } else {
+      document.getElementById("upPinInput").value = savedPin;
       modal.style.display = "flex";
     }
   };
 
   window.saveUserProfileData = function() {
     const name = document.getElementById("upNameInput").value.trim();
+    const pin = document.getElementById("upPinInput").value.trim();
+
     localStorage.setItem("app_custom_user_name", name);
+    
+    if (pin) {
+      // আপনার অ্যাপের পিন যে কী-তেই সেভ থাকুক না কেন, সবগুলোতে আপডেট হবে
+      localStorage.setItem("app_custom_pin", pin);
+      localStorage.setItem("appPin", pin);
+      localStorage.setItem("userPin", pin);
+      localStorage.setItem("pin", pin);
+    }
+
     if (window._tempUserPhoto) {
       localStorage.setItem("app_custom_user_photo", window._tempUserPhoto);
     }
     document.getElementById("userProfileModal").style.display = "none";
     applyUserProfile();
+    alert("প্রোফাইল ও পিন সফলভাবে সেভ হয়েছে!");
   };
 
   setTimeout(applyUserProfile, 400);
 })();
 </script>
+
 
 
 </body>
