@@ -828,21 +828,31 @@ if ('serviceWorker' in navigator) {
 
   // ৪. নেভিগেশন বার বড় করা যাতে অ্যাড ব্যানার ও বারের মাঝের ফাঁকা জায়গা পূরণ হয়
   const navFixStyle = document.createElement("style");
-  navFixStyle.innerHTML = `
+    navFixStyle.innerHTML = `
     .bottom-nav {
-      height: 76px !important;
-      padding: 12px 0 14px 0 !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      width: 100% !important;
+      height: 75px !important;
+      padding: 10px 0 12px 0 !important;
       align-items: center !important;
       box-shadow: 0 -2px 8px rgba(0,0,0,0.08) !important;
     }
     .nav-btn {
-      font-size: 12px !important;
-      gap: 4px !important;
+      width: 100% !important;
+      justify-content: center !important;
+      font-size: 11px !important;
+      gap: 3px !important;
+    }
+    .hdr-sub {
+      margin-left: 52px !important;
+      margin-top: -4px !important;
     }
     body {
       padding-bottom: 140px !important;
     }
   `;
+
   document.head.appendChild(navFixStyle);
 
   // ৫. ব্যাকআপ মডালের ভেতরে ("কন্ট্রাক্টর বন্ধুদের শেয়ার করুন" বাটনের ঠিক নিচে) বাটন যুক্ত করা
