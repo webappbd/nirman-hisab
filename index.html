@@ -745,14 +745,31 @@ if ('serviceWorker' in navigator) {
 <script>
 <script>
 <script>
-// --- SLIM HEADER PROFILE + FULL PIN LOGIN & SETUP SYSTEM ---
+// --- BACKUP BUTTON + PROFILE/PIN SETUP + NAVIGATION BAR GAP FIX ---
 (function() {
-  const defaultAvatar = "https://flaticon.com";
+  const defaultAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 24 24' fill='%230284c7'><circle cx='12' cy='12' r='12' fill='%23e0f2fe'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
 
-  // ১. অ্যাপ ওপেন হলে পিন স্ক্রিন দেখানো (যদি পিন সেট করা থাকে)
+  // ১. নিচের নেভিগেশন বার বড় করা যাতে অ্যাড ব্যানার ও বারের মাঝের গ্যাপ পূরণ হয়
+  const fixNavStyle = document.createElement("style");
+  fixNavStyle.innerHTML = `
+    nav, .bottom-nav, .nav-bar, footer, [class*="bottom-nav"], [class*="navbar"] {
+      min-height: 76px !important;
+      padding-top: 12px !important;
+      padding-bottom: 14px !important;
+      display: flex !important;
+      align-items: center !important;
+      box-sizing: border-box !important;
+    }
+    body {
+      padding-bottom: 135px !important; /* নিচের কন্টেন্ট যেন ঢাকা না পড়ে */
+    }
+  `;
+  document.head.appendChild(fixNavStyle);
+
+  // ২. পিন লগইন স্ক্রিন চেক (যদি পিন সেট করা থাকে)
   function initPinLock() {
     const activePin = localStorage.getItem("app_custom_pin");
-    if (!activePin) return; // পিন সেট করা না থাকলে সরাসরি অ্যাপ খুলবে
+    if (!activePin || document.getElementById("customPinLockScreen")) return;
 
     const lockDiv = document.createElement("div");
     lockDiv.id = "customPinLockScreen";
@@ -789,7 +806,7 @@ if ('serviceWorker' in navigator) {
     });
   }
 
-  // ২. হেডারে প্রোফাইল নাম ও গোল ছবি দেখানো
+  // ৩. হেডারে প্রোফাইল নাম ও গোল ছবি দেখানো
   function applyUserProfile() {
     const uName = localStorage.getItem("app_custom_user_name") || "";
     const uPhoto = localStorage.getItem("app_custom_user_photo") || defaultAvatar;
@@ -800,25 +817,31 @@ if ('serviceWorker' in navigator) {
 
     if (uName) {
       hdrTitle.style.cssText = "display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;";
-      hdrTitle.innerHTML = `<img src="${uPhoto}" style="width:42px;height:42px;min-width:42px;border-radius:50%;object-fit:cover;object-position:center;padding:0;background:#fff;border:2px solid rgba(255,255,255,0.3);display:block;" /><span>${uName}</span>`;
+      hdrTitle.innerHTML = `<img src="${uPhoto}" style="width:42px;height:42px;min-width:42px;border-radius:50%;object-fit:cover;object-position:center;padding:0;background:#fff;border:2px solid rgba(255,255,255,0.4);display:block;" /><span>${uName}</span>`;
     } else {
       hdrTitle.innerHTML = window._origHdrTitle;
     }
   }
 
-  // ৩. ব্যাকআপ পপ-আপের ভেতরে নাম, ছবি ও পিন সেটআপ বাটন যুক্ত করা
+  // ৪. ব্যাকআপ মডালের ভেতরে ("কন্ট্রাক্টর বন্ধুদের শেয়ার করুন" বাটনের ঠিক নিচে) বাটন যুক্ত করা
   setInterval(() => {
-    const card = document.getElementById("gDriveCard");
-    if (card && !document.getElementById("profileBtnInBackup")) {
+    if (document.getElementById("profileBtnInBackup")) return;
+
+    // স্ক্রিনশটে থাকা শেয়ার বাটনটির প্যারেন্ট বক্স খুঁজে বের করা
+    const allButtons = Array.from(document.querySelectorAll("button"));
+    const shareBtn = allButtons.find(b => b.textContent && b.textContent.includes("শেয়ার করুন"));
+    const targetContainer = shareBtn ? shareBtn.parentElement : document.getElementById("gDriveCard");
+
+    if (targetContainer) {
       const div = document.createElement("div");
       div.id = "profileBtnInBackup";
-      div.style.cssText = "margin-top:8px;";
-      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:800;width:100%;cursor:pointer;">👤 নাম, ছবি ও পিন (PIN) সেটআপ করুন</button>`;
-      card.appendChild(div);
+      div.style.cssText = "margin-top:10px;width:100%;";
+      div.innerHTML = `<button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;width:100%;cursor:pointer;display:block;box-shadow:0 2px 5px rgba(2,132,199,0.3);">👤 নাম, ছবি ও পিন (PIN) সেটআপ করুন</button>`;
+      targetContainer.appendChild(div);
     }
-  }, 800);
+  }, 400);
 
-  // ৪. প্রোফাইল ও পিন সেটআপ পপ-আপ বক্স
+  // ৫. প্রোফাইল ও পিন সেটআপ পপ-আপ বক্স
   window.openUserProfileBox = function() {
     let modal = document.getElementById("userProfileModal");
     const savedPin = localStorage.getItem("app_custom_pin") || "";
@@ -826,9 +849,9 @@ if ('serviceWorker' in navigator) {
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "userProfileModal";
-      modal.style.cssText = "display:flex;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:99999;align-items:center;justify-content:center;padding:16px;";
+      modal.style.cssText = "display:flex;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999999;align-items:center;justify-content:center;padding:16px;";
       modal.innerHTML = `
-        <div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:360px;color:#0f172a;">
+        <div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:360px;color:#0f172a;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <b style="font-size:15px;">👤 প্রোফাইল ও পিন সেটআপ</b>
             <button onclick="document.getElementById('userProfileModal').style.display='none'" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;font-weight:bold;cursor:pointer;">✕</button>
@@ -892,7 +915,7 @@ if ('serviceWorker' in navigator) {
     if (pin) {
       localStorage.setItem("app_custom_pin", pin);
     } else {
-      localStorage.removeItem("app_custom_pin"); // ফাঁকা রাখলে পিন লক বন্ধ হয়ে যাবে
+      localStorage.removeItem("app_custom_pin");
     }
 
     if (window._tempUserPhoto) {
@@ -904,9 +927,10 @@ if ('serviceWorker' in navigator) {
   };
 
   initPinLock();
-  setTimeout(applyUserProfile, 400);
+  setTimeout(applyUserProfile, 300);
 })();
 </script>
+
 
 </body>
 </html>
