@@ -992,6 +992,7 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'Nirman_Hisab_Report.csv'; a.click();
     }
 
+        // GOOGLE DRIVE BACKUP & RESTORE
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -1005,9 +1006,13 @@
       gTokenClient = google.accounts.oauth2.initTokenClient({
         client_id: G_CLIENT_ID, scope: G_SCOPE,
         callback: (resp) => {
+          if (resp && resp.error) { alert("Google লগইন এরর: " + resp.error); return; }
           if (resp && resp.access_token) {
-            gAccessToken = resp.access_token; _rawSave("g_nirman_token", gAccessToken); _rawSave("g_nirman_linked", "1");
-            if (window._pRestore) { window._pRestore = false; executeDriveRestore(); } else executeDriveUpload(window._mBackup || false);
+            gAccessToken = resp.access_token;
+            _rawSave("g_nirman_token", gAccessToken);
+            _rawSave("g_nirman_linked", "1");
+            if (window._pRestore) { window._pRestore = false; executeDriveRestore(); }
+            else executeDriveUpload(window._mBackup || false);
           }
         }
       });
@@ -1020,27 +1025,50 @@
       if (!navigator.onLine) return alert("ইন্টারনেট সংযোগ চালু করুন!");
       if (!gTokenClient) return alert("Google Drive লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন!");
       window._mBackup = isManual; window._pRestore = false;
-      if (gAccessToken && localStorage.getItem("g_nirman_linked") === "1") executeDriveUpload(isManual);
-      else gTokenClient.requestAccessToken({ prompt: isManual ? "consent" : "" });
+      if (!isManual && gAccessToken && localStorage.getItem("g_nirman_linked") === "1") {
+        executeDriveUpload(false);
+      } else {
+        gTokenClient.requestAccessToken({ prompt: "" });
+      }
     }
 
     async function executeDriveUpload(isManual) {
       try {
+        if (isManual && document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "⏳ ব্যাকআপ হচ্ছে...";
         const res = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
-        if (res.status === 401) { gAccessToken = ""; localStorage.removeItem("g_nirman_token"); if (isManual && gTokenClient) gTokenClient.requestAccessToken({ prompt: "consent" }); return; }
-        const data = await res.json(), fileId = (data.files && data.files.length) ? data.files[0].id : null;
+        if (res.status === 401) {
+          gAccessToken = ""; localStorage.removeItem("g_nirman_token");
+          if (isManual && gTokenClient) gTokenClient.requestAccessToken({ prompt: "consent" });
+          return;
+        }
+        const data = await res.json();
+        const fileId = (data.files && data.files.length) ? data.files[0].id : null;
+
         const fullBackup = {
+          db: db,
           ownerDB: JSON.parse(localStorage.getItem('nirman_hisab_db_owner') || 'null'),
           contractorDB: JSON.parse(localStorage.getItem('nirman_hisab_db_contractor') || 'null'),
           personalEntries: JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]'),
-          loanPeople, uCategories
+          loanPeople: loanPeople,
+          uCategories: uCategories
         };
+
         const form = new FormData();
         form.append("metadata", new Blob([JSON.stringify({ name: "nirman_hisab_backup.json", ...(fileId ? {} : { parents: ["appDataFolder"] }) })], { type: "application/json" }));
         form.append("file", new Blob([JSON.stringify(fullBackup)], { type: "application/json" }));
         const upRes = await fetch(fileId ? `${G_API_UPLOAD}/${fileId}?uploadType=multipart` : `${G_API_UPLOAD}?uploadType=multipart`, { method: fileId ? "PATCH" : "POST", headers: { Authorization: "Bearer " + gAccessToken }, body: form });
-        if (upRes.ok) { const now = new Date().toLocaleString("bn-BD"); _rawSave("g_nirman_last", now); document.getElementById("gDriveStatus").innerText = "✅ শেষ ব্যাকআপ: " + now; if (isManual) alert("✅ Google Drive-এ সব মোডের ব্যাকআপ সফল হয়েছে!"); }
-      } catch (e) { if (isManual) alert("ব্যাকআপ ব্যর্থ হয়েছে!"); }
+        if (upRes.ok) {
+          const now = new Date().toLocaleString("bn-BD");
+          _rawSave("g_nirman_last", now);
+          if (document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "✅ শেষ ব্যাকআপ: " + now;
+          if (isManual) alert("✅ Google Drive-এ ব্যাকআপ সফল হয়েছে!");
+        } else {
+          const errTxt = await upRes.text();
+          if (isManual) alert("আপলোড এরর (" + upRes.status + "): " + errTxt);
+        }
+      } catch (e) {
+        if (isManual) alert("ব্যাকআপ ব্যর্থ হয়েছে: " + e.message);
+      }
     }
 
     function restoreFromGoogleDrive() {
