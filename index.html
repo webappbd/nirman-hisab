@@ -853,7 +853,7 @@
 
       if (val === 'shop_all' || val.startsWith('shop_')) {
         lblIn = 'দোকানে পরিশোধ'; lblOut = 'মোট মাল ক্রয়'; lblBal = 'দোকান বাকি পাবে';
-        const sid = val.startsWith('shop_') ? val.replace('shop_', '') : null;
+       const sid = (val.startsWith('shop_') && val !== 'shop_all') ? val.replace('shop_', '') : null;
         db.lEntries.filter(e => e.kind === 'shop' && (!sid || e.targetId === sid) && inRange(e.date)).forEach(e => {
           const shop = db.shops.find(x => x.id === e.targetId);
           const isPaid = e.type === 'paid';
@@ -862,7 +862,7 @@
         });
       } else if (val === 'mistry_all' || val.startsWith('mist_')) {
         lblIn = 'মিস্ত্রিকে প্রদান'; lblOut = 'মোট কাজের বিল'; lblBal = 'মিস্ত্রি বাকি পাবে';
-        const mid = val.startsWith('mist_') ? val.replace('mist_', '') : null;
+        const mid = (val.startsWith('mist_') && val !== 'mistry_all') ? val.replace('mist_', '') : null;
         db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && inRange(e.date)).forEach(e => {
           const mist = db.mistries.find(x => x.id === e.targetId);
           const isPaid = e.type === 'paid';
@@ -919,12 +919,13 @@
         </tr>`;
       });
 
-      html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:600 !important;border-top:2px solid #94a3b8;">
+         html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:600 !important;border-top:2px solid #94a3b8;">
         <td colspan="2" style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>
-        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${totalWorkers} জন</td>
-        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">৳ ${totalIn.toLocaleString('bn-BD')}</td>
-        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">৳ ${totalOut.toLocaleString('bn-BD')}</td>
+        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>
+        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td>
+        <td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td>
       </tr></tfoot></table></div>`;
+
       box.innerHTML = html;
     }
 
