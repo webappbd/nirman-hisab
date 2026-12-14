@@ -516,23 +516,30 @@
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
     // ROLE TOGGLE (HOME OWNER vs CONTRACTOR)
-    function applyUserRole() {
+       function applyUserRole() {
       const role = localStorage.getItem('nirman_user_role') || 'owner';
       const btn = document.getElementById('roleToggleBtn');
+      const subHdr = document.getElementById('mainHdrSub');
+      const mistryTabBtn = document.getElementById('subBtnMistry');
+
       if (role === 'owner') {
-        btn.innerText = '🏠 মালিক মোড';
-        document.getElementById('lblProjectSelect').innerText = 'বাড়ি / প্রজেক্ট নির্বাচন করুন';
+        btn.innerText = '🏠 মালিক মোড (বদলান)';
+        if (subHdr) subHdr.innerText = 'বাড়ির মালিকের নির্মাণ ও বাকি হিসাব';
+        document.getElementById('lblProjectSelect').innerText = 'আমার বাড়ি / প্রজেক্ট নির্বাচন';
         document.getElementById('lblStatRecv').innerText = 'আমার বাজেট / জমা';
         document.getElementById('lblStatExp').innerText = 'মোট নির্মাণ খরচ';
         document.getElementById('lblStatBal').innerText = 'বাজেট অবশিষ্ট আছে';
         document.getElementById('optRecv').innerText = '💰 নিজের বাজেট / ফান্ড জমা';
+        if (mistryTabBtn) mistryTabBtn.innerText = '👷 মিস্ত্রি বিল ও বাকি';
       } else {
-        btn.innerText = '👷 কন্ট্রাক্টর মোড';
-        document.getElementById('lblProjectSelect').innerText = 'বাড়ির মালিক / সাইট নির্বাচন';
+        btn.innerText = '👷 কন্ট্রাক্টর মোড (বদলান)';
+        if (subHdr) subHdr.innerText = 'কন্ট্রাক্টরের সাইট ও শ্রমিক হিসাব';
+        document.getElementById('lblProjectSelect').innerText = 'বাড়ির মালিক / ক্লায়েন্ট নির্বাচন';
         document.getElementById('lblStatRecv').innerText = 'মালিক থেকে জমা';
         document.getElementById('lblStatExp').innerText = 'সাইট মোট খরচ';
         document.getElementById('lblStatBal').innerText = 'হাতে আছে / পাওনা';
         document.getElementById('optRecv').innerText = '💰 মালিকের টাকা জমা';
+        if (mistryTabBtn) mistryTabBtn.innerText = '👷 সাব-কন্ট্রাক্টর / মিস্ত্রি বিল';
       }
     }
     function toggleUserRole() {
