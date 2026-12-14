@@ -593,27 +593,43 @@
       renderLedger();
     }
 
-    function saveLedgerEntry(kind) {
+        function saveLedgerEntry(kind) {
       const targetId = document.getElementById(kind === 'shop' ? 'shopSelect' : 'mistrySelect').value;
       const type = document.getElementById(kind === 'shop' ? 'sType' : 'mType').value;
       const date = document.getElementById(kind === 'shop' ? 'sDate' : 'mDate').value || todayStr;
-      const note = document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value.trim() || (type === 'paid' ? 'টাকা পরিশোধ' : 'মাল ক্রয় / কাজের বিল');
+      const rawNote = document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value.trim();
+      const note = rawNote || (type === 'paid' ? 'টাকা পরিশোধ' : 'মাল ক্রয় / কাজের বিল');
       const amt = Number(document.getElementById(kind === 'shop' ? 'sAmt' : 'mAmt').value);
 
       if (!targetId) return alert('আগে নাম যোগ করুন!');
       if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
 
-      db.lEntries.unshift({ id: Date.now(), kind, targetId, type, date, note, amt });
+      const entryId = Date.now();
+      db.lEntries.unshift({ id: entryId, kind, targetId, type, date, note, amt });
+
+      // যদি টাকা পরিশোধ/প্রদান করা হয়, তবে মূল প্রজেক্ট বাজেট থেকেও অটোমেটিক খরচ হিসেবে বাদ যাবে
+      if (type === 'paid') {
+        const activePid = document.getElementById('projectSelect').value;
+        const list = kind === 'shop' ? db.shops : db.mistries;
+        const obj = list.find(x => x.id === targetId);
+        const prefix = kind === 'shop' ? '🏪 দোকান পরিশোধ: ' : '👷‍♂️ মিস্ত্রি প্রদান: ';
+        const catText = `${prefix}${obj ? obj.name : ''} (${note})`;
+        db.pEntries.unshift({ id: entryId + 1, pid: activePid, type: 'exp', date, cat: catText, amt, linkedLedgerId: entryId });
+      }
+
       document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value = '';
       document.getElementById(kind === 'shop' ? 'sAmt' : 'mAmt').value = '';
       saveDB();
     }
 
-    function delLEntry(id) {
+
+       function delLEntry(id) {
       if (!confirm('এই লেনদেনটি মুছে ফেলবেন?')) return;
       db.lEntries = db.lEntries.filter(e => e.id !== id);
+      db.pEntries = db.pEntries.filter(e => e.linkedLedgerId !== id);
       saveDB();
     }
+
 
     function renderLedger() {
       // Populate Shop Select
