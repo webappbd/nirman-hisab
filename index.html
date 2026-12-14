@@ -94,13 +94,16 @@
   <header>
     <div class="hdr-top">
       <div style="display:flex;align-items:center;gap:8px;">
-        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <button class="menu-btn" id="hdrMenuBtn" onclick="openSidebar()">☰</button>
         <div>
           <div class="hdr-title" id="mainHdrTitle">🏗️ নির্মাণ হিসাব</div>
           <div class="hdr-sub" id="mainHdrSub">বাড়ির মালিকের নির্মাণ হিসাব</div>
         </div>
       </div>
-      <button class="role-pill" id="roleToggleBtn" onclick="handleRoleSwitch()">🏠 মালিক ⇄</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="role-pill" id="roleToggleBtn" onclick="handleRoleSwitch()">🏠 মালিক ⇄</button>
+        <button id="hdrPersBackupBtn" onclick="openModal('backupModal')" style="display:none;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 8px;border-radius:8px;font-size:12px;cursor:pointer;">⚙</button>
+      </div>
     </div>
   </header>
 
@@ -266,76 +269,88 @@
       </div>
     </div>
 
-    <!-- TAB 4A: PERSONAL INCOME/EXPENSE -->
+    <!-- TAB 4: ALL-IN-ONE PERSONAL HISAB -->
     <div id="tabPersonal" class="tab-sec">
-      <div class="card" style="background:linear-gradient(to right, #eff6ff, #ffffff);border-left:4px solid #0284c7;">
-        <div class="card-title" style="color:#0284c7;"><span>👤 আমার ব্যক্তিগত আয়-ব্যয় হিসাব</span></div>
-        <div class="grid-3">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট আয়</div><div id="uInc" class="stat-val green">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট ব্যয়</div><div id="uExp" class="stat-val red">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">হাতে জমা আছে</div><div id="uBal" class="stat-val blue">৳ 0</div></div>
-        </div>
+      <div class="sub-tabs">
+        <button class="sub-btn active" id="subPersIncBtn" onclick="switchPersonalSub('inc_exp')">💵 দৈনিক আয়-ব্যয়</button>
+        <button class="sub-btn" id="subPersLoanBtn" onclick="switchPersonalSub('dena_paona')">🤝 দেনা-পাওনা (ব্যক্তিভিত্তিক)</button>
       </div>
 
-      <div class="card">
-        <div class="grid-2">
-          <div><label>তারিখ</label><input type="date" id="uDate" /></div>
-          <div><label>ধরন</label><select id="uType" onchange="updatePersonalCats()"><option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত ব্যয়</option></select></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <label style="margin:0;">ক্যাটাগরি</label>
-          <button type="button" class="btn-chip" onclick="openManageModal('category')">+ ক্যাটাগরি যোগ</button>
-        </div>
-        <select id="uCat"></select>
-        <div class="grid-2">
-          <div><label>বিবরণ</label><input type="text" id="uNote" placeholder="ঐচ্ছিক..." /></div>
-          <div><label>টাকা (৳)</label><input type="number" id="uAmt" placeholder="0" /></div>
-        </div>
-        <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ ব্যক্তিগত হিসাব সেভ করুন</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📋 ব্যক্তিগত লেনদেন তালিকা</span></div>
-        <div id="uList"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4B: PERSONAL DENA-PAONA -->
-    <div id="tabPersonalLoan" class="tab-sec">
-      <div class="card" style="background:linear-gradient(to right, #f5f3ff, #ffffff);border-left:4px solid #7c3aed;">
-        <div class="card-title" style="color:#7c3aed;"><span>🤝 ব্যক্তিগত দেনা-পাওনা (ধার/বাকি)</span></div>
-        <div class="grid-3">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">আমি পাবো (পাওনা)</div><div id="pLoanGive" class="stat-val green">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">দিতে হবে (দেনা)</div><div id="pLoanTake" class="stat-val red">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">নিট ব্যালেন্স</div><div id="pLoanNet" class="stat-val purple">৳ 0</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="grid-2">
-          <div>
-            <label>লেনদেনের ধরন</label>
-            <select id="plType">
-              <option value="give">📤 ধার দিলাম (আমার পাওনা)</option>
-              <option value="got_back">📥 পাওনা ফেরত পেলাম</option>
-              <option value="take">📥 ধার নিলাম (আমার দেনা)</option>
-              <option value="paid_back">📤 দেনা পরিশোধ করলাম</option>
-            </select>
+      <!-- SUB-SECTION A: INCOME / EXPENSE -->
+      <div id="secPersIncExp">
+        <div class="card" style="background:linear-gradient(to right, #eff6ff, #ffffff);border-left:4px solid #0284c7;">
+          <div class="grid-3">
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট আয়</div><div id="uInc" class="stat-val green">৳ 0</div></div>
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট ব্যয়</div><div id="uExp" class="stat-val red">৳ 0</div></div>
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl">হাতে জমা আছে</div><div id="uBal" class="stat-val blue">৳ 0</div></div>
           </div>
-          <div><label>তারিখ</label><input type="date" id="plDate" /></div>
         </div>
-        <div class="grid-2">
-          <div><label>ব্যক্তির নাম *</label><input type="text" id="plPerson" placeholder="যেমন: রফিকুল ইসলাম" /></div>
-          <div><label>টাকা (৳)</label><input type="number" id="plAmt" placeholder="0" /></div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div><label>তারিখ</label><input type="date" id="uDate" /></div>
+            <div><label>ধরন</label><select id="uType" onchange="updatePersonalCats()"><option value="inc">💵 ব্যক্তিগত আয়</option><option value="exp">🛒 ব্যক্তিগত ব্যয়</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label style="margin:0;">ক্যাটাগরি</label>
+            <button type="button" class="btn-chip" onclick="openManageModal('category')">+ ক্যাটাগরি যোগ</button>
+          </div>
+          <select id="uCat"></select>
+          <div class="grid-2">
+            <div><label>বিবরণ</label><input type="text" id="uNote" placeholder="ঐচ্ছিক..." /></div>
+            <div><label>টাকা (৳)</label><input type="number" id="uAmt" placeholder="0" /></div>
+          </div>
+          <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ ব্যক্তিগত হিসাব সেভ করুন</button>
         </div>
-        <label>নোট / বিবরণ (ঐচ্ছিক)</label>
-        <input type="text" id="plNote" placeholder="যেমন: জরুরি প্রয়োজনে ধার..." />
-        <button class="btn-primary" style="background:#7c3aed;" onclick="savePersonalLoan()">✅ দেনা-পাওনা সেভ করুন</button>
+
+        <div class="card">
+          <div class="card-title"><span>📋 ব্যক্তিগত আয়-ব্যয় তালিকা</span></div>
+          <div id="uList"></div>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>📋 দেনা-পাওনার তালিকা</span></div>
-        <div id="plList"></div>
+      <!-- SUB-SECTION B: PERSON-WISE DENA-PAONA -->
+      <div id="secPersDenaPaona" style="display:none;">
+        <div class="card" style="background:linear-gradient(to right, #f5f3ff, #ffffff);border-left:4px solid #7c3aed;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="margin:0;font-weight:600 !important;color:#5b21b6;">ব্যক্তি নির্বাচন করুন:</label>
+            <button type="button" class="btn-chip" onclick="openLoanPersonModal()">+ নতুন ব্যক্তি যোগ</button>
+          </div>
+          <select id="loanPersonSelect" onchange="renderPersonalLoans()" style="font-weight:500 !important;"></select>
+          <div id="loanPersonInfo" style="font-size:11px;color:#64748b;margin-bottom:8px;"></div>
+
+          <div class="grid-3">
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl">আমি দিয়েছি (পাওনা)</div><div id="pLoanGive" class="stat-val green">৳ 0</div></div>
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl">আমি নিয়েছি (দেনা)</div><div id="pLoanTake" class="stat-val red">৳ 0</div></div>
+            <div class="stat-box" style="background:#fff;"><div class="stat-lbl" id="pLoanStatusLbl">বর্তমান অবস্থা</div><div id="pLoanNet" class="stat-val purple">৳ 0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color:#7c3aed;"><span>🤝 দেনা-পাওনা এন্ট্রি</span></div>
+          <div class="grid-2">
+            <div>
+              <label>লেনদেনের ধরন</label>
+              <select id="plType">
+                <option value="give">📤 তাকে ধার দিলাম (আমি পাবো)</option>
+                <option value="got_back">📥 সে আমাকে ফেরত দিলো</option>
+                <option value="take">📥 তার থেকে ধার নিলাম (সে পাবে)</option>
+                <option value="paid_back">📤 তাকে পরিশোধ করলাম</option>
+              </select>
+            </div>
+            <div><label>তারিখ</label><input type="date" id="plDate" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>বিবরণ (ঐচ্ছিক)</label><input type="text" id="plNote" placeholder="যেমন: জরুরি প্রয়োজনে..." /></div>
+            <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="plAmt" placeholder="0" /></div>
+          </div>
+          <button class="btn-primary" style="background:#7c3aed;" onclick="savePersonalLoan()">✅ হিসাব সেভ করুন</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📋 এই ব্যক্তির সাথে লেনদেনের তালিকা</span></div>
+          <div id="plList"></div>
+        </div>
       </div>
     </div>
     <!-- TAB 5: SEPARATE REPORTS -->
@@ -371,6 +386,16 @@
     </div>
   </div>
 
+  <div id="loanPersonModal" class="modal" onclick="if(event.target===this)closeModal('loanPersonModal')">
+    <div class="modal-box">
+      <div class="card-title"><span style="color:#7c3aed;">➕ নতুন ব্যক্তি যোগ করুন</span><button onclick="closeModal('loanPersonModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
+      <label>ব্যক্তির নাম *</label><input type="text" id="inLpName" placeholder="যেমন: রফিকুল ইসলাম" />
+      <label>ঠিকানা (ঐচ্ছিক)</label><input type="text" id="inLpAddr" placeholder="যেমন: রংপুর" />
+      <label>মোবাইল নম্বর (ঐচ্ছিক)</label><input type="tel" id="inLpPhone" placeholder="017XXXXXXXX" />
+      <button class="btn-primary" style="background:#7c3aed;" onclick="saveLoanPerson()">💾 ব্যক্তি সেভ করুন</button>
+    </div>
+  </div>
+
   <div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')">
     <div class="modal-box">
       <div class="card-title"><span id="manageTitle">ম্যানেজ করুন</span><button onclick="closeModal('manageModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
@@ -402,8 +427,7 @@
     <button class="nav-btn const-nav active" onclick="switchTab('tabProject', this)">🏗️<span>সাইট/বাড়ি</span></button>
     <button class="nav-btn const-nav" onclick="switchTab('tabLedger', this); renderLedger();">🏪<span>দোকান/মিস্ত্রি</span></button>
     <button class="nav-btn const-nav" onclick="switchTab('tabCalc', this)">🧮<span>ক্যালকুলেটর</span></button>
-    <button class="nav-btn pers-nav" style="display:none;" onclick="switchTab('tabPersonal', this)">💵<span>আয়-ব্যয়</span></button>
-    <button class="nav-btn pers-nav" style="display:none;" onclick="switchTab('tabPersonalLoan', this); renderPersonalLoans();">🤝<span>দেনা-পাওনা</span></button>
+    <button class="nav-btn pers-nav" style="display:none;" onclick="switchTab('tabPersonal', this)">👤<span>ব্যক্তিগত হিসাব</span></button>
     <button class="nav-btn" id="navReportBtn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
   </div>
   <script>
@@ -419,6 +443,7 @@
       exp: ['🛒 সংসার ও বাজার', '🏍️ যাতায়াত / তেল', '🏥 চিকিৎসা / ওষুধ', '📱 মোবাইল / বিল', '🧾 অন্যান্য খরচ']
     };
     let personalLoans = JSON.parse(localStorage.getItem('nirman_personal_loans') || '[]');
+    let loanPeople = JSON.parse(localStorage.getItem('nirman_loan_people') || 'null') || [{ id: 'lp1', name: 'সাধারণ ব্যক্তি', address: '', phone: '' }];
 
     function getRoleDBKey() {
       const role = localStorage.getItem('nirman_user_role') || 'owner';
@@ -444,7 +469,6 @@
       if (!db.shops) db.shops = [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }];
       if (!db.mistries) db.mistries = [{ id: 'm1', name: 'প্রধান রাজমিস্ত্রি' }];
       if (!db.lEntries) db.lEntries = [];
-      if (!db.uEntries) db.uEntries = [];
       const savedActive = localStorage.getItem(key + '_active_pid');
       activeProjectId = (savedActive && db.projects.some(p => p.id === savedActive)) ? savedActive : db.projects[0].id;
     }
@@ -586,16 +610,22 @@
       const mTab = document.getElementById('subBtnMistry');
       const pinnedBar = document.getElementById('pinnedProjectBar');
       const nav = document.getElementById('mainBottomNav');
+      const menuBtn = document.getElementById('hdrMenuBtn');
+      const persBackupBtn = document.getElementById('hdrPersBackupBtn');
 
       if (role === 'personal') {
         subHdr.innerText = 'Daily Amar Hisab - ব্যক্তিগত হিসাব';
         if (pinnedBar) pinnedBar.style.display = 'none';
-        nav.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        if (menuBtn) menuBtn.style.display = 'none';
+        if (persBackupBtn) persBackupBtn.style.display = 'inline-block';
+        nav.style.gridTemplateColumns = 'repeat(2, 1fr)';
         document.querySelectorAll('.const-nav').forEach(b => b.style.display = 'none');
         document.querySelectorAll('.pers-nav').forEach(b => b.style.display = 'flex');
         switchTab('tabPersonal', document.querySelectorAll('.pers-nav')[0]);
       } else {
         if (pinnedBar) pinnedBar.style.display = 'block';
+        if (menuBtn) menuBtn.style.display = 'flex';
+        if (persBackupBtn) persBackupBtn.style.display = 'none';
         nav.style.gridTemplateColumns = 'repeat(4, 1fr)';
         document.querySelectorAll('.const-nav').forEach(b => b.style.display = 'flex');
         document.querySelectorAll('.pers-nav').forEach(b => b.style.display = 'none');
@@ -757,6 +787,35 @@
       else { const arr = _manageMode === 'shop' ? 'shops' : 'mistries'; if (db[arr].length <= 1) return; db[arr] = db[arr].filter(x => x.id !== key); saveDB(); }
       renderManageList();
     }
+    function switchPersonalSub(sub) {
+      document.getElementById('secPersIncExp').style.display = sub === 'inc_exp' ? 'block' : 'none';
+      document.getElementById('secPersDenaPaona').style.display = sub === 'dena_paona' ? 'block' : 'none';
+      document.getElementById('subPersIncBtn').classList.toggle('active', sub === 'inc_exp');
+      document.getElementById('subPersLoanBtn').classList.toggle('active', sub === 'dena_paona');
+      if (sub === 'dena_paona') renderPersonalLoans();
+    }
+
+    function openLoanPersonModal() {
+      document.getElementById('inLpName').value = '';
+      document.getElementById('inLpAddr').value = '';
+      document.getElementById('inLpPhone').value = '';
+      openModal('loanPersonModal');
+    }
+
+    function saveLoanPerson() {
+      const name = document.getElementById('inLpName').value.trim();
+      const address = document.getElementById('inLpAddr').value.trim();
+      const phone = document.getElementById('inLpPhone').value.trim();
+      if (!name) return alert('ব্যক্তির নাম লিখুন!');
+      const newId = 'lp' + Date.now();
+      loanPeople.push({ id: newId, name, address, phone });
+      localStorage.setItem('nirman_loan_people', JSON.stringify(loanPeople));
+      closeModal('loanPersonModal');
+      renderPersonalLoans();
+      document.getElementById('loanPersonSelect').value = newId;
+      renderPersonalLoans();
+    }
+
     function savePersonalEntry() {
       const type = document.getElementById('uType').value, cat = document.getElementById('uCat').value, date = document.getElementById('uDate').value || todayStr, note = document.getElementById('uNote').value.trim(), amt = Number(document.getElementById('uAmt').value);
       if (!amt || amt <= 0) return alert('সঠিক টাকা লিখুন!');
@@ -775,12 +834,14 @@
     }
 
     function savePersonalLoan() {
-      const type = document.getElementById('plType').value, date = document.getElementById('plDate').value || todayStr, person = document.getElementById('plPerson').value.trim(), amt = Number(document.getElementById('plAmt').value), note = document.getElementById('plNote').value.trim();
-      if (!person) return alert('ব্যক্তির নাম লিখুন!');
+      const personId = document.getElementById('loanPersonSelect').value;
+      const pObj = loanPeople.find(x => x.id === personId);
+      const type = document.getElementById('plType').value, date = document.getElementById('plDate').value || todayStr, amt = Number(document.getElementById('plAmt').value), note = document.getElementById('plNote').value.trim();
+      if (!personId || !pObj) return alert('আগে ব্যক্তি নির্বাচন করুন!');
       if (!amt || amt <= 0) return alert('সঠিক টাকা লিখুন!');
-      personalLoans.unshift({ id: Date.now(), type, date, person, amt, note });
+      personalLoans.unshift({ id: Date.now(), personId, person: pObj.name, type, date, amt, note });
       localStorage.setItem('nirman_personal_loans', JSON.stringify(personalLoans));
-      document.getElementById('plPerson').value = ''; document.getElementById('plAmt').value = ''; document.getElementById('plNote').value = '';
+      document.getElementById('plAmt').value = ''; document.getElementById('plNote').value = '';
       renderPersonalLoans();
     }
     function delPersonalLoan(id) {
@@ -789,23 +850,54 @@
       localStorage.setItem('nirman_personal_loans', JSON.stringify(personalLoans));
       renderPersonalLoans();
     }
+
     function renderPersonalLoans() {
-      let give = 0, take = 0;
-      personalLoans.forEach(x => {
-        if (x.type === 'give') give += x.amt; else if (x.type === 'got_back') give -= x.amt;
-        else if (x.type === 'take') take += x.amt; else if (x.type === 'paid_back') take -= x.amt;
-      });
-      if (document.getElementById('pLoanGive')) {
-        document.getElementById('pLoanGive').innerText = '৳ ' + give.toLocaleString('bn-BD');
-        document.getElementById('pLoanTake').innerText = '৳ ' + take.toLocaleString('bn-BD');
-        document.getElementById('pLoanNet').innerText = '৳ ' + (give - take).toLocaleString('bn-BD');
+      const sel = document.getElementById('loanPersonSelect'); if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = loanPeople.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      if (loanPeople.some(p => p.id === cur)) sel.value = cur;
+      const pid = sel.value, pObj = loanPeople.find(p => p.id === pid);
+
+      const infoEl = document.getElementById('loanPersonInfo');
+      if (infoEl && pObj) {
+        const meta = [];
+        if (pObj.address) meta.push(`📍 ${pObj.address}`);
+        if (pObj.phone) meta.push(`📞 ${pObj.phone}`);
+        infoEl.innerHTML = meta.length ? meta.join(' | ') + (pObj.phone ? ` <a href="tel:${pObj.phone}" style="background:#16a34a;color:#fff;padding:1px 6px;border-radius:4px;text-decoration:none;margin-left:5px;">কল</a>` : '') : '';
       }
-      const box = document.getElementById('plList'); if (!box) return;
+
+      const items = personalLoans.filter(x => x.personId === pid || (!x.personId && pid === 'lp1'));
+      let netGive = 0, netTake = 0;
+      items.forEach(x => {
+        if (x.type === 'give') netGive += x.amt; else if (x.type === 'got_back') netGive -= x.amt;
+        else if (x.type === 'take') netTake += x.amt; else if (x.type === 'paid_back') netTake -= x.amt;
+      });
+
+      const finalBal = netGive - netTake;
+      document.getElementById('pLoanGive').innerText = '৳ ' + Math.max(0, netGive).toLocaleString('bn-BD');
+      document.getElementById('pLoanTake').innerText = '৳ ' + Math.max(0, netTake).toLocaleString('bn-BD');
+      
+      const statusLbl = document.getElementById('pLoanStatusLbl'), netValEl = document.getElementById('pLoanNet');
+      if (finalBal > 0) {
+        statusLbl.innerText = '✅ আমি পাবো';
+        netValEl.innerText = '৳ ' + finalBal.toLocaleString('bn-BD');
+        netValEl.className = 'stat-val green';
+      } else if (finalBal < 0) {
+        statusLbl.innerText = '⚠️ সে পাবে (দেনা)';
+        netValEl.innerText = '৳ ' + Math.abs(finalBal).toLocaleString('bn-BD');
+        netValEl.className = 'stat-val red';
+      } else {
+        statusLbl.innerText = 'হিসাব সমান';
+        netValEl.innerText = '৳ 0';
+        netValEl.className = 'stat-val purple';
+      }
+
+      const box = document.getElementById('plList');
       const labels = { give: '📤 ধার দিলাম', got_back: '📥 ফেরত পেলাম', take: '📥 ধার নিলাম', paid_back: '📤 পরিশোধ করলাম' };
-      box.innerHTML = personalLoans.length ? personalLoans.map(x => {
+      box.innerHTML = items.length ? items.map(x => {
         const isPos = (x.type === 'got_back' || x.type === 'take');
-        return `<div class="list-item"><div><span class="badge ${isPos ? 'bg-in' : 'bg-out'}">${labels[x.type]}</span> <b>${x.person}</b>${x.note ? ` <span style="font-size:11px;color:#475569;">(${x.note})</span>` : ''}<div style="font-size:11px;color:#64748b">${x.date}</div></div><div style="display:flex;align-items:center;"><b class="${isPos ? 'green' : 'red'}" style="white-space:nowrap;">৳ ${x.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delPersonalLoan(${x.id})">✕</button></div></div>`;
-      }).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো দেনা-পাওনার হিসাব নেই</div>';
+        return `<div class="list-item"><div><span class="badge ${isPos ? 'bg-in' : 'bg-out'}">${labels[x.type]}</span> <b>${x.note || labels[x.type]}</b><div style="font-size:11px;color:#64748b">${x.date}</div></div><div style="display:flex;align-items:center;"><b class="${isPos ? 'green' : 'red'}" style="white-space:nowrap;">৳ ${x.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delPersonalLoan(${x.id})">✕</button></div></div>`;
+      }).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">এই ব্যক্তির সাথে কোনো লেনদেন নেই</div>';
     }
 
     function renderAll() {
@@ -844,7 +936,8 @@
       if (role === 'personal') {
         filter.innerHTML =
           '<option value="personal_inc_exp">👤 ব্যক্তিগত আয়-ব্যয় রিপোর্ট</option>' +
-          '<option value="personal_loan">🤝 ব্যক্তিগত দেনা-পাওনা (ধার/বাকি) রিপোর্ট</option>';
+          '<option value="personal_loan_all">🤝 সব ব্যক্তির দেনা-পাওনা রিপোর্ট</option>' +
+          loanPeople.map(p => `<option value="lp_${p.id}">👤 ব্যক্তি: ${p.name}</option>`).join('');
       } else {
         const activeProj = db.projects.find(p => p.id === activeProjectId);
         const pName = activeProj ? activeProj.name : 'বর্তমান প্রজেক্ট';
@@ -870,10 +963,11 @@
           const isIn = e.type === 'inc'; if (isIn) totalIn += e.amt; else totalOut += e.amt;
           rows.push({ date: e.date, title: `👤 ${e.cat}${e.note ? ' - ' + e.note : ''}`, workers: '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
-      } else if (val === 'personal_loan') {
-        lblIn = 'ফেরত / ধার গ্রহণ'; lblOut = 'ধার প্রদান / পরিশোধ'; lblBal = 'নিট পাওনা/দেনা';
+      } else if (val === 'personal_loan_all' || val.startsWith('lp_')) {
+        lblIn = 'ফেরত / ধার গ্রহণ'; lblOut = 'ধার প্রদান / পরিশোধ'; lblBal = 'নিট পাওনা (+) / দেনা (-)';
+        const lpid = val.startsWith('lp_') ? val.replace('lp_', '') : null;
         const labels = { give: 'ধার দিলাম', got_back: 'ফেরত পেলাম', take: 'ধার নিলাম', paid_back: 'পরিশোধ করলাম' };
-        personalLoans.filter(x => inRange(x.date)).forEach(x => {
+        personalLoans.filter(x => (!lpid || x.personId === lpid) && inRange(x.date)).forEach(x => {
           const isPos = (x.type === 'got_back' || x.type === 'take');
           if (isPos) totalIn += x.amt; else totalOut += x.amt;
           rows.push({ date: x.date, title: `🤝 ${x.person} (${labels[x.type]})${x.note ? ' - ' + x.note : ''}`, workers: '-', inAmt: isPos ? x.amt : 0, outAmt: !isPos ? x.amt : 0 });
@@ -903,7 +997,7 @@
         });
       }
 
-      const balAmt = (val === 'shop_all' || val.startsWith('shop_') || val === 'mistry_all' || val.startsWith('mist_')) ? (totalOut - totalIn) : (totalIn - totalOut);
+      const balAmt = (val === 'shop_all' || val.startsWith('shop_') || val === 'mistry_all' || val.startsWith('mist_') || val === 'personal_loan_all' || val.startsWith('lp_')) ? (totalOut - totalIn) : (totalIn - totalOut);
       document.getElementById('reportSummaryBox').innerHTML = `<div class="stat-box"><div class="stat-lbl">${lblIn}</div><div class="stat-val green">৳ ${totalIn.toLocaleString('bn-BD')}</div></div><div class="stat-box"><div class="stat-lbl">${lblOut}</div><div class="stat-val red">৳ ${totalOut.toLocaleString('bn-BD')}</div></div><div class="stat-box"><div class="stat-lbl">${lblBal}</div><div class="stat-val orange">৳ ${balAmt.toLocaleString('bn-BD')}</div></div><div class="stat-box"><div class="stat-lbl">👷 মোট শ্রমিক</div><div class="stat-val blue">${totalWorkers.toLocaleString('bn-BD')} জন</div></div>`;
 
       const box = document.getElementById('reportTableBox');
@@ -963,7 +1057,7 @@
           ownerDB: JSON.parse(localStorage.getItem('nirman_hisab_db_owner') || 'null'),
           contractorDB: JSON.parse(localStorage.getItem('nirman_hisab_db_contractor') || 'null'),
           personalEntries: JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]'),
-          personalLoans, uCategories
+          personalLoans, loanPeople, uCategories
         };
         const form = new FormData();
         form.append("metadata", new Blob([JSON.stringify({ name: "nirman_hisab_backup.json", ...(fileId ? {} : { parents: ["appDataFolder"] }) })], { type: "application/json" }));
@@ -990,12 +1084,14 @@
           if (parsed.contractorDB) localStorage.setItem('nirman_hisab_db_contractor', JSON.stringify(parsed.contractorDB));
           if (parsed.personalEntries) localStorage.setItem('nirman_personal_entries', JSON.stringify(parsed.personalEntries));
           if (parsed.personalLoans) { personalLoans = parsed.personalLoans; localStorage.setItem('nirman_personal_loans', JSON.stringify(personalLoans)); }
+          if (parsed.loanPeople) { loanPeople = parsed.loanPeople; localStorage.setItem('nirman_loan_people', JSON.stringify(loanPeople)); }
           if (parsed.uCategories) { uCategories = parsed.uCategories; saveUCats(); }
           loadCurrentRoleDB(); renderSidebarProjects(); renderAll(); renderLedger(); renderPersonalLoans();
           alert("✅ সব ডাটা সফলভাবে রিস্টোর হয়েছে!"); closeModal("backupModal");
         }
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে!"); }
     }
+
     function shareNirmanApp() {
       if (navigator.share) navigator.share({ title: "নির্মাণ হিসাব", text: "বাড়ি নির্মাণ, দোকান বাকি, মিস্ত্রি বিল ও ব্যক্তিগত হিসাব অ্যাপ:", url: window.location.href }).catch(() => {});
       else { navigator.clipboard.writeText(window.location.href); alert("অ্যাপের লিংক কপি হয়েছে!"); }
