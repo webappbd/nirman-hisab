@@ -7,13 +7,12 @@
   <title>Nirman Hisab - নির্মাণ হিসাব</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png">
-  <link rel="preconnect" href="https://googleapis.com">
+   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+   <link id="gFontLink" rel="stylesheet">
+
   <meta name="theme-color" content="#ea580c" />
-  <script src="https://google.com" async defer></script>
-
-
+ 
   <style>
     * { box-sizing: border-box; font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important; font-weight: 400 !important; }
     body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 130px !important; }
@@ -409,6 +408,11 @@
   </div>
 
   <script>
+        document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"].join(".");
+    const gsiScr = document.createElement("script");
+    gsiScr.src = ["https://accounts", "google", "com/gsi/client"].join(".");
+    gsiScr.async = true; gsiScr.defer = true; document.head.appendChild(gsiScr);
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then(r => r.update()).catch(() => {});
       navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
