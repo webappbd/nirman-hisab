@@ -271,11 +271,10 @@
         </div>
       </div>
     </div>
-    <!-- TAB 3: MATERIAL & COST ESTIMATOR -->
+    <!-- TAB 3: MATERIAL & COST ESTIMATOR (WITH LIVE MARKET RATES) -->
     <div id="tabCalc" class="tab-sec">
       <div class="card">
-        <div class="card-title" style="color:#c2410c;"><span>🧮 বাড়ি নির্মাণের মালামাল ও খরচ ক্যালকুলেটর</span></div>
-        <p style="font-size:11px;color:#64748b;margin:0 0 10px 0;">ঘরের দৈর্ঘ্য ও প্রস্থ (ফুট) এবং তলা সংখ্যা দিলে আনুমানিক রড, সিমেন্ট, ইট, বালু, পাথর ও মোট খরচ বের হবে।</p>
+        <div class="card-title" style="color:#c2410c;"><span>🧮 বাড়ি নির্মাণের মালামাল ও বাজার দর ক্যালকুলেটর</span></div>
         <div class="grid-3">
           <div>
             <label>দৈর্ঘ্য (ফুট)</label>
@@ -290,35 +289,59 @@
             <input type="number" id="cFloor" value="1" min="1" oninput="calculateEstimate()" />
           </div>
         </div>
-        <div class="grid-2">
+        <div style="background:#f8fafc;padding:7px 10px;border-radius:8px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;color:#475569;">মোট নির্মাণ এরিয়া:</span>
+          <b id="cTotalSqft" style="font-size:13px;color:#ea580c;">0 বর্গফুট</b>
+        </div>
+
+        <div style="font-size:12px;font-weight:600 !important;color:#0284c7;margin:6px 0;">🛒 বর্তমান বাজার দর বসান (পরিবর্তনযোগ্য):</div>
+        <div class="grid-3">
           <div>
-            <label>নির্মাণের ধরন</label>
-            <select id="cQuality" onchange="calculateEstimate()">
-              <option value="1800">সাধারণ মান (৳১,৮০০/বর্গফুট)</option>
-              <option value="2200" selected>মধ্যম ও মজবুত (৳২,২০০/বর্গফুট)</option>
-              <option value="2800">আধুনিক ও ফিনিশিংসহ (৳২,৮০০/বর্গফুট)</option>
-            </select>
+            <label>রড (প্রতি কেজি ৳)</label>
+            <input type="number" id="rateRod" value="95" oninput="calculateEstimate()" />
           </div>
           <div>
-            <label>মোট এরিয়া (স্কয়ার ফিট)</label>
-            <input type="text" id="cTotalSqft" readonly value="0 বর্গফুট" style="background:#f8fafc;font-weight:600 !important;" />
+            <label>সিমেন্ট (প্রতি বস্তা ৳)</label>
+            <input type="number" id="rateCement" value="530" oninput="calculateEstimate()" />
+          </div>
+          <div>
+            <label>ইট (প্রতি পিস ৳)</label>
+            <input type="number" id="rateBrick" value="12" oninput="calculateEstimate()" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label>বালু (প্রতি CFT ৳)</label>
+            <input type="number" id="rateSand" value="35" oninput="calculateEstimate()" />
+          </div>
+          <div>
+            <label>পাথর/খোয়া (CFT ৳)</label>
+            <input type="number" id="rateStone" value="140" oninput="calculateEstimate()" />
+          </div>
+          <div>
+            <label>মিস্ত্রি ও অন্যান্য (/ft²)</label>
+            <input type="number" id="rateLabor" value="450" oninput="calculateEstimate()" />
           </div>
         </div>
       </div>
 
-      <div class="card" id="calcResultCard" style="background:#fffbeb;border-color:#fde68a;">
-        <div class="card-title" style="color:#92400e;"><span>📊 আনুমানিক মালামাল ও বাজেট তালিকা</span></div>
+      <div class="card" style="background:#fffbeb;border-color:#fde68a;">
+        <div class="card-title" style="color:#92400e;"><span>📊 মালামালের পরিমাণ ও বাজার দর অনুযায়ী খরচ</span></div>
         <div class="grid-2" style="margin-bottom:8px;">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড (Rod)</div><div id="estRod" class="stat-val blue">0 কেজি (0 টন)</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট (Cement)</div><div id="estCement" class="stat-val orange">0 বস্তা</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🟥 ইট (Bricks)</div><div id="estBrick" class="stat-val red">0 পিস</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু (Sand)</div><div id="estSand" class="stat-val purple">0 সিএফটি</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="estStone" class="stat-val">0 সিএফটি</div></div>
-          <div class="stat-box" style="background:#dcfce7;border-color:#86efac;"><div class="stat-lbl" style="color:#166534;">💰 আনুমানিক মোট খরচ</div><div id="estCost" class="stat-val green">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড (Rod)</div><div id="estRod" class="stat-val blue">0 কেজি</div><div id="costRod" style="font-size:11px;color:#64748b;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট (Cement)</div><div id="estCement" class="stat-val orange">0 বস্তা</div><div id="costCement" style="font-size:11px;color:#64748b;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🟥 ইট (Bricks)</div><div id="estBrick" class="stat-val red">0 পিস</div><div id="costBrick" style="font-size:11px;color:#64748b;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু (Sand)</div><div id="estSand" class="stat-val purple">0 সিএফটি</div><div id="costSand" style="font-size:11px;color:#64748b;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="estStone" class="stat-val">0 সিএফটি</div><div id="costStone" style="font-size:11px;color:#64748b;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">👷 মিস্ত্রি ও ফিটিংস</div><div class="stat-val">মজুরি ও অন্যান্য</div><div id="costLabor" style="font-size:11px;color:#64748b;">৳ 0</div></div>
         </div>
-        <div style="font-size:10px;color:#78350f;">* এটি সিভিল ইঞ্জিনিয়ারিং স্ট্যান্ডার্ড থাম্ব-রুল অনুযায়ী একটি আনুমানিক হিসাব। মাটির ধরন ও ডিজাইন ভেদে কিছুটা কম-বেশি হতে পারে।</div>
+        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:10px;text-align:center;">
+          <div style="font-size:12px;color:#166534;">💰 বর্তমান বাজার দরে সর্বমোট আনুমানিক খরচ</div>
+          <div id="estCost" style="font-size:18px !important;font-weight:600 !important;color:#15803d;margin-top:2px;">৳ 0</div>
+        </div>
       </div>
     </div>
+
 
     <!-- TAB 4: PERSONAL INCOME/EXPENSE -->
     <div id="tabPersonal" class="tab-sec">
@@ -520,29 +543,55 @@
     applyUserRole();
 
     // MATERIAL & COST CALCULATOR
-    function calculateEstimate() {
+        function calculateEstimate() {
       const len = Number(document.getElementById('cLen').value) || 0;
       const wid = Number(document.getElementById('cWid').value) || 0;
       const floor = Number(document.getElementById('cFloor').value) || 1;
-      const rate = Number(document.getElementById('cQuality').value) || 2200;
-
       const sqft = len * wid * floor;
-      document.getElementById('cTotalSqft').value = sqft.toLocaleString('bn-BD') + ' বর্গফুট';
 
+      document.getElementById('cTotalSqft').innerText = sqft.toLocaleString('bn-BD') + ' বর্গফুট';
+
+      // মালামালের পরিমাণ (সিভিল ইঞ্জিনিয়ারিং স্ট্যান্ডার্ড থাম্ব-রুল)
       const rodKg = Math.round(sqft * 4.5);
-      const rodTon = (rodKg / 1000).toFixed(2);
       const cementBags = Math.round(sqft * 0.45);
       const bricks = Math.round(sqft * 22);
       const sandCft = Math.round(sqft * 1.4);
       const stoneCft = Math.round(sqft * 1.1);
-      const totalCost = sqft * rate;
 
-      document.getElementById('estRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি (${rodTon} টন)`;
+      // ইউজারের বসানো বর্তমান বাজার দর
+      const rRod = Number(document.getElementById('rateRod').value) || 0;
+      const rCement = Number(document.getElementById('rateCement').value) || 0;
+      const rBrick = Number(document.getElementById('rateBrick').value) || 0;
+      const rSand = Number(document.getElementById('rateSand').value) || 0;
+      const rStone = Number(document.getElementById('rateStone').value) || 0;
+      const rLabor = Number(document.getElementById('rateLabor').value) || 0;
+
+      // প্রতিটি পণ্যের আলাদা খরচ
+      const cRod = rodKg * rRod;
+      const cCement = cementBags * rCement;
+      const cBrick = bricks * rBrick;
+      const cSand = sandCft * rSand;
+      const cStone = stoneCft * rStone;
+      const cLabor = sqft * rLabor;
+      const grandTotal = cRod + cCement + cBrick + cSand + cStone + cLabor;
+
+      document.getElementById('estRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি (${(rodKg / 1000).toFixed(2)} টন)`;
+      document.getElementById('costRod').innerText = `৳ ${cRod.toLocaleString('bn-BD')}`;
+
       document.getElementById('estCement').innerText = `${cementBags.toLocaleString('bn-BD')} বস্তা`;
+      document.getElementById('costCement').innerText = `৳ ${cCement.toLocaleString('bn-BD')}`;
+
       document.getElementById('estBrick').innerText = `${bricks.toLocaleString('bn-BD')} পিস`;
+      document.getElementById('costBrick').innerText = `৳ ${cBrick.toLocaleString('bn-BD')}`;
+
       document.getElementById('estSand').innerText = `${sandCft.toLocaleString('bn-BD')} সিএফটি`;
+      document.getElementById('costSand').innerText = `৳ ${cSand.toLocaleString('bn-BD')}`;
+
       document.getElementById('estStone').innerText = `${stoneCft.toLocaleString('bn-BD')} সিএফটি`;
-      document.getElementById('estCost').innerText = `৳ ${totalCost.toLocaleString('bn-BD')}`;
+      document.getElementById('costStone').innerText = `৳ ${cStone.toLocaleString('bn-BD')}`;
+
+      document.getElementById('costLabor').innerText = `৳ ${cLabor.toLocaleString('bn-BD')}`;
+      document.getElementById('estCost').innerText = `৳ ${grandTotal.toLocaleString('bn-BD')}`;
     }
 
     // LABOR INPUTS & PROJECT ENTRIES
