@@ -457,11 +457,23 @@
     const todayStr = new Date().toISOString().slice(0, 10);
     ['pDate', 'uDate', 'sDate', 'mDate'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = todayStr; });
 
+        let _autoBackupTimer = null;
+    function triggerAutoBackup() {
+      if (!navigator.onLine || localStorage.getItem("g_nirman_linked") !== "1") return;
+      clearTimeout(_autoBackupTimer);
+      _autoBackupTimer = setTimeout(() => {
+        if (gAccessToken) executeDriveUpload(false);
+        else if (gTokenClient) { window._mBackup = false; window._pRestore = false; gTokenClient.requestAccessToken({ prompt: "none" }); }
+      }, 3000);
+    }
+
     function saveDB() {
       localStorage.setItem(getRoleDBKey(), JSON.stringify(db));
       localStorage.setItem(getRoleDBKey() + '_active_pid', activeProjectId);
       renderSidebarProjects(); renderAll(); renderLedger();
+      triggerAutoBackup();
     }
+
     function saveUCats() { localStorage.setItem('nirman_u_cats', JSON.stringify(uCategories)); updatePersonalCats(); }
     function updatePersonalCats() {
       const t = document.getElementById('uType').value;
@@ -836,6 +848,8 @@
       document.getElementById('uNote').value = '';
       document.getElementById('uAmt').value = '';
       renderAll();
+      triggerAutoBackup();
+
     }
 
     function delUEntry(id) {
@@ -844,6 +858,7 @@
       pList = pList.filter(e => e.id !== id);
       localStorage.setItem('nirman_personal_entries', JSON.stringify(pList));
       renderAll();
+      triggerAutoBackup();
     }
 
     function renderAll() {
@@ -1040,11 +1055,15 @@
       try {
         if (isManual && document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "⏳ ব্যাকআপ হচ্ছে...";
         const res = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
-        if (res.status === 401) {
+                if (res.status === 401) {
           gAccessToken = ""; localStorage.removeItem("g_nirman_token");
-          if (isManual && gTokenClient) gTokenClient.requestAccessToken({ prompt: "consent" });
+          if (gTokenClient) {
+            window._mBackup = isManual;
+            gTokenClient.requestAccessToken({ prompt: isManual ? "consent" : "none" });
+          }
           return;
         }
+
         const data = await res.json();
         const fileId = (data.files && data.files.length) ? data.files[0].id : null;
 
