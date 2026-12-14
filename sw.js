@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nirman-hisab-fast-v2.3';
+const CACHE_NAME = 'nirman-hisab-fast-v2.4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (e) => {
