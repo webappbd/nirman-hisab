@@ -79,6 +79,10 @@
       .card { box-shadow: none; border: none; padding: 0; }
       .print-only-hdr { display: block !important; text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
     }
+    .bn-date-box { position: relative; width: 100%; height: 35px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; display: flex; align-items: center; padding: 0 9px; margin-bottom: 7px; }
+    .bn-date-box input[type="date"] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    .bn-date-txt { font-size: 13px !important; color: #0f172a; pointer-events: none; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+
   </style>
 </head>
 <body>
@@ -527,6 +531,15 @@
       const [y, m, d] = isoStr.split('-');
       const toBn = s => s.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
       return `${toBn(d)}/${toBn(m)}/${toBn(y.slice(-2))}`;
+    }
+    function formatDateBN(isoStr) {
+      return typeof formatDateShortBN === 'function' ? formatDateShortBN(isoStr) : isoStr;
+    }
+
+    function updateBnDateLabel(inputId, lblId) {
+      const val = document.getElementById(inputId)?.value;
+      const lbl = document.getElementById(lblId);
+      if (lbl) lbl.innerText = val ? formatDateShortBN(val) : (inputId === 'repFrom' ? 'সব তারিখ' : 'আজ পর্যন্ত');
     }
 
        function getBDTodayISO() {
@@ -1185,7 +1198,7 @@
         db[arrName] = db[arrName].filter(x => x.id !== key); saveDB(); renderManageList();
       }
     }
-    const formatDateBN = (d) => typeof formatDateShortBN === 'function' ? formatDateShortBN(d) : d;
+
     function sortByDateDesc(a, b) {
       if (b.date !== a.date) return b.date.localeCompare(a.date);
       return b.id - a.id;
