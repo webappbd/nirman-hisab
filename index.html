@@ -1400,17 +1400,7 @@
       html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:700 !important;border-top:2px solid #94a3b8;"><td colspan="${isShopRep ? 3 : 2}" style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
       box.innerHTML = html;
     }
-      const box = document.getElementById('reportTableBox');
-      if (!rows.length) { box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">কোনো ডাটা পাওয়া যায়নি</div>'; return; }
-
-      let html = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;"><thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;"><th style="padding:6px 4px;border:1px solid #e2e8f0;">তারিখ</th><th style="padding:6px 4px;border:1px solid #e2e8f0;">বিবরণ</th>${isShopRep ? '<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;">পরিমাণ</th>' : ''}${showWorkerCol ? '<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;">শ্রমিক</th>' : ''}<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">জমা/প্রদান</th><th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">খরচ/বিল</th></tr></thead><tbody>`;
-      rows.forEach(r => {
-        html += `<tr><td style="padding:5px 4px;border:1px solid #e2e8f0;white-space:nowrap;color:#64748b;font-size:10px;">${r.date}</td><td style="padding:5px 4px;border:1px solid #e2e8f0;font-size:12px;">${r.title}</td>${isShopRep ? `<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:center;color:#0369a1;white-space:nowrap;">${r.qty}</td>` : ''}${showWorkerCol ? `<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${r.workers}</td>` : ''}<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">${r.inAmt ? r.inAmt.toLocaleString('bn-BD') : '-'}</td><td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">${r.outAmt ? r.outAmt.toLocaleString('bn-BD') : '-'}</td></tr>`;
-      });
-      html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:700 !important;border-top:2px solid #94a3b8;"><td colspan="${isShopRep ? 3 : 2}" style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
-      box.innerHTML = html;
-    }
-
+    
     function downloadNamedPDF() {
       const sel = document.getElementById('reportFilter');
       const repName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '') : 'নির্মাণ হিসাব রিপোর্ট';
