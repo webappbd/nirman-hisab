@@ -7,28 +7,27 @@
   <title>Nirman Hisab - নির্মাণ হিসাব</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png">
-   <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-   <link id="gFontLink" rel="stylesheet">
-
+  <link id="gFontLink" rel="stylesheet">
   <meta name="theme-color" content="#ea580c" />
- 
-  <style>
-           * { box-sizing: border-box; font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif !important; font-weight: 500 !important; -webkit-font-smoothing: antialiased; letter-spacing: 0.2px; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 130px !important; }
-    header { background: linear-gradient(135deg, #c2410c, #ea580c); color: #fff; padding: 8px 14px !important; position: sticky; top: 0; z-index: 100; height: 52px; display: flex; align-items: center; }
-    .hdr-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .menu-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 20px; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .hdr-title { font-size: 16px !important; font-weight: 600 !important; display: flex; align-items: center; gap: 8px; }
-    .hdr-sub { font-size: 10px; opacity: 0.92; }
-    .role-pill { background: #fff; color: #c2410c; border: none; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600 !important; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.15); white-space: nowrap; }
 
-       /* পিন করা বারটিকে আরও চিকন করতে */
-    .pinned-summary { position: sticky; top: 52px; z-index: 90; background: #fff7ed; border-bottom: 1.5px solid #fed7aa; padding: 4px 10px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  <style>
+    * { box-sizing: border-box; font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', sans-serif !important; font-weight: 500 !important; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 85px !important; font-size: 14px; }
+    header { background: linear-gradient(135deg, #c2410c, #ea580c); color: #fff; padding: 8px 12px !important; position: sticky; top: 0; z-index: 100; min-height: 58px; display: flex; align-items: center; }
+    .hdr-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .menu-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; font-size: 20px; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hdr-prof-wrap { display: flex; align-items: center; gap: 8px; }
+    .hdr-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid #fff; flex-shrink: 0; }
+    .hdr-title { font-size: 16px !important; font-weight: 700 !important; line-height: 1.2; }
+    .hdr-sub { font-size: 11px !important; opacity: 0.94; line-height: 1.2; margin-top: 2px; }
+    .role-pill { background: #fff; color: #c2410c; border: none; padding: 6px 10px; border-radius: 20px; font-size: 12px !important; font-weight: 700 !important; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.15); white-space: nowrap; }
+    .calc-hdr-btn { background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 5px 8px; border-radius: 10px; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .pinned-summary { position: sticky; top: 58px; z-index: 90; background: #fff7ed; border-bottom: 1.5px solid #fed7aa; padding: 4px 10px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .pinned-inner { max-width: 540px; margin: 0 auto; }
     .pinned-summary .stat-box { padding: 3px 4px !important; border-radius: 6px; }
-    .pinned-summary .stat-lbl { font-size: 9px !important; line-height: 1.1; }
-    .pinned-summary .stat-val { font-size: 12px !important; margin-top: 0 !important; line-height: 1.2; }
+    .pinned-summary .stat-lbl { font-size: 10px !important; line-height: 1.1; }
+    .pinned-summary .stat-val { font-size: 13px !important; margin-top: 1px !important; line-height: 1.1; }
 
     .sb-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 3000; backdrop-filter: blur(2px); }
     .sidebar { position: fixed; top: 0; left: -295px; width: 280px; height: 100%; background: #fff; z-index: 3001; transition: left 0.28s ease; display: flex; flex-direction: column; box-shadow: 4px 0 16px rgba(0,0,0,0.18); }
@@ -37,41 +36,49 @@
     .sb-body { flex: 1; overflow-y: auto; padding: 12px; }
     .sb-proj-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px; margin-bottom: 8px; cursor: pointer; }
     .sb-proj-card.active { background: #fff7ed; border-color: #ea580c; }
-    .sb-proj-name { font-size: 13px !important; font-weight: 600 !important; color: #0f172a; }
-    .sb-proj-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .sb-proj-name { font-size: 14px !important; font-weight: 700 !important; color: #0f172a; }
+    .sb-proj-meta { font-size: 12px; color: #64748b; margin-top: 2px; }
     .sb-foot { padding: 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
-    .container { max-width: 540px; margin: 0 auto; padding: 4px 10px 10px 10px !important; }
+    .container { max-width: 540px; margin: 0 auto; padding: 6px 10px 12px 10px !important; }
     .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-    .card-title { font-size: 14px !important; font-weight: 600 !important; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .card-title { font-size: 15px !important; font-weight: 700 !important; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat-box { background: #f8fafc; padding: 6px 4px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .stat-lbl { font-size: 10px; color: #64748b; }
-    .stat-val { font-size: 13px !important; font-weight: 600 !important; margin-top: 1px; }
+    .stat-box { background: #f8fafc; padding: 7px 4px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .stat-lbl { font-size: 11px; color: #64748b; }
+    .stat-val { font-size: 14px !important; font-weight: 700 !important; margin-top: 2px; }
     .green { color: #16a34a; } .red { color: #dc2626; } .orange { color: #ea580c; } .blue { color: #0284c7; } .purple { color: #7c3aed; }
-    label { display: block; font-size: 12px !important; margin-bottom: 3px; color: #334155; }
-    input, select { width: 100%; padding: 8px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px !important; margin-bottom: 8px; background: #fff; outline: none; }
-    .btn-primary { width: 100%; background: #ea580c; color: #fff; border: none; padding: 10px; border-radius: 9px; font-size: 13px !important; font-weight: 600 !important; cursor: pointer; }
-    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600 !important; cursor: pointer; }
-    .btn-green { background: #16a34a; color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600 !important; cursor: pointer; }
-    .btn-chip { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 500 !important; cursor: pointer; }
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+    label { display: block; font-size: 13px !important; margin-bottom: 3px; color: #334155; }
+    input, select { width: 100%; padding: 8px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px !important; margin-bottom: 8px; background: #fff; outline: none; }
+    .btn-primary { width: 100%; background: #ea580c; color: #fff; border: none; padding: 10px; border-radius: 9px; font-size: 14px !important; font-weight: 700 !important; cursor: pointer; }
+    .btn-blue { background: #0284c7; color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700 !important; cursor: pointer; }
+    .btn-green { background: #16a34a; color: #fff; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700 !important; cursor: pointer; }
+    .btn-chip { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; padding: 4px 8px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f1f5f9; gap: 6px; }
     .list-item:last-child { border-bottom: none; }
-    .list-item b { font-size: 13px !important; font-weight: 500 !important; }
-    .badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 500 !important; }
+    .list-item b { font-size: 14px !important; font-weight: 600 !important; }
+    .badge { font-size: 11px; padding: 2px 6px; border-radius: 5px; font-weight: 600 !important; }
     .bg-in { background: #dcfce7; color: #166534; } .bg-out { background: #fee2e2; color: #991b1b; } .bg-due { background: #fef3c7; color: #92400e; }
-    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 4px 7px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-left: 4px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 56px !important; background: #fff !important; border-top: 1px solid #cbd5e1; display: grid !important; grid-template-columns: repeat(4, 1fr); align-items: center !important; justify-items: center !important; z-index: 1000; padding: 0 4px !important; box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important; }
-    .nav-btn { width: 94% !important; height: 42px !important; border-radius: 9px !important; background: none; border: none; font-size: 10px !important; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
-    .nav-btn.active { background: #fff7ed !important; color: #ea580c !important; font-weight: 600 !important; }
-    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
-    .sub-btn { border: none; background: transparent; padding: 7px; border-radius: 8px; font-size: 12px; cursor: pointer; color: #475569; }
-    .sub-btn.active { background: #fff; color: #ea580c; font-weight: 600 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .act-btn { border: none; padding: 4px 7px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-left: 3px; }
+    .edit-btn { background: #e0f2fe; color: #0284c7; }
+    .del-btn { background: #fee2e2; color: #dc2626; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 58px !important; background: #fff !important; border-top: 1px solid #cbd5e1; display: grid !important; grid-template-columns: repeat(4, 1fr); align-items: center !important; justify-items: center !important; z-index: 1000; padding: 0 4px !important; box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important; }
+    .nav-btn { width: 95% !important; height: 44px !important; border-radius: 9px !important; background: none; border: none; font-size: 11px !important; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
+    .nav-btn.active { background: #fff7ed !important; color: #ea580c !important; font-weight: 700 !important; }
+    .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
+    .sub-btn { border: none; background: transparent; padding: 7px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; color: #475569; }
+    .sub-btn.active { background: #fff; color: #ea580c; font-weight: 700 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     .tab-sec { display: none; } .tab-sec.active { display: block; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 4000; align-items: center; justify-content: center; padding: 14px; }
-    .modal-box { background: #fff; border-radius: 14px; padding: 15px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
-    th { font-weight: 600 !important; }
-    @media print { header, .bottom-nav, .no-print, .sidebar, .sb-overlay { display: none !important; } .pinned-summary { position: static; } body { padding: 0 !important; background: #fff; } .card { box-shadow: none; border: none; } }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 4000; align-items: center; justify-content: center; padding: 12px; }
+    .modal-box { background: #fff; border-radius: 14px; padding: 15px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; }
+    th { font-weight: 700 !important; }
+    .print-only-hdr { display: none; }
+    @media print {
+      header, .bottom-nav, .no-print, .sidebar, .sb-overlay, .pinned-summary { display: none !important; }
+      body { padding: 0 !important; background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .print-only-hdr { display: block !important; text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -79,57 +86,59 @@
   <aside id="appSidebar" class="sidebar">
     <div class="sb-head">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <b style="font-size:15px;font-weight:600 !important;">📂 প্রজেক্ট ও মালিক তালিকা</b>
+        <b style="font-size:15px;font-weight:700 !important;">📂 প্রজেক্ট ও মালিক তালিকা</b>
         <button onclick="closeSidebar()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;">✕</button>
       </div>
-      <div id="sbRoleTag" style="font-size:11px;opacity:0.9;margin-top:3px;">বর্তমান মোড: 🏠 মালিক</div>
+      <div id="sbRoleTag" style="font-size:12px;opacity:0.9;margin-top:3px;">বর্তমান মোড: 🏠 মালিক</div>
     </div>
     <div class="sb-body">
       <button class="btn-primary" style="margin-bottom:12px;background:#0284c7;" onclick="closeSidebar(); openAddProjectModal();">➕ নতুন প্রজেক্ট / মালিক যোগ করুন</button>
-      <div style="font-size:11px;color:#64748b;margin-bottom:6px;font-weight:600 !important;">প্রজেক্ট নির্বাচন বা কল করুন:</div>
+      <div style="font-size:12px;color:#64748b;margin-bottom:6px;font-weight:700 !important;">প্রজেক্ট নির্বাচন বা কল করুন:</div>
       <div id="sidebarProjectList"></div>
     </div>
     <div class="sb-foot">
-      <button onclick="closeSidebar(); toggleModeLock();" id="sbLockBtn" style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:8px;border-radius:8px;font-size:12px;font-weight:600 !important;cursor:pointer;margin-bottom:6px;">🔓 মোড আনলক আছে</button>
-      <button onclick="closeSidebar(); openModal('backupModal');" style="width:100%;background:#e2e8f0;color:#334155;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:600 !important;cursor:pointer;">⚙️ ব্যাকআপ, প্রোফাইল ও পিন</button>
+      <button onclick="closeSidebar(); toggleModeLock();" id="sbLockBtn" style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;margin-bottom:6px;">🔓 মোড আনলক আছে</button>
+      <button onclick="closeSidebar(); openModal('backupModal');" style="width:100%;background:#e2e8f0;color:#334155;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;">⚙️ ব্যাকআপ ও প্রোফাইল</button>
     </div>
   </aside>
 
   <header>
     <div class="hdr-top">
       <div style="display:flex;align-items:center;gap:8px;">
-        <button class="menu-btn" id="hdrMenuBtn" onclick="openSidebar()">☰</button>
-        <div>
-          <div class="hdr-title" id="mainHdrTitle">🏗️ নির্মাণ হিসাব</div>
-          <div class="hdr-sub" id="mainHdrSub">বাড়ির মালিকের নির্মাণ হিসাব</div>
+        <button class="menu-btn" onclick="openSidebar()">☰</button>
+        <div class="hdr-prof-wrap">
+          <img id="hdrProfImg" class="hdr-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 24 24' fill='%23ea580c'><circle cx='12' cy='12' r='12' fill='%23ffedd5'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" />
+          <div>
+            <div class="hdr-title" id="mainHdrTitle">নির্মাণ হিসাব</div>
+            <div class="hdr-sub" id="mainHdrSub">বাড়ির মালিকের নির্মাণ হিসাব</div>
+          </div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <button class="role-pill" id="roleToggleBtn" onclick="handleRoleSwitch()">🏠 মালিক ⇄</button>
-        <button id="hdrPersBackupBtn" onclick="openModal('backupModal')" style="display:none;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.45);color:#fff;padding:5px 8px;border-radius:8px;font-size:12px;cursor:pointer;">⚙</button>
+        <button class="calc-hdr-btn" onclick="openModal('calcModal'); calculateStandardEstimate();" title="স্ট্যান্ডার্ড নির্মাণ ক্যালকুলেটর">🧮</button>
       </div>
     </div>
   </header>
 
   <div id="pinnedProjectBar" class="pinned-summary">
     <div class="pinned-inner">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
         <div>
-          <span style="font-size:10px;color:#c2410c;font-weight:600 !important;" id="lblActiveProjTag">নির্বাচিত প্রজেক্ট: </span>
-          <b id="bannerProjName" style="font-size:14px !important;font-weight:600 !important;color:#0f172a;">আমার বাড়ি / প্রজেক্ট ১</b>
+          <span style="font-size:11px;color:#c2410c;font-weight:700 !important;" id="lblActiveProjTag">নির্বাচিত বাড়ি: </span>
+          <b id="bannerProjName" style="font-size:14px !important;font-weight:700 !important;color:#0f172a;">আমার বাড়ি / প্রজেক্ট ১</b>
         </div>
-        <div id="bannerProjDetails" style="font-size:10px;color:#475569;">📍 ঠিকানা নেই</div>
+        <div id="bannerProjDetails" style="font-size:11px;color:#475569;">📍 ঠিকানা নেই</div>
       </div>
-      <div class="grid-3">
+      <div class="grid-3" style="gap:5px;">
         <div class="stat-box" style="background:#fff;"><div class="stat-lbl" id="lblStatRecv">আমার বাজেট / জমা</div><div id="pRecv" class="stat-val green">৳ 0</div></div>
         <div class="stat-box" style="background:#fff;"><div class="stat-lbl" id="lblStatExp">মোট নির্মাণ খরচ</div><div id="pExp" class="stat-val red">৳ 0</div></div>
         <div class="stat-box" style="background:#fff;"><div class="stat-lbl" id="lblStatBal">বাজেট অবশিষ্ট</div><div id="pBal" class="stat-val orange">৳ 0</div></div>
       </div>
     </div>
   </div>
-
   <div class="container">
-    <!-- TAB 1: PROJECT / HOME HISAB -->
+    <!-- TAB 1: PROJECT / SITE HISAB -->
     <div id="tabProject" class="tab-sec active">
       <div class="card">
         <div class="card-title" style="color:#c2410c;"><span>➕ দৈনিক হিসাব এন্ট্রি</span></div>
@@ -137,21 +146,36 @@
           <div>
             <label>ধরন</label>
             <select id="pType" onchange="toggleLaborInputs()">
-              <option value="recv" id="optRecv">💰 নিজের বাজেট / ফান্ড জমা</option>
+              <option value="recv" id="optRecv">💰 নিজের বাজেট / ফান্ড জমা (+)</option>
               <option value="exp">🧱 সাধারণ নির্মাণ খরচ</option>
               <option value="labor">👷 লেবার / দৈনিক শ্রমিক</option>
             </select>
           </div>
-          <div><label>তারিখ</label><input type="date" id="pDate" /></div>
+          <div>
+            <label>তারিখ (দিন-মাস-বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;">
+              <select id="pDay" style="padding:7px 4px;"></select>
+              <select id="pMonth" style="padding:7px 4px;"></select>
+              <select id="pYear" style="padding:7px 4px;"></select>
+            </div>
+          </div>
         </div>
         <div id="laborBox" class="grid-2" style="display:none;background:#fff7ed;padding:8px;border-radius:8px;border:1px solid #fed7aa;margin-bottom:8px;">
           <div><label>শ্রমিকের সংখ্যা (জন)</label><input type="number" id="pLaborCount" placeholder="5" oninput="calcLaborTotal()" style="margin-bottom:0;" /></div>
           <div><label>দৈনিক মজুরি (৳)</label><input type="number" id="pLaborRate" placeholder="600" oninput="calcLaborTotal()" style="margin-bottom:0;" /></div>
         </div>
         <div class="grid-2">
-          <div><label>খাত / বিবরণ</label><input type="text" id="pCat" placeholder="যেমন: রড, সিমেন্ট, বিল" /></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <label style="margin:0;">খাত / ক্যাটাগরি</label>
+              <button type="button" class="btn-chip" style="padding:1px 6px;font-size:10px;" onclick="openManageModal('pcat')">+ খাত</button>
+            </div>
+            <select id="pCatSelect"></select>
+          </div>
           <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="pAmt" placeholder="0" /></div>
         </div>
+        <label>বিবরণ / নোট (ঐচ্ছিক)</label>
+        <input type="text" id="pNote" placeholder="বিস্তারিত বিবরণ লিখুন..." />
         <button class="btn-primary" onclick="saveProjectEntry()">✅ হিসাব সেভ করুন</button>
       </div>
 
@@ -161,184 +185,125 @@
       </div>
     </div>
 
-    <!-- TAB 2: DOKAN & MISTRY BAKI LEDGER -->
-    <div id="tabLedger" class="tab-sec">
-      <div class="sub-tabs">
-        <button class="sub-btn active" id="subBtnShop" onclick="switchLedgerSub('shop')">🏪 দোকানের মাল ও বাকি</button>
-        <button class="sub-btn" id="subBtnMistry" onclick="switchLedgerSub('mistry')">👷 মিস্ত্রি বিল ও বাকি</button>
-      </div>
-
-      <div id="secShop">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <label style="margin:0;">দোকান নির্বাচন করুন</label>
-            <button type="button" class="btn-chip" onclick="openManageModal('shop')">+ নতুন দোকান</button>
-          </div>
-          <select id="shopSelect" onchange="renderLedger()"></select>
-          <div class="grid-3">
-            <div class="stat-box"><div class="stat-lbl">মোট মাল ক্রয়</div><div id="sTotalBuy" class="stat-val blue">৳ 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">দোকানে পরিশোধ</div><div id="sTotalPaid" class="stat-val green">৳ 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">দোকান বাকি পাবে</div><div id="sTotalDue" class="stat-val red">৳ 0</div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title" style="color:#0284c7;"><span>🏪 দোকানের হিসাব এন্ট্রি</span></div>
-          <div class="grid-2">
-            <div><label>ধরন</label><select id="sType"><option value="buy">📦 মাল ক্রয় (বাকি/নগদ)</option><option value="paid">💵 দোকানে টাকা পরিশোধ</option></select></div>
-            <div><label>তারিখ</label><input type="date" id="sDate" /></div>
-          </div>
-          <div class="grid-2">
-            <div><label>মালের বিবরণ</label><input type="text" id="sNote" placeholder="যেমন: ৫০ বস্তা সিমেন্ট" /></div>
-            <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="sAmt" placeholder="0" /></div>
-          </div>
-          <button class="btn-primary" style="background:#0284c7;" onclick="saveLedgerEntry('shop')">✅ দোকানের হিসাব সেভ করুন</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>📋 এই প্রজেক্টে দোকানের লেনদেন</span></div>
-          <div id="shopList"></div>
-        </div>
-      </div>
-
-      <div id="secMistry" style="display:none;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-            <label style="margin:0;">মিস্ত্রি / কন্ট্রাক্টর নির্বাচন</label>
-            <button type="button" class="btn-chip" onclick="openManageModal('mistry')">+ নতুন মিস্ত্রি</button>
-          </div>
-          <select id="mistrySelect" onchange="renderLedger()"></select>
-          <div class="grid-3">
-            <div class="stat-box"><div class="stat-lbl">মোট চুক্তি / বিল</div><div id="mTotalBill" class="stat-val purple">৳ 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">মিস্ত্রিকে প্রদান</div><div id="mTotalPaid" class="stat-val green">৳ 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">মিস্ত্রি বাকি পাবে</div><div id="mTotalDue" class="stat-val red">৳ 0</div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title" style="color:#7c3aed;"><span>👷 মিস্ত্রির বিল ও পেমেন্ট এন্ট্রি</span></div>
-          <div class="grid-2">
-            <div><label>ধরন</label><select id="mType"><option value="bill">📝 কাজের বিল / চুক্তি যোগ</option><option value="paid">💵 মিস্ত্রিকে টাকা প্রদান</option></select></div>
-            <div><label>তারিখ</label><input type="date" id="mDate" /></div>
-          </div>
-          <div class="grid-2">
-            <div><label>কাজের বিবরণ</label><input type="text" id="mNote" placeholder="যেমন: ছাদ ঢালাই বিল" /></div>
-            <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="mAmt" placeholder="0" /></div>
-          </div>
-          <button class="btn-primary" style="background:#7c3aed;" onclick="saveLedgerEntry('mistry')">✅ মিস্ত্রির হিসাব সেভ করুন</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>📋 এই প্রজেক্টে মিস্ত্রির লেনদেন</span></div>
-          <div id="mistryList"></div>
-        </div>
-      </div>
-    </div>
-    <!-- TAB 3: MATERIAL & MARKET RATE CALCULATOR -->
-    <div id="tabCalc" class="tab-sec">
+    <!-- TAB 2: SEPARATE SHOP TAB (WITH ITEM CATEGORY & QUANTITY) -->
+    <div id="tabShop" class="tab-sec">
       <div class="card">
-        <div class="card-title" style="color:#c2410c;"><span>🧮 মালামাল ও বাজার দর ক্যালকুলেটর</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <label style="margin:0;font-weight:700 !important;">দোকান নির্বাচন করুন</label>
+          <button type="button" class="btn-chip" onclick="openManageModal('shop')">+ নতুন দোকান</button>
+        </div>
+        <select id="shopSelect" onchange="renderLedger()"></select>
         <div class="grid-3">
-          <div><label>দৈর্ঘ্য (ফুট)</label><input type="number" id="cLen" placeholder="40" oninput="calculateEstimate()" /></div>
-          <div><label>প্রস্থ (ফুট)</label><input type="number" id="cWid" placeholder="30" oninput="calculateEstimate()" /></div>
-          <div><label>তলা (Floor)</label><input type="number" id="cFloor" value="1" min="1" oninput="calculateEstimate()" /></div>
-        </div>
-        <div style="background:#f8fafc;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;display:flex;justify-content:space-between;margin-bottom:8px;">
-          <span style="font-size:12px;">মোট নির্মাণ এরিয়া:</span>
-          <b id="cTotalSqft" style="font-size:13px;color:#ea580c;">0 বর্গফুট</b>
-        </div>
-        <div class="grid-3">
-          <div><label>রড (কেজি ৳)</label><input type="number" id="rateRod" value="95" oninput="calculateEstimate()" /></div>
-          <div><label>সিমেন্ট (বস্তা ৳)</label><input type="number" id="rateCement" value="530" oninput="calculateEstimate()" /></div>
-          <div><label>ইট (পিস ৳)</label><input type="number" id="rateBrick" value="12" oninput="calculateEstimate()" /></div>
-          <div><label>বালু (CFT ৳)</label><input type="number" id="rateSand" value="35" oninput="calculateEstimate()" /></div>
-          <div><label>পাথর (CFT ৳)</label><input type="number" id="rateStone" value="140" oninput="calculateEstimate()" /></div>
-          <div><label>মিস্ত্রি (/ft² ৳)</label><input type="number" id="rateLabor" value="450" oninput="calculateEstimate()" /></div>
-        </div>
-      </div>
-
-      <div class="card" style="background:#fffbeb;border-color:#fde68a;">
-        <div class="card-title" style="color:#92400e;"><span>📊 মালামাল ও বাজার খরচ</span></div>
-        <div class="grid-2" style="margin-bottom:8px;">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="estRod" class="stat-val blue">0 কেজি</div><div id="costRod" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="estCement" class="stat-val orange">0 বস্তা</div><div id="costCement" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🟥 ইট</div><div id="estBrick" class="stat-val red">0 পিস</div><div id="costBrick" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="estSand" class="stat-val purple">0 সিএফটি</div><div id="costSand" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর/খোয়া</div><div id="estStone" class="stat-val">0 সিএফটি</div><div id="costStone" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">👷 মিস্ত্রি ও ফিটিংস</div><div class="stat-val">মজুরি</div><div id="costLabor" style="font-size:11px;color:#64748b;">৳ 0</div></div>
-        </div>
-        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:8px;text-align:center;">
-          <div style="font-size:11px;color:#166534;">💰 সর্বমোট আনুমানিক খরচ</div>
-          <div id="estCost" style="font-size:17px !important;font-weight:600 !important;color:#15803d;">৳ 0</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: UNIFIED PERSONAL HISAB (INCOME/EXPENSE + DENA/PAONA IN ONE PLACE) -->
-    <div id="tabPersonal" class="tab-sec">
-      <div class="card" style="background:linear-gradient(to right, #eff6ff, #ffffff);border-left:4px solid #0284c7;">
-        <div class="card-title" style="color:#0284c7;"><span>👤 আমার ব্যক্তিগত হিসাব (মূল ক্যাশ ব্যালেন্স)</span></div>
-        <div class="grid-3">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট জমা / আয় (+)</div><div id="uInc" class="stat-val green">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট খরচ / ধার (-)</div><div id="uExp" class="stat-val red">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">হাতে ক্যাশ আছে</div><div id="uBal" class="stat-val blue">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">মোট মাল ক্রয়</div><div id="sTotalBuy" class="stat-val blue">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">দোকানে পরিশোধ</div><div id="sTotalPaid" class="stat-val green">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">দোকান বাকি পাবে</div><div id="sTotalDue" class="stat-val red">৳ 0</div></div>
         </div>
       </div>
 
       <div class="card">
+        <div class="card-title" style="color:#0284c7;"><span>🏪 দোকানের হিসাব এন্ট্রি</span></div>
         <div class="grid-2">
-          <div><label>তারিখ</label><input type="date" id="uDate" /></div>
+          <div><label>ধরন</label><select id="sType" onchange="toggleShopBuyBox()"><option value="buy">📦 মাল ক্রয় (বাকি/নগদ)</option><option value="paid">💵 দোকানে টাকা পরিশোধ (-)</option></select></div>
           <div>
-            <label>ধরন বেছে নিন</label>
-            <select id="uType" onchange="onPersonalTypeChange()">
-              <option value="inc">💵 ব্যক্তিগত আয় (+)</option>
-              <option value="exp">🛒 ব্যক্তিগত ব্যয় (-)</option>
-              <option value="give">📤 ধার দিলাম (-) [পাওনা]</option>
-              <option value="got_back">📥 ধার ফেরত পেলাম (+)</option>
-              <option value="take">📥 ধার নিলাম (+) [দেনা]</option>
-              <option value="paid_back">📤 ধার পরিশোধ করলাম (-)</option>
-            </select>
+            <label>তারিখ (দিন-মাস-বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;">
+              <select id="sDay" style="padding:7px 4px;"></select>
+              <select id="sMonth" style="padding:7px 4px;"></select>
+              <select id="sYear" style="padding:7px 4px;"></select>
+            </div>
           </div>
         </div>
 
-        <!-- ক্যাটাগরি বক্স (আয়/ব্যয় হলে দেখাবে) -->
-        <div id="uCatBox">
+        <!-- মালের ক্যাটাগরি ও পরিমাণ বক্স -->
+        <div id="shopBuyItemBox" style="background:#f0f9ff;padding:8px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <label style="margin:0;">ক্যাটাগরি</label>
-            <button type="button" class="btn-chip" onclick="openManageModal('category')">+ ক্যাটাগরি যোগ</button>
+            <label style="margin:0;color:#0369a1;font-weight:700 !important;">মালের ক্যাটাগরি বেছে নিন</label>
+            <button type="button" class="btn-chip" style="padding:1px 6px;font-size:10px;" onclick="openManageModal('scat')">+ ক্যাটাগরি</button>
           </div>
-          <select id="uCat"></select>
-        </div>
-
-        <!-- ব্যক্তির নাম সিলেক্ট বক্স (ধার/দেনা হলে দেখাবে) -->
-        <div id="uPersonBox" style="display:none;background:#f5f3ff;padding:8px;border-radius:8px;border:1px solid #ddd6fe;margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <label style="margin:0;color:#5b21b6;font-weight:600 !important;">ব্যক্তির নাম নির্বাচন করুন *</label>
-            <button type="button" class="btn-chip" onclick="openLoanPersonModal()">+ নতুন ব্যক্তি</button>
+          <select id="sItemCatSelect"></select>
+          <div class="grid-2">
+            <div><label>পরিমাণ (সংখ্যা)</label><input type="number" id="sItemQty" placeholder="যেমন: 50" style="margin-bottom:0;" /></div>
+            <div>
+              <label>একক (Unit)</label>
+              <select id="sItemUnit" style="margin-bottom:0;">
+                <option value="বস্তা">বস্তা</option>
+                <option value="কেজি">কেজি</option>
+                <option value="টন">টন</option>
+                <option value="পিস">পিস</option>
+                <option value="CFT">CFT (ফুট)</option>
+                <option value="গাড়ি/ট্রাক">গাড়ি/ট্রাক</option>
+                <option value="টি">টি</option>
+              </select>
+            </div>
           </div>
-          <select id="loanPersonSelect" style="margin-bottom:0;"></select>
         </div>
 
         <div class="grid-2">
-          <div><label>বিবরণ (ঐচ্ছিক)</label><input type="text" id="uNote" placeholder="নোট লিখুন..." /></div>
-          <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="uAmt" placeholder="0" /></div>
+          <div><label>বিবরণ / নোট</label><input type="text" id="sNote" placeholder="যেমন: শাহ সিমেন্ট / BSRM" /></div>
+          <div><label>মোট টাকা (৳)</label><input type="number" id="sAmt" placeholder="0" /></div>
         </div>
-        <button class="btn-primary" style="background:#0284c7;" onclick="savePersonalEntry()">✅ হিসাব সেভ করুন</button>
+        <button class="btn-primary" style="background:#0284c7;" onclick="saveLedgerEntry('shop')">✅ দোকানের হিসাব সেভ করুন</button>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📋 ব্যক্তিগত লেনদেন তালিকা</span></div>
-        <div id="uList"></div>
+        <div class="card-title"><span>📋 এই প্রজেক্টে দোকানের লেনদেন</span></div>
+        <div id="shopList"></div>
+      </div>
+    </div>
+    <!-- TAB 3: SEPARATE MISTRY TAB -->
+    <div id="tabMistry" class="tab-sec">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <label style="margin:0;font-weight:700 !important;">মিস্ত্রি / কন্ট্রাক্টর নির্বাচন</label>
+          <button type="button" class="btn-chip" onclick="openManageModal('mistry')">+ নতুন মিস্ত্রি</button>
+        </div>
+        <select id="mistrySelect" onchange="renderLedger()"></select>
+        <div class="grid-3">
+          <div class="stat-box"><div class="stat-lbl">মোট চুক্তি / বিল</div><div id="mTotalBill" class="stat-val purple">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">মিস্ত্রিকে প্রদান</div><div id="mTotalPaid" class="stat-val green">৳ 0</div></div>
+          <div class="stat-box"><div class="stat-lbl">মিস্ত্রি বাকি পাবে</div><div id="mTotalDue" class="stat-val red">৳ 0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#7c3aed;"><span>👷 মিস্ত্রির বিল ও পেমেন্ট এন্ট্রি</span></div>
+        <div class="grid-2">
+          <div><label>ধরন</label><select id="mType"><option value="bill">📝 কাজের বিল / চুক্তি যোগ</option><option value="paid">💵 মিস্ত্রিকে টাকা প্রদান (-)</option></select></div>
+          <div>
+            <label>তারিখ (দিন-মাস-বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;">
+              <select id="mDay" style="padding:7px 4px;"></select>
+              <select id="mMonth" style="padding:7px 4px;"></select>
+              <select id="mYear" style="padding:7px 4px;"></select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div><label>কাজের বিবরণ</label><input type="text" id="mNote" placeholder="যেমন: ছাদ ঢালাই বিল" /></div>
+          <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="mAmt" placeholder="0" /></div>
+        </div>
+        <button class="btn-primary" style="background:#7c3aed;" onclick="saveLedgerEntry('mistry')">✅ মিস্ত্রির হিসাব সেভ করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📋 এই প্রজেক্টে মিস্ত্রির লেনদেন</span></div>
+        <div id="mistryList"></div>
       </div>
     </div>
 
-    <!-- TAB 5: SEPARATE REPORTS -->
+    <!-- TAB 4: ACTIVE MODE REPORT WITH PDF NAME & DATE -->
     <div id="tabReport" class="tab-sec">
       <div class="card">
+        <div class="print-only-hdr">
+          <h2 id="printAppTitle" style="margin:0;font-size:18px;">নির্মাণ হিসাব</h2>
+          <div id="printReportTitle" style="font-size:14px;font-weight:700;margin:4px 0;">রিপোর্ট শিরোনাম</div>
+          <div id="printReportDate" style="font-size:12px;color:#475569;">তারিখ: </div>
+        </div>
+
         <div class="card-title" style="color:#c2410c;">
-          <span>📄 আলাদা আলাদা রিপোর্ট</span>
+          <span>📄 রিপোর্ট ও হিসাব বিবরণী</span>
           <div class="no-print" style="display:flex;gap:5px;">
-            <button class="btn-blue" onclick="window.print()">🖨️ PDF</button>
+            <button class="btn-blue" onclick="downloadNamedPDF()">🖨️ PDF</button>
             <button class="btn-green" onclick="exportCSV()">📊 Excel</button>
           </div>
         </div>
@@ -348,12 +313,114 @@
           <div><label>শেষ তারিখ</label><input type="date" id="repTo" onchange="renderReport()" /></div>
         </div>
         <div id="reportSummaryBox" class="grid-2" style="margin-bottom:10px;"></div>
+        <div id="reportMaterialSummaryBox" style="margin-bottom:10px;"></div>
         <div id="reportTableBox"></div>
       </div>
     </div>
   </div>
+  <!-- STANDARD CONSTRUCTION CALCULATOR MODAL -->
+  <div id="calcModal" class="modal" onclick="if(event.target===this)closeModal('calcModal')">
+    <div class="modal-box">
+      <div class="card-title" style="color:#c2410c;"><span>🧮 স্ট্যান্ডার্ড নির্মাণ ও রেশিও ক্যালকুলেটর</span><button onclick="closeModal('calcModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
 
-  <!-- MODALS -->
+      <div class="sub-tabs">
+        <button class="sub-btn active" id="cTabSlab" onclick="switchCalcPart('slab')">🏢 ছাদ ঢালাই</button>
+        <button class="sub-btn" id="cTabCol" onclick="switchCalcPart('col')">🏛️ কলাম হিসাব</button>
+        <button class="sub-btn" id="cTabBeam" onclick="switchCalcPart('beam')">📏 বিম / গ্রেড বিম</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>মসলার অনুপাত (Ratio)</label>
+          <select id="calcRatio" onchange="calculateStandardEstimate()">
+            <option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম স্ট্যান্ডার্ড)</option>
+            <option value="1:2:4" selected>১ : ২ : ৪ (ছাদ ঢালাই স্ট্যান্ডার্ড)</option>
+          </select>
+        </div>
+        <div>
+          <label>তলা / সংখ্যা (Nos)</label>
+          <input type="number" id="calcNos" value="1" min="1" oninput="calculateStandardEstimate()" />
+        </div>
+      </div>
+
+      <div id="cInputSlab" class="grid-3">
+        <div><label>দৈর্ঘ্য (ফুট)</label><input type="number" id="sLen" value="40" oninput="calculateStandardEstimate()" /></div>
+        <div><label>প্রস্থ (ফুট)</label><input type="number" id="sWid" value="30" oninput="calculateStandardEstimate()" /></div>
+        <div><label>পুরুত্ব (ইঞ্চি)</label><input type="number" id="sThick" value="5" oninput="calculateStandardEstimate()" /></div>
+      </div>
+
+      <div id="cInputCol" class="grid-3" style="display:none;">
+        <div><label>প্রস্থ (ইঞ্চি)</label><input type="number" id="colW" value="12" oninput="calculateStandardEstimate()" /></div>
+        <div><label>পুরুত্ব (ইঞ্চি)</label><input type="number" id="colD" value="15" oninput="calculateStandardEstimate()" /></div>
+        <div><label>উচ্চতা (ফুট)</label><input type="number" id="colH" value="10" oninput="calculateStandardEstimate()" /></div>
+      </div>
+
+      <div id="cInputBeam" class="grid-3" style="display:none;">
+        <div><label>মোট দৈর্ঘ্য (ফুট)</label><input type="number" id="bmL" value="120" oninput="calculateStandardEstimate()" /></div>
+        <div><label>প্রস্থ (ইঞ্চি)</label><input type="number" id="bmW" value="10" oninput="calculateStandardEstimate()" /></div>
+        <div><label>গভীরতা (ইঞ্চি)</label><input type="number" id="bmD" value="15" oninput="calculateStandardEstimate()" /></div>
+      </div>
+
+      <div style="font-size:12px;font-weight:700 !important;color:#475569;margin:4px 0;">বাজার দর (প্রতি একক ৳):</div>
+      <div class="grid-3">
+        <div><label>রড (কেজি)</label><input type="number" id="stRateRod" value="95" oninput="calculateStandardEstimate()" /></div>
+        <div><label>সিমেন্ট (বস্তা)</label><input type="number" id="stRateCem" value="530" oninput="calculateStandardEstimate()" /></div>
+        <div><label>বালু (CFT)</label><input type="number" id="stRateSand" value="40" oninput="calculateStandardEstimate()" /></div>
+        <div><label>পাথর/খোয়া (CFT)</label><input type="number" id="stRateStone" value="145" oninput="calculateStandardEstimate()" /></div>
+        <div><label>মিস্ত্রি (CFT ৳)</label><input type="number" id="stRateLab" value="65" oninput="calculateStandardEstimate()" /></div>
+        <div><label>মোট ভলিউম</label><div id="stDryVol" style="padding:7px;background:#f1f5f9;border-radius:8px;font-size:12px;text-align:center;color:#0284c7;">0 CFT</div></div>
+      </div>
+
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;margin-top:4px;">
+        <div class="grid-2" style="margin-bottom:6px;">
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="stResRod" class="stat-val blue">0 কেজি</div><div id="stCostRod" style="font-size:11px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="stResCem" class="stat-val orange">0 বস্তা</div><div id="stCostCem" style="font-size:11px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="stResSand" class="stat-val purple">0 CFT</div><div id="stCostSand" style="font-size:11px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="stResStone" class="stat-val">0 CFT</div><div id="stCostStone" style="font-size:11px;color:#475569;">৳ 0</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
+          <span>👷 মিস্ত্রি ও সাটারিং মজুরি:</span>
+          <b id="stCostLab" style="color:#0f172a;">৳ 0</b>
+        </div>
+        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:8px;text-align:center;">
+          <div style="font-size:11px;color:#166534;">💰 সর্বমোট খরচ (মালামাল + মিস্ত্রি)</div>
+          <div id="stTotalCost" style="font-size:17px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSACTION EDIT MODAL -->
+  <div id="editTxModal" class="modal" onclick="if(event.target===this)closeModal('editTxModal')">
+    <div class="modal-box">
+      <div class="card-title"><span style="color:#0284c7;">✏️ লেনদেন এডিট করুন</span><button onclick="closeModal('editTxModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
+      <input type="hidden" id="edTxKind" />
+      <input type="hidden" id="edTxId" />
+      <label>ধরন</label>
+      <select id="edTxType" onchange="toggleEditShopBox()"></select>
+      <label>তারিখ</label>
+      <input type="date" id="edTxDate" />
+      <div id="edCatWrap">
+        <label>খাত / ক্যাটাগরি</label>
+        <select id="edTxCat"></select>
+      </div>
+      <div id="edShopItemWrap" style="display:none;background:#f0f9ff;padding:8px;border-radius:8px;margin-bottom:8px;">
+        <label>মালের ক্যাটাগরি</label>
+        <select id="edShopCat"></select>
+        <div class="grid-2">
+          <div><label>পরিমাণ</label><input type="number" id="edShopQty" style="margin-bottom:0;" /></div>
+          <div><label>একক</label><select id="edShopUnit" style="margin-bottom:0;"><option value="বস্তা">বস্তা</option><option value="কেজি">কেজি</option><option value="টন">টন</option><option value="পিস">পিস</option><option value="CFT">CFT</option><option value="গাড়ি/ট্রাক">গাড়ি/ট্রাক</option><option value="টি">টি</option></select></div>
+        </div>
+      </div>
+      <label>বিবরণ</label>
+      <input type="text" id="edTxNote" />
+      <label>টাকার পরিমাণ (৳)</label>
+      <input type="number" id="edTxAmt" />
+      <button class="btn-primary" style="background:#0284c7;" onclick="saveEditedTx()">💾 পরিবর্তন সেভ করুন</button>
+    </div>
+  </div>
+
+  <!-- PROJECT FORM MODAL -->
   <div id="projectFormModal" class="modal" onclick="if(event.target===this)closeModal('projectFormModal')">
     <div class="modal-box">
       <div class="card-title"><span id="projFormTitle" style="color:#0284c7;">➕ নতুন প্রজেক্ট / মালিক</span><button onclick="closeModal('projectFormModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
@@ -365,16 +432,7 @@
     </div>
   </div>
 
-  <div id="loanPersonModal" class="modal" onclick="if(event.target===this)closeModal('loanPersonModal')">
-    <div class="modal-box">
-      <div class="card-title"><span style="color:#7c3aed;">➕ নতুন ব্যক্তি যোগ করুন</span><button onclick="closeModal('loanPersonModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
-      <label>ব্যক্তির নাম *</label><input type="text" id="inLpName" placeholder="যেমন: রফিকুল ইসলাম" />
-      <label>ঠিকানা (ঐচ্ছিক)</label><input type="text" id="inLpAddr" placeholder="যেমন: রংপুর" />
-      <label>মোবাইল নম্বর (ঐচ্ছিক)</label><input type="tel" id="inLpPhone" placeholder="017XXXXXXXX" />
-      <button class="btn-primary" style="background:#7c3aed;" onclick="saveLoanPerson()">💾 ব্যক্তি সেভ করুন</button>
-    </div>
-  </div>
-
+  <!-- MANAGE MODAL -->
   <div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')">
     <div class="modal-box">
       <div class="card-title"><span id="manageTitle">ম্যানেজ করুন</span><button onclick="closeModal('manageModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
@@ -383,35 +441,35 @@
     </div>
   </div>
 
+  <!-- BACKUP & PROFILE MODAL -->
   <div id="backupModal" class="modal" onclick="if(event.target===this)closeModal('backupModal')">
     <div class="modal-box">
-      <div class="card-title"><span>⚙️ ব্যাকআপ, প্রোফাইল ও মোড লক</span><button onclick="closeModal('backupModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;">✕</button></div>
+      <div class="card-title"><span>⚙️ ব্যাকআপ ও প্রোফাইল</span><button onclick="closeModal('backupModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 8px;">✕</button></div>
       <div id="gDriveCard" style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:12px;text-align:center;">
-        <div style="font-weight:600 !important;font-size:13px;color:#166534;margin-bottom:4px;">Google Drive অটো-ব্যাকআপ</div>
+        <div style="font-weight:700 !important;font-size:13px;color:#166534;margin-bottom:4px;">Google Drive অটো-ব্যাকআপ</div>
         <div id="gDriveStatus" style="font-size:11px;color:#15803d;margin-bottom:8px;">এখনো যুক্ত করা হয়নি</div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
           <button class="btn-green" onclick="connectAndBackupDrive(true)">🔄 ব্যাকআপ নিন</button>
           <button class="btn-blue" onclick="restoreFromGoogleDrive()">📥 রিস্টোর করুন</button>
         </div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #86efac;">
-          <button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:600 !important;width:100%;cursor:pointer;margin-bottom:6px;">👤 নাম, ছবি ও পিন (PIN) সেটআপ</button>
-          <button type="button" onclick="closeModal('backupModal'); toggleModeLock();" style="background:#f59e0b;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:600 !important;width:100%;cursor:pointer;margin-bottom:6px;">🔒 মোড লক / আনলক করুন</button>
-          <button onclick="shareNirmanApp()" style="background:#059669;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:600 !important;width:100%;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
+          <button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:700 !important;width:100%;cursor:pointer;margin-bottom:6px;">👤 নাম, ছবি ও পিন (PIN) সেটআপ</button>
+          <button onclick="shareNirmanApp()" style="background:#059669;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:700 !important;width:100%;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- BOTTOM NAVIGATION (4 SEPARATE TABS) -->
   <div class="bottom-nav" id="mainBottomNav">
-    <button class="nav-btn const-nav active" onclick="switchTab('tabProject', this)">🏗️<span>সাইট/বাড়ি</span></button>
-    <button class="nav-btn const-nav" onclick="switchTab('tabLedger', this); renderLedger();">🏪<span>দোকান/মিস্ত্রি</span></button>
-    <button class="nav-btn const-nav" onclick="switchTab('tabCalc', this)">🧮<span>ক্যালকুলেটর</span></button>
-    <button class="nav-btn pers-nav" style="display:none;" onclick="switchTab('tabPersonal', this)">👤<span>ব্যক্তিগত হিসাব</span></button>
+    <button class="nav-btn active" onclick="switchTab('tabProject', this)">🏗️<span>সাইট/বাড়ি</span></button>
+    <button class="nav-btn" onclick="switchTab('tabShop', this); renderLedger();">🏪<span>দোকান বাকি</span></button>
+    <button class="nav-btn" onclick="switchTab('tabMistry', this); renderLedger();">👷<span>মিস্ত্রি বিল</span></button>
     <button class="nav-btn" id="navReportBtn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
   </div>
 
   <script>
-   document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
+    document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
     const gsiScr = document.createElement("script");
     gsiScr.src = ["https://accounts", "google", "com/gsi/client"].join(".");
     gsiScr.async = true; gsiScr.defer = true; document.head.appendChild(gsiScr);
@@ -423,11 +481,42 @@
 
     let db = {};
     let activeProjectId = '';
-    let uCategories = JSON.parse(localStorage.getItem('nirman_u_cats') || 'null') || {
-      inc: ['🏗️ প্রজেক্ট লাভ / বিল', '💼 বেতন / সম্মানী', '💰 অন্যান্য আয়'],
-      exp: ['🛒 সংসার ও বাজার', '🏍️ যাতায়াত / তেল', '🏥 চিকিৎসা / ওষুধ', '📱 মোবাইল / বিল', '🧾 অন্যান্য খরচ']
-    };
-    let loanPeople = JSON.parse(localStorage.getItem('nirman_loan_people') || 'null') || [{ id: 'lp1', name: 'রফিকুল ইসলাম', address: '', phone: '' }];
+    const bnMonths = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+
+    function formatDateBN(isoStr) {
+      if (!isoStr || !isoStr.includes('-')) return isoStr;
+      const [y, m, d] = isoStr.split('-');
+      const toBn = s => s.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
+      return `${toBn(d)}-${toBn(m)}-${toBn(y)}`;
+    }
+
+    function initDateDropdowns(prefix) {
+      const dSel = document.getElementById(prefix + 'Day');
+      const mSel = document.getElementById(prefix + 'Month');
+      const ySel = document.getElementById(prefix + 'Year');
+      if (!dSel || !mSel || !ySel) return;
+      const now = new Date();
+      let dHtml = '';
+      for (let i = 1; i <= 31; i++) {
+        const v = String(i).padStart(2, '0');
+        dHtml += `<option value="${v}">${v.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x])}</option>`;
+      }
+      dSel.innerHTML = dHtml;
+      mSel.innerHTML = bnMonths.map((mn, idx) => `<option value="${String(idx + 1).padStart(2, '0')}">${mn}</option>`).join('');
+      let yHtml = '';
+      for (let y = now.getFullYear() - 3; y <= now.getFullYear() + 2; y++) {
+        yHtml += `<option value="${y}">${String(y).replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x])}</option>`;
+      }
+      ySel.innerHTML = yHtml;
+      dSel.value = String(now.getDate()).padStart(2, '0');
+      mSel.value = String(now.getMonth() + 1).padStart(2, '0');
+      ySel.value = String(now.getFullYear());
+    }
+    ['p', 's', 'm'].forEach(initDateDropdowns);
+
+    function getDropdownDate(prefix) {
+      return `${document.getElementById(prefix + 'Year').value}-${document.getElementById(prefix + 'Month').value}-${document.getElementById(prefix + 'Day').value}`;
+    }
 
     function getRoleDBKey() {
       const role = localStorage.getItem('nirman_user_role') || 'owner';
@@ -435,10 +524,11 @@
     }
 
     function loadCurrentRoleDB() {
-      const role = localStorage.getItem('nirman_user_role') || 'owner';
+      const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
+      localStorage.setItem('nirman_user_role', role);
       const key = getRoleDBKey();
       let saved = JSON.parse(localStorage.getItem(key) || 'null');
-      if (!saved && role !== 'contractor') {
+      if (!saved && role === 'owner') {
         const legacy = JSON.parse(localStorage.getItem('nirman_hisab_db') || 'null');
         if (legacy) { saved = legacy; localStorage.setItem(key, JSON.stringify(saved)); }
       }
@@ -447,20 +537,21 @@
         projects: [{ id: 'p1', name: role === 'contractor' ? 'ক্লায়েন্ট / সাইট ১' : 'আমার বাড়ি / প্রজেক্ট ১', address: '', phone: '' }],
         shops: [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }],
         mistries: [{ id: 'm1', name: role === 'contractor' ? 'সাব-কন্ট্রাক্টর' : 'প্রধান রাজমিস্ত্রি' }],
-        pEntries: [], uEntries: [], lEntries: []
+        pCategories: ['রড ক্রয়', 'সিমেন্ট ক্রয়', 'ইট ক্রয়', 'বালু ও পাথর', 'মিস্ত্রি ও লেবার বিল', 'বাজেট / ফান্ড জমা', 'অন্যান্য খরচ'],
+        sCategories: ['সিমেন্ট', 'রড', 'ইট', 'বালু', 'পাথর / খোয়া', 'টাইলস ও স্যানিটারি', 'রং ও হার্ডওয়্যার', 'অন্যান্য মাল'],
+        pEntries: [], lEntries: []
       };
       if (!db.projects || !db.projects.length) db.projects = [{ id: 'p1', name: 'প্রজেক্ট ১', address: '', phone: '' }];
       if (!db.shops) db.shops = [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }];
       if (!db.mistries) db.mistries = [{ id: 'm1', name: 'প্রধান রাজমিস্ত্রি' }];
+      if (!db.pCategories || !db.pCategories.length) db.pCategories = ['রড ক্রয়', 'সিমেন্ট ক্রয়', 'ইট ক্রয়', 'বালু ও পাথর', 'মিস্ত্রি ও লেবার বিল', 'বাজেট / ফান্ড জমা', 'অন্যান্য খরচ'];
+      if (!db.sCategories || !db.sCategories.length) db.sCategories = ['সিমেন্ট', 'রড', 'ইট', 'বালু', 'পাথর / খোয়া', 'টাইলস ও স্যানিটারি', 'রং ও হার্ডওয়্যার', 'অন্যান্য মাল'];
       if (!db.lEntries) db.lEntries = [];
       const savedActive = localStorage.getItem(key + '_active_pid');
       activeProjectId = (savedActive && db.projects.some(p => p.id === savedActive)) ? savedActive : db.projects[0].id;
     }
     loadCurrentRoleDB();
-    const todayStr = new Date().toISOString().slice(0, 10);
-    ['pDate', 'uDate', 'sDate', 'mDate'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = todayStr; });
-
-        let _autoBackupTimer = null;
+    let _autoBackupTimer = null;
     function triggerAutoBackup() {
       if (!navigator.onLine || localStorage.getItem("g_nirman_linked") !== "1") return;
       clearTimeout(_autoBackupTimer);
@@ -473,18 +564,25 @@
     function saveDB() {
       localStorage.setItem(getRoleDBKey(), JSON.stringify(db));
       localStorage.setItem(getRoleDBKey() + '_active_pid', activeProjectId);
-      renderSidebarProjects(); renderAll(); renderLedger();
+      updateAllCatDropdowns(); renderSidebarProjects(); renderAll(); renderLedger();
       triggerAutoBackup();
     }
 
-    function saveUCats() { localStorage.setItem('nirman_u_cats', JSON.stringify(uCategories)); updatePersonalCats(); }
-    function updatePersonalCats() {
-      const t = document.getElementById('uType').value;
-      if (t === 'inc' || t === 'exp') {
-        document.getElementById('uCat').innerHTML = uCategories[t].map(c => `<option value="${c}">${c}</option>`).join('');
+    function updateAllCatDropdowns() {
+      const pSel = document.getElementById('pCatSelect');
+      if (pSel) {
+        const curP = pSel.value;
+        pSel.innerHTML = db.pCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (db.pCategories.includes(curP)) pSel.value = curP;
+      }
+      const sSel = document.getElementById('sItemCatSelect');
+      if (sSel) {
+        const curS = sSel.value;
+        sSel.innerHTML = db.sCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (db.sCategories.includes(curS)) sSel.value = curS;
       }
     }
-    updatePersonalCats();
+    updateAllCatDropdowns();
 
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-sec').forEach(el => el.classList.remove('active'));
@@ -541,7 +639,9 @@
     function deleteProjectItem(pid, event) {
       event.stopPropagation();
       if (db.projects.length <= 1) return alert('কমপক্ষে ১টি প্রজেক্ট থাকতে হবে!');
-      if (!confirm('মুছে ফেলবেন?')) return;
+      const hasData = db.pEntries.some(e => e.pid === pid) || db.lEntries.some(e => e.pid === pid);
+      if (hasData) return alert('⚠️ এই প্রজেক্টে হিসাব এন্ট্রি আছে! এটি ডিলিট করা যাবে না, চাইলে এডিট করতে পারেন।');
+      if (!confirm('প্রজেক্টটি মুছে ফেলবেন?')) return;
       db.projects = db.projects.filter(p => p.id !== pid);
       if (activeProjectId === pid) activeProjectId = db.projects[0].id;
       saveDB();
@@ -551,14 +651,14 @@
       const box = document.getElementById('sidebarProjectList'); if (!box) return;
       box.innerHTML = db.projects.map(p => {
         const isAct = p.id === activeProjectId;
-        const callBtn = p.phone ? `<a href="tel:${p.phone}" onclick="event.stopPropagation();" style="background:#16a34a;color:#fff;text-decoration:none;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:600 !important;">📞 কল</a>` : '';
+        const callBtn = p.phone ? `<a href="tel:${p.phone}" onclick="event.stopPropagation();" style="background:#16a34a;color:#fff;text-decoration:none;border-radius:5px;padding:2px 6px;font-size:11px;font-weight:700 !important;">📞 কল</a>` : '';
         return `<div class="sb-proj-card ${isAct ? 'active' : ''}" onclick="selectProjectFromSidebar('${p.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
             <div class="sb-proj-name">${isAct ? '✅ ' : '🏗️ '}${p.name}</div>
             <div style="display:flex;gap:3px;align-items:center;">
               ${callBtn}
-              <button onclick="event.stopPropagation(); closeSidebar(); openAddProjectModal('${p.id}');" style="border:none;background:#e0f2fe;color:#0284c7;border-radius:5px;padding:2px 6px;font-size:10px;">✏️</button>
-              <button onclick="deleteProjectItem('${p.id}', event)" style="border:none;background:#fee2e2;color:#dc2626;border-radius:5px;padding:2px 6px;font-size:10px;">✕</button>
+              <button onclick="event.stopPropagation(); closeSidebar(); openAddProjectModal('${p.id}');" style="border:none;background:#e0f2fe;color:#0284c7;border-radius:5px;padding:2px 6px;font-size:11px;">✏️</button>
+              <button onclick="deleteProjectItem('${p.id}', event)" style="border:none;background:#fee2e2;color:#dc2626;border-radius:5px;padding:2px 6px;font-size:11px;">✕</button>
             </div>
           </div>
           ${p.address ? `<div class="sb-proj-meta">📍 ${p.address}</div>` : ''}
@@ -568,9 +668,8 @@
     }
     function updateModeLockUI() {
       const isLocked = localStorage.getItem('nirman_mode_locked') === '1';
-      const role = localStorage.getItem('nirman_user_role') || 'owner';
-      const labels = { owner: '🏠 মালিক', contractor: '👷 কন্ট্রাক্টর', personal: '👤 ব্যক্তিগত' };
-      const rName = labels[role] || '🏠 মালিক';
+      const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
+      const rName = role === 'contractor' ? '👷 কন্ট্রাক্টর' : '🏠 মালিক';
       document.getElementById('roleToggleBtn').innerText = isLocked ? `🔒 ${rName}` : `${rName} ⇄`;
       document.getElementById('sbRoleTag').innerText = `বর্তমান মোড: ${rName}`;
       const sbBtn = document.getElementById('sbLockBtn');
@@ -595,133 +694,181 @@
 
     function handleRoleSwitch() {
       if (localStorage.getItem('nirman_mode_locked') === '1') return alert('🔒 মোড লক করা আছে! মেনু (☰) থেকে আনলক করুন।');
-      const cur = localStorage.getItem('nirman_user_role') || 'owner';
-      const next = cur === 'owner' ? 'contractor' : (cur === 'contractor' ? 'personal' : 'owner');
+      const cur = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
+      const next = cur === 'owner' ? 'contractor' : 'owner';
       localStorage.setItem('nirman_user_role', next);
-      loadCurrentRoleDB(); renderSidebarProjects(); renderAll(); renderLedger(); applyUserRole();
+      loadCurrentRoleDB(); updateAllCatDropdowns(); renderSidebarProjects(); renderAll(); renderLedger(); applyUserRole();
+      if (document.getElementById('tabReport').classList.contains('active')) renderReport();
     }
 
     function applyUserRole() {
-      const role = localStorage.getItem('nirman_user_role') || 'owner';
+      const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const subHdr = document.getElementById('mainHdrSub');
-      const mTab = document.getElementById('subBtnMistry');
-      const pinnedBar = document.getElementById('pinnedProjectBar');
-      const nav = document.getElementById('mainBottomNav');
-      const menuBtn = document.getElementById('hdrMenuBtn');
-      const persBackupBtn = document.getElementById('hdrPersBackupBtn');
-
-      if (role === 'personal') {
-        subHdr.innerText = 'Daily Amar Hisab - ব্যক্তিগত হিসাব';
-        if (pinnedBar) pinnedBar.style.display = 'none';
-        if (menuBtn) menuBtn.style.display = 'none';
-        if (persBackupBtn) persBackupBtn.style.display = 'inline-block';
-        nav.style.gridTemplateColumns = 'repeat(2, 1fr)';
-        document.querySelectorAll('.const-nav').forEach(b => b.style.display = 'none');
-        document.querySelectorAll('.pers-nav').forEach(b => b.style.display = 'flex');
-        switchTab('tabPersonal', document.querySelectorAll('.pers-nav')[0]);
+      if (role === 'owner') {
+        subHdr.innerText = 'বাড়ির মালিকের নির্মাণ ও বাকি হিসাব';
+        document.getElementById('lblActiveProjTag').innerText = 'নির্বাচিত বাড়ি: ';
+        document.getElementById('lblStatRecv').innerText = 'আমার বাজেট / জমা';
+        document.getElementById('lblStatExp').innerText = 'মোট নির্মাণ খরচ';
+        document.getElementById('lblStatBal').innerText = 'বাজেট অবশিষ্ট';
+        document.getElementById('optRecv').innerText = '💰 নিজের বাজেট / ফান্ড জমা (+)';
       } else {
-        if (pinnedBar) pinnedBar.style.display = 'block';
-        if (menuBtn) menuBtn.style.display = 'flex';
-        if (persBackupBtn) persBackupBtn.style.display = 'none';
-        nav.style.gridTemplateColumns = 'repeat(4, 1fr)';
-        document.querySelectorAll('.const-nav').forEach(b => b.style.display = 'flex');
-        document.querySelectorAll('.pers-nav').forEach(b => b.style.display = 'none');
-
-        if (role === 'owner') {
-          subHdr.innerText = 'বাড়ির মালিকের নির্মাণ ও বাকি হিসাব';
-          document.getElementById('lblActiveProjTag').innerText = 'নির্বাচিত বাড়ি: ';
-          document.getElementById('lblStatRecv').innerText = 'আমার বাজেট / জমা';
-          document.getElementById('lblStatExp').innerText = 'মোট নির্মাণ খরচ';
-          document.getElementById('lblStatBal').innerText = 'বাজেট অবশিষ্ট';
-          document.getElementById('optRecv').innerText = '💰 নিজের বাজেট / ফান্ড জমা';
-          if (mTab) mTab.innerText = '👷 মিস্ত্রি বিল ও বাকি';
-        } else {
-          subHdr.innerText = 'কন্ট্রাক্টরের সাইট ও শ্রমিক হিসাব';
-          document.getElementById('lblActiveProjTag').innerText = 'নির্বাচিত মালিক: ';
-          document.getElementById('lblStatRecv').innerText = 'মালিক থেকে জমা';
-          document.getElementById('lblStatExp').innerText = 'সাইট মোট খরচ';
-          document.getElementById('lblStatBal').innerText = 'হাতে আছে / পাওনা';
-          document.getElementById('optRecv').innerText = '💰 মালিকের টাকা জমা';
-          if (mTab) mTab.innerText = '👷 সাব-কন্ট্রাক্টর বিল';
-        }
-        switchTab('tabProject', document.querySelectorAll('.const-nav')[0]);
+        subHdr.innerText = 'কন্ট্রাক্টরের সাইট ও শ্রমিক হিসাব';
+        document.getElementById('lblActiveProjTag').innerText = 'নির্বাচিত মালিক: ';
+        document.getElementById('lblStatRecv').innerText = 'মালিক থেকে জমা';
+        document.getElementById('lblStatExp').innerText = 'সাইট মোট খরচ';
+        document.getElementById('lblStatBal').innerText = 'হাতে আছে / পাওনা';
+        document.getElementById('optRecv').innerText = '💰 মালিকের টাকা জমা (+)';
       }
       updateModeLockUI();
     }
     applyUserRole();
 
-    function calculateEstimate() {
-      const sqft = (Number(document.getElementById('cLen').value) || 0) * (Number(document.getElementById('cWid').value) || 0) * (Number(document.getElementById('cFloor').value) || 1);
-      document.getElementById('cTotalSqft').innerText = sqft.toLocaleString('bn-BD') + ' বর্গফুট';
-      const rodKg = Math.round(sqft * 4.5), cBag = Math.round(sqft * 0.45), brk = Math.round(sqft * 22), snd = Math.round(sqft * 1.4), stn = Math.round(sqft * 1.1);
-      const cRod = rodKg * (Number(document.getElementById('rateRod').value) || 0);
-      const cCem = cBag * (Number(document.getElementById('rateCement').value) || 0);
-      const cBrk = brk * (Number(document.getElementById('rateBrick').value) || 0);
-      const cSnd = snd * (Number(document.getElementById('rateSand').value) || 0);
-      const cStn = stn * (Number(document.getElementById('rateStone').value) || 0);
-      const cLab = sqft * (Number(document.getElementById('rateLabor').value) || 0);
+    let _calcPart = 'slab';
+    function switchCalcPart(part) {
+      _calcPart = part;
+      document.getElementById('cInputSlab').style.display = part === 'slab' ? 'grid' : 'none';
+      document.getElementById('cInputCol').style.display = part === 'col' ? 'grid' : 'none';
+      document.getElementById('cInputBeam').style.display = part === 'beam' ? 'grid' : 'none';
+      document.getElementById('cTabSlab').classList.toggle('active', part === 'slab');
+      document.getElementById('cTabCol').classList.toggle('active', part === 'col');
+      document.getElementById('cTabBeam').classList.toggle('active', part === 'beam');
+      document.getElementById('calcRatio').value = part === 'slab' ? '1:2:4' : '1:1.5:3';
+      calculateStandardEstimate();
+    }
 
-      document.getElementById('estRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি`;
-      document.getElementById('costRod').innerText = `৳ ${cRod.toLocaleString('bn-BD')}`;
-      document.getElementById('estCement').innerText = `${cBag.toLocaleString('bn-BD')} বস্তা`;
-      document.getElementById('costCement').innerText = `৳ ${cCem.toLocaleString('bn-BD')}`;
-      document.getElementById('estBrick').innerText = `${brk.toLocaleString('bn-BD')} পিস`;
-      document.getElementById('costBrick').innerText = `৳ ${cBrk.toLocaleString('bn-BD')}`;
-      document.getElementById('estSand').innerText = `${snd.toLocaleString('bn-BD')} সিএফটি`;
-      document.getElementById('costSand').innerText = `৳ ${cSnd.toLocaleString('bn-BD')}`;
-      document.getElementById('estStone').innerText = `${stn.toLocaleString('bn-BD')} সিএফটি`;
-      document.getElementById('costStone').innerText = `৳ ${cStn.toLocaleString('bn-BD')}`;
-      document.getElementById('costLabor').innerText = `৳ ${cLab.toLocaleString('bn-BD')}`;
-      document.getElementById('estCost').innerText = `৳ ${(cRod + cCem + cBrk + cSnd + cStn + cLab).toLocaleString('bn-BD')}`;
+    function calculateStandardEstimate() {
+      const nos = Number(document.getElementById('calcNos').value) || 1;
+      const ratioStr = document.getElementById('calcRatio').value;
+      const parts = ratioStr.split(':').map(Number);
+      const sumRatio = parts.reduce((a, b) => a + b, 0);
+
+      let wetVol = 0, steelPct = 0.01;
+      if (_calcPart === 'slab') {
+        const l = Number(document.getElementById('sLen').value) || 0;
+        const w = Number(document.getElementById('sWid').value) || 0;
+        const t = (Number(document.getElementById('sThick').value) || 0) / 12;
+        wetVol = l * w * t * nos;
+        steelPct = 0.01;
+      } else if (_calcPart === 'col') {
+        const cw = (Number(document.getElementById('colW').value) || 0) / 12;
+        const cd = (Number(document.getElementById('colD').value) || 0) / 12;
+        const ch = Number(document.getElementById('colH').value) || 0;
+        wetVol = cw * cd * ch * nos;
+        steelPct = 0.025;
+      } else {
+        const bl = Number(document.getElementById('bmL').value) || 0;
+        const bw = (Number(document.getElementById('bmW').value) || 0) / 12;
+        const bd = (Number(document.getElementById('bmD').value) || 0) / 12;
+        wetVol = bl * bw * bd * nos;
+        steelPct = 0.018;
+      }
+
+      const dryVol = wetVol * 1.54;
+      document.getElementById('stDryVol').innerText = dryVol.toFixed(1) + ' CFT';
+
+      const cemBags = Math.ceil(((dryVol * parts[0]) / sumRatio) / 1.25);
+      const sandCft = Math.ceil((dryVol * parts[1]) / sumRatio);
+      const stoneCft = Math.ceil((dryVol * parts[2]) / sumRatio);
+      const rodKg = Math.ceil(wetVol * steelPct * 222);
+
+      const cRod = rodKg * (Number(document.getElementById('stRateRod').value) || 0);
+      const cCem = cemBags * (Number(document.getElementById('stRateCem').value) || 0);
+      const cSand = sandCft * (Number(document.getElementById('stRateSand').value) || 0);
+      const cStone = stoneCft * (Number(document.getElementById('stRateStone').value) || 0);
+      const cLab = Math.ceil(wetVol * (Number(document.getElementById('stRateLab').value) || 0));
+
+      document.getElementById('stResRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি`;
+      document.getElementById('stCostRod').innerText = `৳ ${cRod.toLocaleString('bn-BD')}`;
+      document.getElementById('stResCem').innerText = `${cemBags.toLocaleString('bn-BD')} বস্তা`;
+      document.getElementById('stCostCem').innerText = `৳ ${cCem.toLocaleString('bn-BD')}`;
+      document.getElementById('stResSand').innerText = `${sandCft.toLocaleString('bn-BD')} CFT`;
+      document.getElementById('stCostSand').innerText = `৳ ${cSand.toLocaleString('bn-BD')}`;
+      document.getElementById('stResStone').innerText = `${stoneCft.toLocaleString('bn-BD')} CFT`;
+      document.getElementById('stCostStone').innerText = `৳ ${cStone.toLocaleString('bn-BD')}`;
+      document.getElementById('stCostLab').innerText = `৳ ${cLab.toLocaleString('bn-BD')}`;
+      document.getElementById('stTotalCost').innerText = `৳ ${(cRod + cCem + cSand + cStone + cLab).toLocaleString('bn-BD')}`;
     }
     function toggleLaborInputs() {
       const isL = document.getElementById('pType').value === 'labor';
       document.getElementById('laborBox').style.display = isL ? 'grid' : 'none';
-      document.getElementById('pCat').placeholder = isL ? 'যেমন: রাজমিস্ত্রি, হেলপার' : 'যেমন: রড, সিমেন্ট, বিল';
     }
     function calcLaborTotal() {
       const c = Number(document.getElementById('pLaborCount').value) || 0, r = Number(document.getElementById('pLaborRate').value) || 0;
       if (c > 0 && r > 0) document.getElementById('pAmt').value = c * r;
     }
+
+    function toggleShopBuyBox() {
+      const isBuy = document.getElementById('sType').value === 'buy';
+      document.getElementById('shopBuyItemBox').style.display = isBuy ? 'block' : 'none';
+    }
+
     function saveProjectEntry() {
-      const type = document.getElementById('pType').value, date = document.getElementById('pDate').value || todayStr;
-      let cat = document.getElementById('pCat').value.trim();
-      const amt = Number(document.getElementById('pAmt').value), lCount = Number(document.getElementById('pLaborCount').value) || 0, lRate = Number(document.getElementById('pLaborRate').value) || 0;
+      const type = document.getElementById('pType').value;
+      const date = getDropdownDate('p');
+      const cat = document.getElementById('pCatSelect').value;
+      const note = document.getElementById('pNote').value.trim();
+      const amt = Number(document.getElementById('pAmt').value);
+      const lCount = Number(document.getElementById('pLaborCount').value) || 0;
+      const lRate = Number(document.getElementById('pLaborRate').value) || 0;
+
+      let fullTitle = cat;
       if (type === 'labor') {
         if (lCount <= 0 || lRate <= 0) return alert('শ্রমিকের সংখ্যা ও মজুরি লিখুন!');
-        cat = cat ? `${cat} (${lCount} জন × ৳${lRate})` : `শ্রমিক মজুরি (${lCount} জন × ৳${lRate})`;
-      } else if (!cat) cat = (type === 'recv' ? 'বাজেট / টাকা জমা' : 'নির্মাণ খরচ');
-      if (!amt || amt <= 0) return alert('সঠিক টাকা লিখুন!');
-      db.pEntries.unshift({ id: Date.now(), pid: activeProjectId, type, date, cat, amt, lCount, lRate });
-      document.getElementById('pCat').value = ''; document.getElementById('pAmt').value = ''; document.getElementById('pLaborCount').value = ''; document.getElementById('pLaborRate').value = '';
+        fullTitle = `${cat} (${lCount} জন × ৳${lRate})`;
+      }
+      if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
+
+      db.pEntries.unshift({ id: Date.now(), pid: activeProjectId, type, date, cat, title: fullTitle, note, amt, lCount, lRate });
+      document.getElementById('pNote').value = '';
+      document.getElementById('pAmt').value = '';
+      document.getElementById('pLaborCount').value = '';
+      document.getElementById('pLaborRate').value = '';
       saveDB();
     }
-    function delPEntry(id) { if (confirm('মুছে ফেলবেন?')) { db.pEntries = db.pEntries.filter(e => e.id !== id); saveDB(); } }
 
-    function switchLedgerSub(sub) {
-      document.getElementById('secShop').style.display = sub === 'shop' ? 'block' : 'none';
-      document.getElementById('secMistry').style.display = sub === 'mistry' ? 'block' : 'none';
-      document.getElementById('subBtnShop').classList.toggle('active', sub === 'shop');
-      document.getElementById('subBtnMistry').classList.toggle('active', sub === 'mistry');
-      renderLedger();
+    function delPEntry(id) {
+      if (!confirm('লেনদেনটি মুছে ফেলবেন?')) return;
+      const target = db.pEntries.find(e => e.id === id);
+      if (target && target.linkedLedgerId) {
+        db.lEntries = db.lEntries.filter(l => l.id !== target.linkedLedgerId);
+      }
+      db.pEntries = db.pEntries.filter(e => e.id !== id);
+      saveDB();
     }
+
     function saveLedgerEntry(kind) {
       const targetId = document.getElementById(kind === 'shop' ? 'shopSelect' : 'mistrySelect').value;
       const type = document.getElementById(kind === 'shop' ? 'sType' : 'mType').value;
-      const date = document.getElementById(kind === 'shop' ? 'sDate' : 'mDate').value || todayStr;
-      const note = document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value.trim() || (type === 'paid' ? 'টাকা পরিশোধ' : 'মাল ক্রয় / বিল');
+      const date = getDropdownDate(kind === 'shop' ? 's' : 'm');
+      const rawNote = document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value.trim();
       const amt = Number(document.getElementById(kind === 'shop' ? 'sAmt' : 'mAmt').value);
       if (!targetId || !amt || amt <= 0) return alert('সঠিক তথ্য দিন!');
+
+      let itemCat = '', itemQty = 0, itemUnit = '', finalNote = rawNote;
+      if (kind === 'shop' && type === 'buy') {
+        itemCat = document.getElementById('sItemCatSelect').value;
+        itemQty = Number(document.getElementById('sItemQty').value) || 0;
+        itemUnit = document.getElementById('sItemUnit').value;
+        const qtyTag = itemQty > 0 ? ` (${itemQty.toLocaleString('bn-BD')} ${itemUnit})` : '';
+        finalNote = `${itemCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
+      } else if (!finalNote) {
+        finalNote = type === 'paid' ? 'টাকা পরিশোধ' : 'কাজের বিল';
+      }
+
       const entryId = Date.now();
-      db.lEntries.unshift({ id: entryId, pid: activeProjectId, kind, targetId, type, date, note, amt });
+      db.lEntries.unshift({ id: entryId, pid: activeProjectId, kind, targetId, type, date, itemCat, itemQty, itemUnit, rawNote, note: finalNote, amt });
+
       if (type === 'paid') {
         const obj = (kind === 'shop' ? db.shops : db.mistries).find(x => x.id === targetId);
-        const catText = `${kind === 'shop' ? '🏪 দোকান পরিশোধ: ' : '👷‍♂️ মিস্ত্রি প্রদান: '}${obj ? obj.name : ''} (${note})`;
-        db.pEntries.unshift({ id: entryId + 1, pid: activeProjectId, type: 'exp', date, cat: catText, amt, linkedLedgerId: entryId });
+        const catText = kind === 'shop' ? 'দোকান পরিশোধ' : 'মিস্ত্রি ও লেবার বিল';
+        const titleText = `${kind === 'shop' ? '🏪 ' : '👷 '}${obj ? obj.name : ''}`;
+        db.pEntries.unshift({ id: entryId + 1, pid: activeProjectId, type: 'exp', date, cat: catText, title: titleText, note: finalNote, amt, linkedLedgerId: entryId });
       }
-      document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value = ''; document.getElementById(kind === 'shop' ? 'sAmt' : 'mAmt').value = '';
+      if (kind === 'shop') { document.getElementById('sNote').value = ''; document.getElementById('sAmt').value = ''; document.getElementById('sItemQty').value = ''; }
+      else { document.getElementById('mNote').value = ''; document.getElementById('mAmt').value = ''; }
       saveDB();
     }
+
     function delLEntry(id) {
       if (!confirm('মুছে ফেলবেন?')) return;
       db.lEntries = db.lEntries.filter(e => e.id !== id);
@@ -729,139 +876,222 @@
       saveDB();
     }
 
+    function toggleEditShopBox() {
+      const kind = document.getElementById('edTxKind').value;
+      const type = document.getElementById('edTxType').value;
+      document.getElementById('edShopItemWrap').style.display = (kind === 'shop' && type === 'buy') ? 'block' : 'none';
+    }
+
+    function openEditTxModal(kind, id) {
+      document.getElementById('edTxKind').value = kind;
+      document.getElementById('edTxId').value = id;
+      const typeSel = document.getElementById('edTxType');
+      const catWrap = document.getElementById('edCatWrap');
+      const shopItemWrap = document.getElementById('edShopItemWrap');
+
+      if (kind === 'project') {
+        const e = db.pEntries.find(x => x.id === id); if (!e) return;
+        typeSel.innerHTML = '<option value="recv">💰 জমা (+)</option><option value="exp">🧱 খরচ (-)</option><option value="labor">👷 লেবার (-)</option>';
+        typeSel.value = e.type;
+        catWrap.style.display = 'block';
+        shopItemWrap.style.display = 'none';
+        document.getElementById('edTxCat').innerHTML = db.pCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+        document.getElementById('edTxCat').value = e.cat || db.pCategories[0];
+        document.getElementById('edTxDate').value = e.date;
+        document.getElementById('edTxNote').value = e.note || e.title || '';
+        document.getElementById('edTxAmt').value = e.amt;
+      } else {
+        const e = db.lEntries.find(x => x.id === id); if (!e) return;
+        catWrap.style.display = 'none';
+        if (e.kind === 'shop') {
+          document.getElementById('edTxKind').value = 'shop';
+          typeSel.innerHTML = '<option value="buy">📦 মাল ক্রয়</option><option value="paid">💵 পরিশোধ (-)</option>';
+          typeSel.value = e.type;
+          document.getElementById('edShopCat').innerHTML = db.sCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+          if (e.itemCat && db.sCategories.includes(e.itemCat)) document.getElementById('edShopCat').value = e.itemCat;
+          document.getElementById('edShopQty').value = e.itemQty || '';
+          if (e.itemUnit) document.getElementById('edShopUnit').value = e.itemUnit;
+          shopItemWrap.style.display = e.type === 'buy' ? 'block' : 'none';
+          document.getElementById('edTxNote').value = e.rawNote !== undefined ? e.rawNote : e.note;
+        } else {
+          document.getElementById('edTxKind').value = 'mistry';
+          typeSel.innerHTML = '<option value="bill">📝 কাজের বিল</option><option value="paid">💵 প্রদান (-)</option>';
+          typeSel.value = e.type;
+          shopItemWrap.style.display = 'none';
+          document.getElementById('edTxNote').value = e.note || '';
+        }
+        document.getElementById('edTxDate').value = e.date;
+        document.getElementById('edTxAmt').value = e.amt;
+      }
+      openModal('editTxModal');
+    }
+    function saveEditedTx() {
+      const kind = document.getElementById('edTxKind').value;
+      const id = Number(document.getElementById('edTxId').value);
+      const type = document.getElementById('edTxType').value;
+      const date = document.getElementById('edTxDate').value;
+      const rawNote = document.getElementById('edTxNote').value.trim();
+      const amt = Number(document.getElementById('edTxAmt').value);
+      if (!amt || amt <= 0) return alert('সঠিক টাকা লিখুন!');
+
+      if (kind === 'project') {
+        const e = db.pEntries.find(x => x.id === id);
+        if (e) {
+          e.type = type; e.date = date; e.cat = document.getElementById('edTxCat').value;
+          e.title = e.cat; e.note = rawNote; e.amt = amt;
+          if (e.linkedLedgerId) {
+            const le = db.lEntries.find(l => l.id === e.linkedLedgerId);
+            if (le) { le.date = date; le.note = rawNote; le.amt = amt; }
+          }
+        }
+      } else {
+        const e = db.lEntries.find(x => x.id === id);
+        if (e) {
+          e.type = type; e.date = date; e.amt = amt;
+          if (e.kind === 'shop' && type === 'buy') {
+            e.itemCat = document.getElementById('edShopCat').value;
+            e.itemQty = Number(document.getElementById('edShopQty').value) || 0;
+            e.itemUnit = document.getElementById('edShopUnit').value;
+            e.rawNote = rawNote;
+            const qtyTag = e.itemQty > 0 ? ` (${e.itemQty.toLocaleString('bn-BD')} ${e.itemUnit})` : '';
+            e.note = `${e.itemCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
+          } else {
+            e.rawNote = rawNote;
+            e.note = rawNote || (type === 'paid' ? 'টাকা পরিশোধ' : 'কাজের বিল');
+          }
+          const linkedP = db.pEntries.find(p => p.linkedLedgerId === id);
+          if (type === 'paid') {
+            const obj = (e.kind === 'shop' ? db.shops : db.mistries).find(x => x.id === e.targetId);
+            if (linkedP) { linkedP.date = date; linkedP.note = e.note; linkedP.amt = amt; }
+            else db.pEntries.unshift({ id: Date.now(), pid: e.pid, type: 'exp', date, cat: e.kind === 'shop' ? 'দোকান পরিশোধ' : 'মিস্ত্রি ও লেবার বিল', title: `${e.kind === 'shop' ? '🏪 ' : '👷 '}${obj ? obj.name : ''}`, note: e.note, amt, linkedLedgerId: id });
+          } else if (linkedP) {
+            db.pEntries = db.pEntries.filter(p => p.linkedLedgerId !== id);
+          }
+        }
+      }
+      closeModal('editTxModal'); saveDB();
+    }
+
+    let _manageMode = 'pcat';
+    function openManageModal(mode) {
+      _manageMode = mode; document.getElementById('manageNewInput').value = '';
+      document.getElementById('manageTitle').innerText = { pcat: 'খাত / ক্যাটাগরি ম্যানেজ', scat: 'দোকানের মালের ক্যাটাগরি', shop: 'দোকান ম্যানেজ করুন', mistry: 'মিস্ত্রি / কন্ট্রাক্টর ম্যানেজ' }[mode] || 'ম্যানেজ';
+      renderManageList(); openModal('manageModal');
+    }
+
+    function renderManageList() {
+      const box = document.getElementById('manageListBox');
+      if (_manageMode === 'pcat' || _manageMode === 'scat') {
+        const arr = _manageMode === 'pcat' ? db.pCategories : db.sCategories;
+        box.innerHTML = arr.map((c, i) => `<div class="list-item"><b>${c}</b><div><button class="act-btn edit-btn" onclick="editManageItem(${i})">✏️ এডিট</button><button class="act-btn del-btn" onclick="delManageItem(${i})">✕</button></div></div>`).join('');
+        return;
+      }
+      const list = _manageMode === 'shop' ? db.shops : db.mistries;
+      box.innerHTML = list.map(x => `<div class="list-item"><b>${x.name}</b><div><button class="act-btn edit-btn" onclick="editManageItem('${x.id}')">✏️ এডিট</button><button class="act-btn del-btn" onclick="delManageItem('${x.id}')">✕</button></div></div>`).join('');
+    }
+
+    function addManageItem() {
+      const val = document.getElementById('manageNewInput').value.trim(); if (!val) return alert('নাম লিখুন!');
+      if (_manageMode === 'pcat') { if (!db.pCategories.includes(val)) db.pCategories.push(val); }
+      else if (_manageMode === 'scat') { if (!db.sCategories.includes(val)) db.sCategories.push(val); }
+      else { const id = _manageMode[0] + Date.now(); if (_manageMode === 'shop') db.shops.push({ id, name: val }); else db.mistries.push({ id, name: val }); }
+      document.getElementById('manageNewInput').value = ''; saveDB(); renderManageList();
+    }
+
+    function editManageItem(key) {
+      if (_manageMode === 'pcat' || _manageMode === 'scat') {
+        const arr = _manageMode === 'pcat' ? db.pCategories : db.sCategories;
+        const oldName = arr[key];
+        const newName = prompt('নতুন ক্যাটাগরির নাম লিখুন:', oldName);
+        if (!newName || !newName.trim() || newName.trim() === oldName) return;
+        const clean = newName.trim();
+        arr[key] = clean;
+        if (_manageMode === 'pcat') db.pEntries.forEach(e => { if (e.cat === oldName) { e.cat = clean; if (e.title === oldName) e.title = clean; } });
+        else db.lEntries.forEach(e => { if (e.itemCat === oldName) { e.itemCat = clean; e.note = e.note.replace(oldName, clean); } });
+        saveDB(); renderManageList();
+      } else {
+        const arr = _manageMode === 'shop' ? db.shops : db.mistries;
+        const obj = arr.find(x => x.id === key); if (!obj) return;
+        const newName = prompt('নতুন নাম লিখুন:', obj.name);
+        if (!newName || !newName.trim()) return;
+        obj.name = newName.trim(); saveDB(); renderManageList();
+      }
+    }
+
+    function delManageItem(key) {
+      if (_manageMode === 'pcat' || _manageMode === 'scat') {
+        const arr = _manageMode === 'pcat' ? db.pCategories : db.sCategories;
+        const catName = arr[key];
+        if (arr.length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
+        const isUsed = _manageMode === 'pcat' ? db.pEntries.some(e => e.cat === catName) : db.lEntries.some(e => e.itemCat === catName);
+        if (isUsed) return alert('⚠️ এই ক্যাটাগরিতে ডাটা এন্ট্রি আছে! এটি ডিলিট করা যাবে না, চাইলে ✏️ এডিট করতে পারেন।');
+        arr.splice(key, 1); saveDB(); renderManageList();
+      } else {
+        const arrName = _manageMode === 'shop' ? 'shops' : 'mistries';
+        if (db[arrName].length <= 1) return alert('কমপক্ষে ১টি নাম থাকতে হবে!');
+        if (db.lEntries.some(e => e.targetId === key)) return alert('⚠️ এই নামে লেনদেন এন্ট্রি আছে! এটি ডিলিট করা যাবে না, চাইলে ✏️ এডিট করতে পারেন।');
+        db[arrName] = db[arrName].filter(x => x.id !== key); saveDB(); renderManageList();
+      }
+    }
+
+    function sortByDateDesc(a, b) {
+      if (b.date !== a.date) return b.date.localeCompare(a.date);
+      return b.id - a.id;
+    }
+
     function renderLedger() {
       const activeProj = db.projects.find(p => p.id === activeProjectId);
-      const projBadge = activeProj ? ` (${activeProj.name})` : '';
+      const projBadge = activeProj ? ` • ${activeProj.name}` : '';
+
       const sSel = document.getElementById('shopSelect'), curS = sSel.value;
       sSel.innerHTML = db.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
       if (db.shops.some(s => s.id === curS)) sSel.value = curS;
       const sid = sSel.value;
 
-      const sItems = db.lEntries.filter(e => e.kind === 'shop' && e.targetId === sid && (!e.pid || e.pid === activeProjectId)).sort((a, b) => b.date.localeCompare(a.date));
+      const sItems = db.lEntries.filter(e => e.kind === 'shop' && e.targetId === sid && (!e.pid || e.pid === activeProjectId)).sort(sortByDateDesc);
       const sBuy = sItems.filter(e => e.type === 'buy').reduce((a, b) => a + b.amt, 0);
       const sPaid = sItems.filter(e => e.type === 'paid').reduce((a, b) => a + b.amt, 0);
       document.getElementById('sTotalBuy').innerText = '৳ ' + sBuy.toLocaleString('bn-BD');
       document.getElementById('sTotalPaid').innerText = '৳ ' + sPaid.toLocaleString('bn-BD');
       document.getElementById('sTotalDue').innerText = '৳ ' + (sBuy - sPaid).toLocaleString('bn-BD');
-      document.getElementById('shopList').innerHTML = sItems.length ? sItems.map(e => `<div class="list-item"><div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'পরিশোধ' : 'মাল ক্রয়'}</span> <b>${e.note}</b><div style="font-size:11px;color:#64748b">${e.date}${projBadge}</div></div><div style="display:flex;align-items:center;"><b class="${e.type === 'paid' ? 'green' : 'blue'}" style="white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delLEntry(${e.id})">✕</button></div></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:8px;">কোনো লেনদেন নেই</div>';
+
+      document.getElementById('shopList').innerHTML = sItems.length ? sItems.map(e => `
+        <div class="list-item">
+          <div style="flex:1;min-width:0;">
+            <div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'পরিশোধ' : (e.itemCat || 'মাল ক্রয়')}</span> <b style="font-size:14px !important;">${e.note}</b></div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}${projBadge}</div>
+          </div>
+          <div style="display:flex;align-items:center;flex-shrink:0;">
+            <b class="${e.type === 'paid' ? 'green' : 'blue'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
+            <button class="act-btn edit-btn" onclick="openEditTxModal('ledger', ${e.id})">✏️</button>
+            <button class="act-btn del-btn" onclick="delLEntry(${e.id})">✕</button>
+          </div>
+        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:8px;">কোনো লেনদেন নেই</div>';
 
       const mSel = document.getElementById('mistrySelect'), curM = mSel.value;
       mSel.innerHTML = db.mistries.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
       if (db.mistries.some(m => m.id === curM)) mSel.value = curM;
       const mid = mSel.value;
 
-      const mItems = db.lEntries.filter(e => e.kind === 'mistry' && e.targetId === mid && (!e.pid || e.pid === activeProjectId)).sort((a, b) => b.date.localeCompare(a.date));
+      const mItems = db.lEntries.filter(e => e.kind === 'mistry' && e.targetId === mid && (!e.pid || e.pid === activeProjectId)).sort(sortByDateDesc);
       const mBill = mItems.filter(e => e.type === 'bill').reduce((a, b) => a + b.amt, 0);
       const mPaid = mItems.filter(e => e.type === 'paid').reduce((a, b) => a + b.amt, 0);
       document.getElementById('mTotalBill').innerText = '৳ ' + mBill.toLocaleString('bn-BD');
       document.getElementById('mTotalPaid').innerText = '৳ ' + mPaid.toLocaleString('bn-BD');
       document.getElementById('mTotalDue').innerText = '৳ ' + (mBill - mPaid).toLocaleString('bn-BD');
-      document.getElementById('mistryList').innerHTML = mItems.length ? mItems.map(e => `<div class="list-item"><div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'প্রদান' : 'কাজের বিল'}</span> <b>${e.note}</b><div style="font-size:11px;color:#64748b">${e.date}${projBadge}</div></div><div style="display:flex;align-items:center;"><b class="${e.type === 'paid' ? 'green' : 'purple'}" style="white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delLEntry(${e.id})">✕</button></div></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:8px;">কোনো লেনদেন নেই</div>';
-    }
 
-    let _manageMode = 'shop';
-    function openManageModal(mode) {
-      _manageMode = mode; document.getElementById('manageNewInput').value = '';
-      document.getElementById('manageTitle').innerText = { shop: 'দোকান যোগ করুন', mistry: 'মিস্ত্রি / কন্ট্রাক্টর যোগ', category: 'ক্যাটাগরি যোগ' }[mode] || 'ম্যানেজ';
-      renderManageList(); openModal('manageModal');
-    }
-    function renderManageList() {
-      const box = document.getElementById('manageListBox');
-      if (_manageMode === 'category') {
-        const t = document.getElementById('uType').value;
-        box.innerHTML = uCategories[t].map((c, i) => `<div class="list-item"><b>${c}</b><button class="del-btn" onclick="delManageItem(${i})">Del</button></div>`).join('');
-        return;
-      }
-      box.innerHTML = (_manageMode === 'shop' ? db.shops : db.mistries).map(x => `<div class="list-item"><b>${x.name}</b><button class="del-btn" onclick="delManageItem('${x.id}')">Del</button></div>`).join('');
-    }
-    function addManageItem() {
-      const val = document.getElementById('manageNewInput').value.trim(); if (!val) return alert('নাম লিখুন!');
-      if (_manageMode === 'category') { const t = document.getElementById('uType').value; if (!uCategories[t].includes(val)) uCategories[t].push(val); saveUCats(); }
-      else { const id = _manageMode[0] + Date.now(); if (_manageMode === 'shop') db.shops.push({ id, name: val }); else db.mistries.push({ id, name: val }); saveDB(); }
-      document.getElementById('manageNewInput').value = ''; renderManageList();
-    }
-    function delManageItem(key) {
-      if (_manageMode === 'category') { const t = document.getElementById('uType').value; if (uCategories[t].length <= 1) return; uCategories[t].splice(key, 1); saveUCats(); }
-      else { const arr = _manageMode === 'shop' ? 'shops' : 'mistries'; if (db[arr].length <= 1) return; db[arr] = db[arr].filter(x => x.id !== key); saveDB(); }
-      renderManageList();
-    }
-
-    function onPersonalTypeChange() {
-      const t = document.getElementById('uType').value;
-      const isLoan = ['give', 'got_back', 'take', 'paid_back'].includes(t);
-      document.getElementById('uCatBox').style.display = isLoan ? 'none' : 'block';
-      document.getElementById('uPersonBox').style.display = isLoan ? 'block' : 'none';
-      if (isLoan) renderLoanPeopleDropdown();
-      else updatePersonalCats();
-    }
-
-    function renderLoanPeopleDropdown() {
-      const sel = document.getElementById('loanPersonSelect');
-      if (!sel) return;
-      const cur = sel.value;
-      sel.innerHTML = loanPeople.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-      if (loanPeople.some(p => p.id === cur)) sel.value = cur;
-    }
-    renderLoanPeopleDropdown();
-
-    function openLoanPersonModal() {
-      document.getElementById('inLpName').value = '';
-      document.getElementById('inLpAddr').value = '';
-      document.getElementById('inLpPhone').value = '';
-      openModal('loanPersonModal');
-    }
-
-    function saveLoanPerson() {
-      const name = document.getElementById('inLpName').value.trim();
-      const address = document.getElementById('inLpAddr').value.trim();
-      const phone = document.getElementById('inLpPhone').value.trim();
-      if (!name) return alert('ব্যক্তির নাম লিখুন!');
-      const newId = 'lp' + Date.now();
-      loanPeople.push({ id: newId, name, address, phone });
-      localStorage.setItem('nirman_loan_people', JSON.stringify(loanPeople));
-      closeModal('loanPersonModal');
-      renderLoanPeopleDropdown();
-      document.getElementById('loanPersonSelect').value = newId;
-    }
-
-    function savePersonalEntry() {
-      const type = document.getElementById('uType').value;
-      const date = document.getElementById('uDate').value || todayStr;
-      const note = document.getElementById('uNote').value.trim();
-      const amt = Number(document.getElementById('uAmt').value);
-      if (!amt || amt <= 0) return alert('সঠিক টাকার পরিমাণ লিখুন!');
-
-      const isLoan = ['give', 'got_back', 'take', 'paid_back'].includes(type);
-      let cat = '', personId = '', personName = '';
-
-      if (isLoan) {
-        personId = document.getElementById('loanPersonSelect').value;
-        const pObj = loanPeople.find(x => x.id === personId);
-        if (!personId || !pObj) return alert('ব্যক্তির নাম নির্বাচন করুন!');
-        personName = pObj.name;
-        const loanLabels = { give: '📤 ধার দিলাম', got_back: '📥 ধার ফেরত পেলাম', take: '📥 ধার নিলাম', paid_back: '📤 ধার পরিশোধ' };
-        cat = `${loanLabels[type]}: ${personName}`;
-      } else {
-        cat = document.getElementById('uCat').value;
-      }
-
-      let pList = JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]');
-      pList.unshift({ id: Date.now(), type, cat, personId, personName, date, note, amt });
-      localStorage.setItem('nirman_personal_entries', JSON.stringify(pList));
-      document.getElementById('uNote').value = '';
-      document.getElementById('uAmt').value = '';
-      renderAll();
-      triggerAutoBackup();
-
-    }
-
-    function delUEntry(id) {
-      if (!confirm('মুছে ফেলবেন?')) return;
-      let pList = JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]');
-      pList = pList.filter(e => e.id !== id);
-      localStorage.setItem('nirman_personal_entries', JSON.stringify(pList));
-      renderAll();
-      triggerAutoBackup();
+      document.getElementById('mistryList').innerHTML = mItems.length ? mItems.map(e => `
+        <div class="list-item">
+          <div style="flex:1;min-width:0;">
+            <div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'প্রদান' : 'কাজের বিল'}</span> <b style="font-size:14px !important;">${e.note}</b></div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}${projBadge}</div>
+          </div>
+          <div style="display:flex;align-items:center;flex-shrink:0;">
+            <b class="${e.type === 'paid' ? 'green' : 'purple'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
+            <button class="act-btn edit-btn" onclick="openEditTxModal('ledger', ${e.id})">✏️</button>
+            <button class="act-btn del-btn" onclick="delLEntry(${e.id})">✕</button>
+          </div>
+        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:8px;">কোনো লেনদেন নেই</div>';
     }
 
     function renderAll() {
@@ -874,147 +1104,135 @@
         document.getElementById('bannerProjDetails').innerText = parts.length ? parts.join(' | ') : '📍 ঠিকানা যোগ করতে ☰ চাপুন';
       }
 
-      const pList = db.pEntries.filter(e => e.pid === activeProjectId).sort((a, b) => b.date.localeCompare(a.date));
+      const pList = db.pEntries.filter(e => e.pid === activeProjectId).sort(sortByDateDesc);
       let recv = 0, exp = 0;
       pList.forEach(e => { if (e.type === 'recv') recv += e.amt; else exp += e.amt; });
       document.getElementById('pRecv').innerText = '৳ ' + recv.toLocaleString('bn-BD');
       document.getElementById('pExp').innerText = '৳ ' + exp.toLocaleString('bn-BD');
       document.getElementById('pBal').innerText = '৳ ' + (recv - exp).toLocaleString('bn-BD');
 
-      document.getElementById('pList').innerHTML = pList.length ? pList.map(e => `<div class="list-item"><div><span class="badge ${e.type === 'recv' ? 'bg-in' : 'bg-out'}">${e.type === 'recv' ? 'জমা' : (e.type === 'labor' ? '👷 লেবার' : 'খরচ')}</span> <b>${e.cat}</b><div style="font-size:11px;color:#64748b">${e.date}</div></div><div style="display:flex;align-items:center;"><b class="${e.type === 'recv' ? 'green' : 'red'}" style="white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delPEntry(${e.id})">✕</button></div></div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
-
-      const persEntries = JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]');
-      let uInc = 0, uExp = 0;
-      persEntries.forEach(e => {
-        const isPlus = ['inc', 'got_back', 'take'].includes(e.type);
-        if (isPlus) uInc += e.amt; else uExp += e.amt;
-      });
-      document.getElementById('uInc').innerText = '৳ ' + uInc.toLocaleString('bn-BD');
-      document.getElementById('uExp').innerText = '৳ ' + uExp.toLocaleString('bn-BD');
-      document.getElementById('uBal').innerText = '৳ ' + (uInc - uExp).toLocaleString('bn-BD');
-
-      document.getElementById('uList').innerHTML = persEntries.length ? persEntries.map(e => {
-        const isPlus = ['inc', 'got_back', 'take'].includes(e.type);
-        return `<div class="list-item"><div><span class="badge ${isPlus ? 'bg-in' : 'bg-out'}">${e.cat}</span> <b>${e.note || ''}</b><div style="font-size:11px;color:#64748b">${e.date}</div></div><div style="display:flex;align-items:center;"><b class="${isPlus ? 'green' : 'red'}" style="white-space:nowrap;">${isPlus ? '+' : '-'} ৳ ${e.amt.toLocaleString('bn-BD')}</b><button class="del-btn" onclick="delUEntry(${e.id})">✕</button></div></div>`;
-      }).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
+      document.getElementById('pList').innerHTML = pList.length ? pList.map(e => `
+        <div class="list-item">
+          <div style="flex:1;min-width:0;">
+            <div><span class="badge ${e.type === 'recv' ? 'bg-in' : 'bg-out'}">${e.type === 'recv' ? 'জমা' : (e.type === 'labor' ? '👷 লেবার' : e.cat)}</span> <b style="font-size:14px !important;">${e.note || e.title || e.cat}</b></div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}</div>
+          </div>
+          <div style="display:flex;align-items:center;flex-shrink:0;">
+            <b class="${e.type === 'recv' ? 'green' : 'red'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
+            <button class="act-btn edit-btn" onclick="openEditTxModal('project', ${e.id})">✏️</button>
+            <button class="act-btn del-btn" onclick="delPEntry(${e.id})">✕</button>
+          </div>
+        </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
     }
     renderSidebarProjects(); renderAll(); renderLedger();
     function renderReport() {
-      const role = localStorage.getItem('nirman_user_role') || 'owner';
+      const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const filter = document.getElementById('reportFilter'), cur = filter.value;
+      const activeProj = db.projects.find(p => p.id === activeProjectId);
+      const pName = activeProj ? activeProj.name : 'বর্তমান প্রজেক্ট';
 
-      if (role === 'personal') {
-        filter.innerHTML =
-          '<option value="personal_all">👤 সব ব্যক্তিগত আয়-ব্যয় ও ক্যাশ রিপোর্ট</option>' +
-          '<option value="personal_loan_summary">🤝 দেনা-পাওনা (সব ব্যক্তির আলাদা ব্যালেন্স)</option>' +
-          loanPeople.map(p => `<option value="lp_${p.id}">👤 ব্যক্তি: ${p.name} (বিস্তারিত)</option>`).join('');
-      } else {
-        const activeProj = db.projects.find(p => p.id === activeProjectId);
-        const pName = activeProj ? activeProj.name : 'বর্তমান প্রজেক্ট';
-        filter.innerHTML =
-          `<option value="curr_proj">🏗️ এই প্রজেক্টের (${pName}) সামগ্রিক হিসাব</option>` +
-          `<option value="labor_only">👷 এই প্রজেক্টের শ্রমিক / লেবার রিপোর্ট</option>` +
-          `<option value="shop_all">🏪 এই প্রজেক্টের সব দোকানের মাল ও বাকি রিপোর্ট</option>` +
-          `<option value="mistry_all">👷‍♂️ এই প্রজেক্টের সব মিস্ত্রি বিল ও বাকি রিপোর্ট</option>` +
-          `<option value="all_proj">📊 সব প্রজেক্টের একত্রে হিসাব</option>` +
-          db.shops.map(s => `<option value="shop_${s.id}">🏪 দোকান: ${s.name}</option>`).join('') +
-          db.mistries.map(m => `<option value="mist_${m.id}">👷‍♂️ মিস্ত্রি: ${m.name}</option>`).join('');
-      }
+      filter.innerHTML =
+        `<option value="curr_proj">🏗️ ${pName} - সামগ্রিক হিসাব</option>` +
+        `<option value="labor_only">👷 ${pName} - শ্রমিক / লেবার রিপোর্ট</option>` +
+        `<option value="shop_all">🏪 ${pName} - সব দোকানের মাল ও বাকি</option>` +
+        `<option value="mistry_all">👷‍♂️ ${pName} - সব মিস্ত্রি বিল ও বাকি</option>` +
+        `<option value="all_proj">📊 সব প্রজেক্টের একত্রে হিসাব (${role === 'owner' ? 'মালিক মোড' : 'কন্ট্রাক্টর মোড'})</option>` +
+        db.shops.map(s => `<option value="shop_${s.id}">🏪 দোকান: ${s.name}</option>`).join('') +
+        db.mistries.map(m => `<option value="mist_${m.id}">👷‍♂️ মিস্ত্রি: ${m.name}</option>`).join('');
 
       if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
       const val = filter.value, dFrom = document.getElementById('repFrom').value, dTo = document.getElementById('repTo').value;
       const inRange = (d) => (!dFrom || d >= dFrom) && (!dTo || d <= dTo);
 
       let rows = [], totalIn = 0, totalOut = 0, totalWorkers = 0, lblIn = 'মোট জমা / আয়', lblOut = 'মোট খরচ / বিল', lblBal = 'নিট ব্যালেন্স';
-      const persEntries = JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]');
-      const showWorkerCol = (role !== 'personal' && !val.startsWith('shop_') && val !== 'shop_all' && !val.startsWith('mist_') && val !== 'mistry_all');
+      const isShopRep = (val === 'shop_all' || val.startsWith('shop_'));
+      const isMistRep = (val === 'mistry_all' || val.startsWith('mist_'));
+      const showWorkerCol = (!isShopRep && !isMistRep);
+      const matTotals = {};
 
-      if (val === 'personal_loan_summary') {
-        let totPabo = 0, totDebo = 0;
-        let summaryHtml = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;"><thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;"><th style="padding:7px 5px;border:1px solid #e2e8f0;">ব্যক্তির নাম</th><th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">দিয়েছি (পাওনা)</th><th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">নিয়েছি (দেনা)</th><th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">চূড়ান্ত ব্যালেন্স</th></tr></thead><tbody>`;
-
-        loanPeople.forEach(p => {
-          const pTx = persEntries.filter(e => e.personId === p.id && inRange(e.date));
-          let give = 0, take = 0;
-          pTx.forEach(x => {
-            if (x.type === 'give') give += x.amt; else if (x.type === 'got_back') give -= x.amt;
-            else if (x.type === 'take') take += x.amt; else if (x.type === 'paid_back') take -= x.amt;
-          });
-          const net = give - take;
-          if (net > 0) totPabo += net; else if (net < 0) totDebo += Math.abs(net);
-          const statusTxt = net > 0 ? `<span class="green">আমি পাবো: ৳ ${net.toLocaleString('bn-BD')}</span>` : (net < 0 ? `<span class="red">সে পাবে: ৳ ${Math.abs(net).toLocaleString('bn-BD')}</span>` : '৳ ০ (সমান)');
-          summaryHtml += `<tr><td style="padding:6px 5px;border:1px solid #e2e8f0;"><b>${p.name}</b></td><td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">৳ ${Math.max(0, give).toLocaleString('bn-BD')}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">৳ ${Math.max(0, take).toLocaleString('bn-BD')}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;white-space:nowrap;">${statusTxt}</td></tr>`;
-        });
-        summaryHtml += `</tbody></table></div>`;
-
-        document.getElementById('reportSummaryBox').innerHTML = `<div class="stat-box"><div class="stat-lbl">✅ মোট পাবো (পাওনা)</div><div class="stat-val green">৳ ${totPabo.toLocaleString('bn-BD')}</div></div><div class="stat-box"><div class="stat-lbl">⚠️ মোট দিতে হবে (দেনা)</div><div class="stat-val red">৳ ${totDebo.toLocaleString('bn-BD')}</div></div>`;
-        document.getElementById('reportTableBox').innerHTML = summaryHtml;
-        return;
-      }
-      if (val === 'personal_all' || val.startsWith('lp_')) {
-        const lpid = val.startsWith('lp_') ? val.replace('lp_', '') : null;
-        if (lpid) { lblIn = 'ফেরত পেলাম / নিলাম'; lblOut = 'ধার দিলাম / পরিশোধ'; lblBal = 'নিট ব্যালেন্স'; }
-        else { lblIn = 'মোট আয় / জমা (+)'; lblOut = 'মোট ব্যয় / ধার (-)'; lblBal = 'হাতে ক্যাশ ব্যালেন্স'; }
-        persEntries.filter(e => (!lpid || e.personId === lpid) && inRange(e.date)).forEach(e => {
-          const isPlus = ['inc', 'got_back', 'take'].includes(e.type);
-          if (isPlus) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `${e.cat}${e.note ? ' - ' + e.note : ''}`, workers: '-', inAmt: isPlus ? e.amt : 0, outAmt: !isPlus ? e.amt : 0 });
-        });
-      } else if (val === 'shop_all' || val.startsWith('shop_')) {
+      if (isShopRep) {
         lblIn = 'দোকানে পরিশোধ'; lblOut = 'মোট মাল ক্রয়'; lblBal = 'দোকান বাকি পাবে';
         const sid = (val.startsWith('shop_') && val !== 'shop_all') ? val.replace('shop_', '') : null;
-        db.lEntries.filter(e => e.kind === 'shop' && (!sid || e.targetId === sid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).forEach(e => {
+        db.lEntries.filter(e => e.kind === 'shop' && (!sid || e.targetId === sid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const shop = db.shops.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
-          if (isPaid) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          if (isPaid) totalIn += e.amt;
+          else {
+            totalOut += e.amt;
+            if (e.itemCat && e.itemQty > 0) {
+              const k = `${e.itemCat} (${e.itemUnit || ''})`;
+              matTotals[k] = (matTotals[k] || 0) + Number(e.itemQty);
+            }
+          }
+          const qtyStr = (!isPaid && e.itemQty > 0) ? `${e.itemQty.toLocaleString('bn-BD')} ${e.itemUnit || ''}` : '-';
+          rows.push({ date: formatDateBN(e.date), title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, qty: qtyStr, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
-      } else if (val === 'mistry_all' || val.startsWith('mist_')) {
+      } else if (isMistRep) {
         lblIn = 'মিস্ত্রিকে প্রদান'; lblOut = 'মোট কাজের বিল'; lblBal = 'মিস্ত্রি বাকি পাবে';
         const mid = (val.startsWith('mist_') && val !== 'mistry_all') ? val.replace('mist_', '') : null;
-        db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).forEach(e => {
+        db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const mist = db.mistries.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
           if (isPaid) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          rows.push({ date: formatDateBN(e.date), title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, qty: '-', workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
       } else {
         const onlyCurr = (val !== 'all_proj');
-        db.pEntries.filter(e => (!onlyCurr || e.pid === activeProjectId) && (val !== 'labor_only' || e.type === 'labor') && inRange(e.date)).forEach(e => {
+        db.pEntries.filter(e => (!onlyCurr || e.pid === activeProjectId) && (val !== 'labor_only' || e.type === 'labor') && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid), isIn = e.type === 'recv', wCount = (e.type === 'labor' && e.lCount) ? Number(e.lCount) : 0;
           totalWorkers += wCount; if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: e.date, title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${!onlyCurr && p ? p.name + ' - ' : ''}${e.cat}`, workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: formatDateBN(e.date), title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${!onlyCurr && p ? p.name + ' - ' : ''}${e.note || e.title || e.cat}`, qty: '-', workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
 
-      const balAmt = (val === 'shop_all' || val.startsWith('shop_') || val === 'mistry_all' || val.startsWith('mist_')) ? (totalOut - totalIn) : (totalIn - totalOut);
+      const balAmt = (isShopRep || isMistRep) ? (totalOut - totalIn) : (totalIn - totalOut);
       let sumCards = `<div class="stat-box"><div class="stat-lbl">${lblIn}</div><div class="stat-val green">৳ ${totalIn.toLocaleString('bn-BD')}</div></div>` +
                      `<div class="stat-box"><div class="stat-lbl">${lblOut}</div><div class="stat-val red">৳ ${totalOut.toLocaleString('bn-BD')}</div></div>` +
                      `<div class="stat-box"><div class="stat-lbl">${lblBal}</div><div class="stat-val orange">৳ ${balAmt.toLocaleString('bn-BD')}</div></div>`;
-      if (showWorkerCol) {
-        sumCards += `<div class="stat-box"><div class="stat-lbl">👷 মোট শ্রমিক</div><div class="stat-val blue">${totalWorkers.toLocaleString('bn-BD')} জন</div></div>`;
-      }
+      if (showWorkerCol) sumCards += `<div class="stat-box"><div class="stat-lbl">👷 মোট শ্রমিক</div><div class="stat-val blue">${totalWorkers.toLocaleString('bn-BD')} জন</div></div>`;
       document.getElementById('reportSummaryBox').innerHTML = sumCards;
+
+      const matBox = document.getElementById('reportMaterialSummaryBox');
+      const matKeys = Object.keys(matTotals);
+      if (isShopRep && matKeys.length) {
+        matBox.innerHTML = `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;"><div style="font-size:11px;font-weight:700 !important;color:#0369a1;margin-bottom:4px;">📦 মোট ক্রয়কৃত মালামালের পরিমাণ:</div><div style="display:flex;flex-wrap:wrap;gap:6px;">` +
+          matKeys.map(k => `<span style="background:#fff;border:1px solid #cbd5e1;padding:3px 8px;border-radius:6px;font-size:11px;"><b>${k}:</b> <span class="blue">${matTotals[k].toLocaleString('bn-BD')}</span></span>`).join('') + `</div></div>`;
+      } else {
+        matBox.innerHTML = '';
+      }
 
       const box = document.getElementById('reportTableBox');
       if (!rows.length) { box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">কোনো ডাটা পাওয়া যায়নি</div>'; return; }
 
-      let html = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;"><thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;"><th style="padding:7px 5px;border:1px solid #e2e8f0;">তারিখ</th><th style="padding:7px 5px;border:1px solid #e2e8f0;">বিবরণ</th>${showWorkerCol ? '<th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;">শ্রমিক</th>' : ''}<th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">জমা/প্রদান</th><th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">খরচ/বিল</th></tr></thead><tbody>`;
+      let html = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;"><thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;"><th style="padding:7px 5px;border:1px solid #e2e8f0;">তারিখ</th><th style="padding:7px 5px;border:1px solid #e2e8f0;">বিবরণ</th>${isShopRep ? '<th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;">পরিমাণ</th>' : ''}${showWorkerCol ? '<th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;">শ্রমিক</th>' : ''}<th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">জমা/প্রদান</th><th style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">খরচ/বিল</th></tr></thead><tbody>`;
       rows.forEach(r => {
-        html += `<tr><td style="padding:6px 5px;border:1px solid #e2e8f0;white-space:nowrap;color:#64748b;">${r.date}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;">${r.title}</td>${showWorkerCol ? `<td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${r.workers}</td>` : ''}<td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">${r.inAmt ? r.inAmt.toLocaleString('bn-BD') : '-'}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">${r.outAmt ? r.outAmt.toLocaleString('bn-BD') : '-'}</td></tr>`;
+        html += `<tr><td style="padding:6px 5px;border:1px solid #e2e8f0;white-space:nowrap;color:#64748b;font-size:10px;">${r.date}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;font-size:12px;">${r.title}</td>${isShopRep ? `<td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:center;color:#0369a1;white-space:nowrap;">${r.qty}</td>` : ''}${showWorkerCol ? `<td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${r.workers}</td>` : ''}<td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">${r.inAmt ? r.inAmt.toLocaleString('bn-BD') : '-'}</td><td style="padding:6px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">${r.outAmt ? r.outAmt.toLocaleString('bn-BD') : '-'}</td></tr>`;
       });
-      html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:600 !important;border-top:2px solid #94a3b8;"><td colspan="2" style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
+      html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:700 !important;border-top:2px solid #94a3b8;"><td colspan="${isShopRep ? 3 : 2}" style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:7px 5px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
       box.innerHTML = html;
     }
 
+    function downloadNamedPDF() {
+      const sel = document.getElementById('reportFilter');
+      const repName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '') : 'নির্মাণ হিসাব রিপোর্ট';
+      const bnDate = formatDateBN(new Date().toISOString().slice(0, 10));
+      const userName = localStorage.getItem('app_custom_user_name') || 'নির্মাণ হিসাব';
 
-    function exportCSV() {
-      let csv = "\uFEFFCategory,Name/Project,Detail,Type,Date,Amount\n";
-      db.pEntries.forEach(e => { const p = db.projects.find(x => x.id === e.pid); csv += `"Project","${p ? p.name : ''}","${e.cat}","${e.type}","${e.date}",${e.amt}\n`; });
-      db.lEntries.forEach(e => { const obj = (e.kind === 'shop' ? db.shops : db.mistries).find(x => x.id === e.targetId); csv += `"${e.kind === 'shop' ? 'Shop' : 'Mistry'}","${obj ? obj.name : ''}","${e.note}","${e.type}","${e.date}",${e.amt}\n`; });
-      JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]').forEach(e => { csv += `"Personal","${e.cat}","${e.note || ''}","${e.type}","${e.date}",${e.amt}\n`; });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'Nirman_Hisab_Report.csv'; a.click();
+      document.getElementById('printAppTitle').innerText = userName;
+      document.getElementById('printReportTitle').innerText = repName;
+      document.getElementById('printReportDate').innerText = `প্রিন্ট / রিপোর্টের তারিখ: ${bnDate}`;
+
+      const oldTitle = document.title;
+      document.title = `${repName} (${bnDate})`;
+      window.print();
+      setTimeout(() => { document.title = oldTitle; }, 1000);
     }
 
-        // GOOGLE DRIVE BACKUP & RESTORE
+    function exportCSV() {
+      let csv = "\uFEFFCategory,Name/Project,ItemCategory,Quantity,Unit,Detail,Type,Date,Amount\n";
+      db.pEntries.forEach(e => { const p = db.projects.find(x => x.id === e.pid); csv += `"Project","${p ? p.name : ''}","${e.cat}","","","${e.note || e.title}","${e.type}","${formatDateBN(e.date)}",${e.amt}\n`; });
+      db.lEntries.forEach(e => { const obj = (e.kind === 'shop' ? db.shops : db.mistries).find(x => x.id === e.targetId); csv += `"${e.kind === 'shop' ? 'Shop' : 'Mistry'}","${obj ? obj.name : ''}","${e.itemCat || ''}","${e.itemQty || ''}","${e.itemUnit || ''}","${e.note}","${e.type}","${formatDateBN(e.date)}",${e.amt}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `Nirman_Hisab_${formatDateBN(new Date().toISOString().slice(0, 10))}.csv`; a.click();
+    }
+
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -1028,13 +1246,9 @@
       gTokenClient = google.accounts.oauth2.initTokenClient({
         client_id: G_CLIENT_ID, scope: G_SCOPE,
         callback: (resp) => {
-          if (resp && resp.error) { alert("Google লগইন এরর: " + resp.error); return; }
           if (resp && resp.access_token) {
-            gAccessToken = resp.access_token;
-            _rawSave("g_nirman_token", gAccessToken);
-            _rawSave("g_nirman_linked", "1");
-            if (window._pRestore) { window._pRestore = false; executeDriveRestore(); }
-            else executeDriveUpload(window._mBackup || false);
+            gAccessToken = resp.access_token; _rawSave("g_nirman_token", gAccessToken); _rawSave("g_nirman_linked", "1");
+            if (window._pRestore) { window._pRestore = false; executeDriveRestore(); } else executeDriveUpload(window._mBackup || false);
           }
         }
       });
@@ -1047,54 +1261,34 @@
       if (!navigator.onLine) return alert("ইন্টারনেট সংযোগ চালু করুন!");
       if (!gTokenClient) return alert("Google Drive লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন!");
       window._mBackup = isManual; window._pRestore = false;
-      if (!isManual && gAccessToken && localStorage.getItem("g_nirman_linked") === "1") {
-        executeDriveUpload(false);
-      } else {
-        gTokenClient.requestAccessToken({ prompt: "" });
-      }
+      if (!isManual && gAccessToken && localStorage.getItem("g_nirman_linked") === "1") executeDriveUpload(false);
+      else gTokenClient.requestAccessToken({ prompt: "" });
     }
 
     async function executeDriveUpload(isManual) {
       try {
         if (isManual && document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "⏳ ব্যাকআপ হচ্ছে...";
         const res = await fetch(G_API_FILES + "?spaces=appDataFolder&q=name='nirman_hisab_backup.json'", { headers: { Authorization: "Bearer " + gAccessToken } });
-                if (res.status === 401) {
+        if (res.status === 401) {
           gAccessToken = ""; localStorage.removeItem("g_nirman_token");
-          if (gTokenClient) {
-            window._mBackup = isManual;
-            gTokenClient.requestAccessToken({ prompt: isManual ? "consent" : "none" });
-          }
+          if (gTokenClient) { window._mBackup = isManual; gTokenClient.requestAccessToken({ prompt: isManual ? "consent" : "none" }); }
           return;
         }
-
-        const data = await res.json();
-        const fileId = (data.files && data.files.length) ? data.files[0].id : null;
-
+        const data = await res.json(), fileId = (data.files && data.files.length) ? data.files[0].id : null;
         const fullBackup = {
-          db: db,
           ownerDB: JSON.parse(localStorage.getItem('nirman_hisab_db_owner') || 'null'),
-          contractorDB: JSON.parse(localStorage.getItem('nirman_hisab_db_contractor') || 'null'),
-          personalEntries: JSON.parse(localStorage.getItem('nirman_personal_entries') || '[]'),
-          loanPeople: loanPeople,
-          uCategories: uCategories
+          contractorDB: JSON.parse(localStorage.getItem('nirman_hisab_db_contractor') || 'null')
         };
-
         const form = new FormData();
         form.append("metadata", new Blob([JSON.stringify({ name: "nirman_hisab_backup.json", ...(fileId ? {} : { parents: ["appDataFolder"] }) })], { type: "application/json" }));
         form.append("file", new Blob([JSON.stringify(fullBackup)], { type: "application/json" }));
         const upRes = await fetch(fileId ? `${G_API_UPLOAD}/${fileId}?uploadType=multipart` : `${G_API_UPLOAD}?uploadType=multipart`, { method: fileId ? "PATCH" : "POST", headers: { Authorization: "Bearer " + gAccessToken }, body: form });
         if (upRes.ok) {
-          const now = new Date().toLocaleString("bn-BD");
-          _rawSave("g_nirman_last", now);
-          if (document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "✅ শেষ ব্যাকআপ: " + now;
+          const now = new Date().toLocaleString("bn-BD"); _rawSave("g_nirman_last", now);
+          if (document.getElementById("gDriveStatus")) document.getElementById("gDriveStatus").innerText = "✅ অটো-ব্যাকআপ চালু (" + now + ")";
           if (isManual) alert("✅ Google Drive-এ ব্যাকআপ সফল হয়েছে!");
-        } else {
-          const errTxt = await upRes.text();
-          if (isManual) alert("আপলোড এরর (" + upRes.status + "): " + errTxt);
         }
-      } catch (e) {
-        if (isManual) alert("ব্যাকআপ ব্যর্থ হয়েছে: " + e.message);
-      }
+      } catch (e) { if (isManual) alert("ব্যাকআপ ব্যর্থ হয়েছে!"); }
     }
 
     function restoreFromGoogleDrive() {
@@ -1112,21 +1306,18 @@
         if (parsed) {
           if (parsed.ownerDB) localStorage.setItem('nirman_hisab_db_owner', JSON.stringify(parsed.ownerDB));
           if (parsed.contractorDB) localStorage.setItem('nirman_hisab_db_contractor', JSON.stringify(parsed.contractorDB));
-          if (parsed.personalEntries) localStorage.setItem('nirman_personal_entries', JSON.stringify(parsed.personalEntries));
-          if (parsed.loanPeople) { loanPeople = parsed.loanPeople; localStorage.setItem('nirman_loan_people', JSON.stringify(loanPeople)); }
-          if (parsed.uCategories) { uCategories = parsed.uCategories; saveUCats(); }
-          loadCurrentRoleDB(); renderSidebarProjects(); renderAll(); renderLedger(); renderLoanPeopleDropdown();
+          loadCurrentRoleDB(); updateAllCatDropdowns(); renderSidebarProjects(); renderAll(); renderLedger();
           alert("✅ সব ডাটা সফলভাবে রিস্টোর হয়েছে!"); closeModal("backupModal");
         }
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে!"); }
     }
     function shareNirmanApp() {
-      if (navigator.share) navigator.share({ title: "নির্মাণ হিসাব", text: "বাড়ি নির্মাণ, দোকান বাকি, মিস্ত্রি বিল ও ব্যক্তিগত হিসাব অ্যাপ:", url: window.location.href }).catch(() => {});
+      if (navigator.share) navigator.share({ title: "নির্মাণ হিসাব", text: "বাড়ি নির্মাণ, দোকান বাকি, মিস্ত্রি বিল ও স্ট্যান্ডার্ড ক্যালকুলেটর অ্যাপ:", url: window.location.href }).catch(() => {});
       else { navigator.clipboard.writeText(window.location.href); alert("অ্যাপের লিংক কপি হয়েছে!"); }
     }
 
     (function() {
-      const defAv = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 24 24' fill='%230284c7'><circle cx='12' cy='12' r='12' fill='%23e0f2fe'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+      const defAv = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 24 24' fill='%23ea580c'><circle cx='12' cy='12' r='12' fill='%23ffedd5'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
       const pin = localStorage.getItem("app_custom_pin");
       if (pin) {
         const d = document.createElement("div"); d.style.cssText = "position:fixed;inset:0;background:#0f172a;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;";
@@ -1135,8 +1326,10 @@
         document.getElementById("uBtn").onclick = () => { if (document.getElementById("lPin").value.trim() === pin) d.remove(); else alert("ভুল পিন!"); };
       }
       function applyProf() {
-        const n = localStorage.getItem("app_custom_user_name"), p = localStorage.getItem("app_custom_user_photo") || defAv;
-        if (n) document.getElementById("mainHdrTitle").innerHTML = `<img src="${p}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid #fff;" /><span>${n}</span>`;
+        const n = localStorage.getItem("app_custom_user_name");
+        const p = localStorage.getItem("app_custom_user_photo") || defAv;
+        if (n) document.getElementById("mainHdrTitle").innerText = n;
+        if (document.getElementById("hdrProfImg")) document.getElementById("hdrProfImg").src = p;
       }
       window.openUserProfileBox = function() {
         closeModal("backupModal"); let m = document.getElementById("uProfMod");
