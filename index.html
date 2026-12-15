@@ -188,7 +188,7 @@
         <div class="grid-3">
           <div class="stat-box"><div class="stat-lbl">মোট মাল ক্রয়</div><div id="sTotalBuy" class="stat-val blue">৳ 0</div></div>
           <div class="stat-box"><div class="stat-lbl">দোকানে পরিশোধ</div><div id="sTotalPaid" class="stat-val green">৳ 0</div></div>
-          <div class="stat-box"><div class="stat-lbl">দোকান বাকি পাবে</div><div id="sTotalDue" class="stat-val red">৳ 0</div></div>
+                    <div class="stat-box"><div class="stat-lbl" id="sDueLbl">দোকান বাকি পাবে</div><div id="sTotalDue" class="stat-val red">৳ 0</div></div>
         </div>
       </div>
 
@@ -1206,6 +1206,7 @@
         db[arrName] = db[arrName].filter(x => x.id !== key); saveDB(); renderManageList();
       }
     }
+    const formatDateBN = (d) => typeof formatDateShortBN === 'function' ? formatDateShortBN(d) : d;
     function sortByDateDesc(a, b) {
       if (b.date !== a.date) return b.date.localeCompare(a.date);
       return b.id - a.id;
