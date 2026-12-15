@@ -151,15 +151,14 @@
               <option value="labor">👷 লেবার / দৈনিক শ্রমিক (-)</option>
             </select>
           </div>
-          <div>
-            <label>তারিখ (দিন/মাস/বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
-              <select id="pDay" style="padding:6px 2px;text-align:center;"></select>
-              <select id="pMonth" style="padding:6px 2px;text-align:center;"></select>
-              <select id="pYear" style="padding:6px 2px;text-align:center;"></select>
+                   <div>
+            <label>তারিখ</label>
+            <div class="bn-date-box">
+              <div class="bn-date-txt"><span id="lblPDate">আজ</span><span>📅</span></div>
+              <input type="date" id="pDate" onchange="updateBnDateLabel('pDate','lblPDate')" />
             </div>
           </div>
-        </div>
+
         <div id="laborBox" class="grid-2" style="display:none;background:#fff7ed;padding:8px;border-radius:8px;border:1px solid #fed7aa;margin-bottom:7px;">
           <div><label>শ্রমিকের সংখ্যা (জন)</label><input type="number" id="pLaborCount" placeholder="5" oninput="calcLaborTotal()" style="margin-bottom:0;" /></div>
           <div><label>দৈনিক মজুরি (৳)</label><input type="number" id="pLaborRate" placeholder="600" oninput="calcLaborTotal()" style="margin-bottom:0;" /></div>
@@ -196,15 +195,13 @@
         <div class="card-title" style="color:#0284c7;"><span>🏪 দোকানের হিসাব এন্ট্রি</span></div>
         <div class="grid-2">
           <div><label>ধরন</label><select id="sType" onchange="toggleShopBuyBox()"><option value="buy">📦 মাল ক্রয় (বাকি/নগদ)</option><option value="paid">💵 শুধু বকেয়া পরিশোধ (-)</option></select></div>
-          <div>
-            <label>তারিখ (দিন/মাস/বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
-              <select id="sDay" style="padding:6px 2px;text-align:center;"></select>
-              <select id="sMonth" style="padding:6px 2px;text-align:center;"></select>
-              <select id="sYear" style="padding:6px 2px;text-align:center;"></select>
+        <div>
+            <label>তারিখ</label>
+            <div class="bn-date-box">
+              <div class="bn-date-txt"><span id="lblPDate">আজ</span><span>📅</span></div>
+              <input type="date" id="pDate" onchange="updateBnDateLabel('pDate','lblPDate')" />
             </div>
           </div>
-        </div>
 
         <div id="shopBuyItemBox" style="background:#f0f9ff;padding:8px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:7px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -257,15 +254,14 @@
         <div class="card-title" style="color:#7c3aed;"><span>👷 মিস্ত্রির বিল ও পেমেন্ট এন্ট্রি</span></div>
         <div class="grid-2">
           <div><label>ধরন</label><select id="mType"><option value="bill">📝 কাজের বিল / চুক্তি যোগ</option><option value="paid">💵 মিস্ত্রিকে টাকা প্রদান (-)</option></select></div>
-          <div>
-            <label>তারিখ (দিন/মাস/বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
-              <select id="mDay" style="padding:6px 2px;text-align:center;"></select>
-              <select id="mMonth" style="padding:6px 2px;text-align:center;"></select>
-              <select id="mYear" style="padding:6px 2px;text-align:center;"></select>
+         <div>
+            <label>তারিখ</label>
+            <div class="bn-date-box">
+              <div class="bn-date-txt"><span id="lblPDate">আজ</span><span>📅</span></div>
+              <input type="date" id="pDate" onchange="updateBnDateLabel('pDate','lblPDate')" />
             </div>
           </div>
-        </div>
+
         <div class="grid-2">
           <div><label>কাজের বিবরণ</label><input type="text" id="mNote" placeholder="যেমন: ছাদ ঢালাই বিল" /></div>
           <div><label>টাকার পরিমাণ (৳)</label><input type="number" id="mAmt" placeholder="0" /></div>
@@ -533,59 +529,33 @@
       return `${toBn(d)}/${toBn(m)}/${toBn(y.slice(-2))}`;
     }
 
-    function initDateDropdowns(prefix) {
-      const dSel = document.getElementById(prefix + 'Day');
-      const mSel = document.getElementById(prefix + 'Month');
-      const ySel = document.getElementById(prefix + 'Year');
-      if (!dSel || !mSel || !ySel) return;
-      const [curY, curM, curD] = getBDTodayISO().split('-');
-      const toBn = s => s.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
-
-      let dHtml = '';
-      for (let i = 1; i <= 31; i++) {
-        const v = String(i).padStart(2, '0');
-        dHtml += `<option value="${v}">${toBn(v)}</option>`;
-      }
-      dSel.innerHTML = dHtml;
-
-      let mHtml = '';
-      for (let i = 1; i <= 12; i++) {
-        const v = String(i).padStart(2, '0');
-        mHtml += `<option value="${v}">${toBn(v)}</option>`;
-      }
-      mSel.innerHTML = mHtml;
-
-      let yHtml = '';
-      const yNum = Number(curY);
-      for (let y = yNum - 3; y <= yNum + 2; y++) {
-        yHtml += `<option value="${y}">${toBn(String(y).slice(-2))}</option>`;
-      }
-      ySel.innerHTML = yHtml;
-
-      dSel.value = curD;
-      mSel.value = curM;
-      ySel.value = curY;
+       function getBDTodayISO() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
     }
 
+    function syncAllDefaultDates() {
+      const today = getBDTodayISO();
+      [
+        ['pDate', 'lblPDate'],
+        ['sDate', 'lblSDate'],
+        ['mDate', 'lblMDate']
+      ].forEach(([inpId, lblId]) => {
+        const el = document.getElementById(inpId);
+        if (el) { el.value = today; updateBnDateLabel(inpId, lblId); }
+      });
+    }
+    syncAllDefaultDates();
+
+    // বাংলাদেশ সময় রাত ১২টায় অটোমেটিক নতুন তারিখ সেট হবে
     let _lastBDDate = getBDTodayISO();
-    ['p', 's', 'm'].forEach(initDateDropdowns);
-    if (document.getElementById('repFrom')) document.getElementById('repFrom').value = getBDTodayISO();
-    if (document.getElementById('repTo')) document.getElementById('repTo').value = getBDTodayISO();
-
-
-    // বাংলাদেশ সময় রাত ১২টা বাজার সাথে সাথে স্বয়ংক্রিয়ভাবে তারিখ পরিবর্তন হবে
     setInterval(() => {
-      const nowBD = getBDTodayISO();
-      if (nowBD !== _lastBDDate) {
-        _lastBDDate = nowBD;
-        ['p', 's', 'm'].forEach(initDateDropdowns);
+      const curBD = getBDTodayISO();
+      if (curBD !== _lastBDDate) {
+        _lastBDDate = curBD;
+        syncAllDefaultDates();
       }
-    }, 15000);
-
-    function getDropdownDate(prefix) {
-      return `${document.getElementById(prefix + 'Year').value}-${document.getElementById(prefix + 'Month').value}-${document.getElementById(prefix + 'Day').value}`;
-    }
-
+    }, 60000);
+    
     function getRoleDBKey() {
       const role = localStorage.getItem('nirman_user_role') || 'owner';
       return role === 'contractor' ? 'nirman_hisab_db_contractor' : 'nirman_hisab_db_owner';
@@ -950,7 +920,7 @@
 
     function saveProjectEntry() {
       const type = document.getElementById('pType').value;
-      const date = getDropdownDate('p');
+      const date = document.getElementById('pDate').value || getBDTodayISO();
       let cat = document.getElementById('pCat').value.trim();
       const amt = Number(document.getElementById('pAmt').value);
       const lCount = Number(document.getElementById('pLaborCount').value) || 0;
@@ -985,7 +955,7 @@
     function saveLedgerEntry(kind) {
       const targetId = document.getElementById(kind === 'shop' ? 'shopSelect' : 'mistrySelect').value;
       const type = document.getElementById(kind === 'shop' ? 'sType' : 'mType').value;
-      const date = getDropdownDate(kind === 'shop' ? 's' : 'm');
+      const date = document.getElementById('pDate').value || getBDTodayISO();
       const rawNote = document.getElementById(kind === 'shop' ? 'sNote' : 'mNote').value.trim();
       const amt = Number(document.getElementById(kind === 'shop' ? 'sAmt' : 'mAmt').value);
       if (!targetId || !amt || amt <= 0) return alert('সঠিক তথ্য দিন!');
