@@ -569,6 +569,9 @@
 
     let _lastBDDate = getBDTodayISO();
     ['p', 's', 'm'].forEach(initDateDropdowns);
+    if (document.getElementById('repFrom')) document.getElementById('repFrom').value = getBDTodayISO();
+    if (document.getElementById('repTo')) document.getElementById('repTo').value = getBDTodayISO();
+
 
     // বাংলাদেশ সময় রাত ১২টা বাজার সাথে সাথে স্বয়ংক্রিয়ভাবে তারিখ পরিবর্তন হবে
     setInterval(() => {
@@ -677,13 +680,15 @@
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     function openSidebar() { renderSidebarProjects(); document.getElementById('sbOverlay').style.display = 'block'; document.getElementById('appSidebar').classList.add('open'); }
        function closeSidebar() { document.getElementById('sbOverlay').style.display = 'none'; document.getElementById('appSidebar').classList.remove('open'); }
-    function selectProjectFromSidebar(pid) {
+       function selectProjectFromSidebar(pid) {
       activeProjectId = pid;
       localStorage.setItem(getRoleDBKey() + '_active_pid', pid);
-      closeSidebar(); renderSidebarProjects(); renderAll(); renderLedger();
-      if (document.getElementById('tabReport').classList.contains('active')) renderReport();
+      closeSidebar();
+      renderSidebarProjects();
+      renderAll();
+      renderLedger();
+      renderReport();
     }
-
     function openAddProjectModal(editId) {
       document.getElementById('editProjId').value = editId || '';
       if (editId) {
@@ -774,16 +779,20 @@
       }
       updateModeLockUI();
     }
-
-    function handleRoleSwitch() {
+        function handleRoleSwitch() {
       if (localStorage.getItem('nirman_mode_locked') === '1') return alert('🔒 মোড লক করা আছে! মেনু (☰) থেকে আনলক করুন।');
       const cur = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const next = cur === 'owner' ? 'contractor' : 'owner';
       localStorage.setItem('nirman_user_role', next);
-      loadCurrentRoleDB(); updateShopCatDropdown(); renderSidebarProjects(); renderAll(); renderLedger(); applyUserRole();
+      loadCurrentRoleDB();
+      updateShopCatDropdown();
+      renderSidebarProjects();
+      renderAll();
+      renderLedger();
+      applyUserRole();
+      renderReport();
       switchTab('tabProject', document.getElementById('navProjBtn'));
     }
-
     function applyUserRole() {
       const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const subHdr = document.getElementById('mainHdrSub');
@@ -1221,7 +1230,7 @@
       if (db.shops.some(s => s.id === curS)) sSel.value = curS;
       const sid = sSel.value;
 
-      const sItems = db.lEntries.filter(e => e.kind === 'shop' && e.targetId === sid && (!e.pid || e.pid === activeProjectId)).sort(sortByDateDesc);
+      const sItems = db.lEntries.filter(e => e.kind === 'shop' && e.targetId === sid && e.pid === activeProjectId).sort(sortByDateDesc);
       const sBuy = sItems.filter(e => e.type === 'buy').reduce((a, b) => a + b.amt, 0);
       const sPaid = sItems.filter(e => e.type === 'paid').reduce((a, b) => a + b.amt, 0);
       const sBal = sBuy - sPaid;
@@ -1302,10 +1311,10 @@
     }
     renderSidebarProjects(); renderAll(); renderLedger();
 
-    function renderReport() {
+        function renderReport() {
       const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const filter = document.getElementById('reportFilter'), cur = filter.value;
-      const activeProj = db.projects.find(p => p.id === activeProjectId);
+      const activeProj = db.projects.find(p => p.id === activeProjectId) || db.projects[0];
       const pName = activeProj ? activeProj.name : 'বর্তমান প্রজেক্ট';
 
       filter.innerHTML =
@@ -1313,21 +1322,23 @@
         `<option value="shop_all">🏪 ${pName} - সব দোকানের মাল ও বাকি</option>` +
         `<option value="mistry_all">👷‍♂️ ${pName} - সব মিস্ত্রি বিল ও বাকি</option>` +
         `<option value="labor_only">👷 ${pName} - দৈনিক শ্রমিক / লেবার রিপোর্ট</option>` +
-        `<option value="all_proj">📊 সব প্রজেক্টের একত্রে হিসাব (${role === 'owner' ? 'মালিক মোড' : 'কন্ট্রাক্টর মোড'})</option>` +
-        db.shops.map(s => `<option value="shop_${s.id}">🏪 দোকান: ${s.name}</option>`).join('') +
-        db.mistries.map(m => `<option value="mist_${m.id}">👷‍♂️ মিস্ত্রি: ${m.name}</option>`).join('');
+        db.shops.map(s => `<option value="shop_${s.id}">🏪 ${pName} - দোকান: ${s.name}</option>`).join('') +
+        db.mistries.map(m => `<option value="mist_${m.id}">👷‍♂️ ${pName} - মিস্ত্রি: ${m.name}</option>`).join('') +
+        `<option value="all_proj">📊 সব প্রজেক্টের একত্রে হিসাব (${role === 'owner' ? 'মালিক মোড' : 'কন্ট্রাক্টর মোড'})</option>`;
 
       if ([...filter.options].some(o => o.value === cur)) filter.value = cur;
       const val = filter.value, dFrom = document.getElementById('repFrom').value, dTo = document.getElementById('repTo').value;
       const inRange = (d) => (!dFrom || d >= dFrom) && (!dTo || d <= dTo);
+      const isAllProj = (val === 'all_proj');
 
       let rows = [], totalIn = 0, totalOut = 0, totalWorkers = 0, lblIn = 'মোট জমা / আয়', lblOut = 'মোট খরচ / বিল', lblBal = 'নিট ব্যালেন্স';
       const isShopRep = (val === 'shop_all' || val.startsWith('shop_'));
       const isMistRep = (val === 'mistry_all' || val.startsWith('mist_'));
       const showWorkerCol = (!isShopRep && !isMistRep);
-      const matTotals = {}; // ক্যাটাগরি অনুযায়ী পরিমাণ ও টাকার যোগফল
+      const matTotals = {};
 
-      db.lEntries.filter(e => e.kind === 'shop' && e.type === 'buy' && (val === 'all_proj' || !e.pid || e.pid === activeProjectId) && (!val.startsWith('shop_') || val === 'shop_all' || e.targetId === val.replace('shop_', '')) && inRange(e.date)).forEach(e => {
+      // শুধু নির্বাচিত ক্লায়েন্ট/প্রজেক্টের কেনা মালামালের যোগফল
+      db.lEntries.filter(e => e.kind === 'shop' && e.type === 'buy' && (isAllProj || e.pid === activeProjectId) && (!val.startsWith('shop_') || val === 'shop_all' || e.targetId === val.replace('shop_', '')) && inRange(e.date)).forEach(e => {
         if (e.itemCat) {
           if (!matTotals[e.itemCat]) matTotals[e.itemCat] = { qty: 0, unit: e.itemUnit || '', amt: 0 };
           matTotals[e.itemCat].qty += Number(e.itemQty) || 0;
@@ -1338,26 +1349,25 @@
       if (isShopRep) {
         lblIn = 'দোকানে পরিশোধ'; lblOut = 'মোট মাল ক্রয়'; lblBal = 'দোকান বাকি পাবে';
         const sid = (val.startsWith('shop_') && val !== 'shop_all') ? val.replace('shop_', '') : null;
-        db.lEntries.filter(e => e.kind === 'shop' && (!sid || e.targetId === sid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
+        db.lEntries.filter(e => e.kind === 'shop' && (!sid || e.targetId === sid) && e.pid === activeProjectId && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const shop = db.shops.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
           if (isPaid) totalIn += e.amt; else totalOut += e.amt;
           const qtyStr = (!isPaid && e.itemQty > 0) ? `${e.itemQty.toLocaleString('bn-BD')} ${e.itemUnit || ''}` : '-';
-          rows.push({ date: formatDateBN(e.date), title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, qty: qtyStr, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          rows.push({ date: formatDateShortBN(e.date), title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, qty: qtyStr, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
       } else if (isMistRep) {
         lblIn = 'মিস্ত্রিকে প্রদান'; lblOut = 'মোট কাজের বিল'; lblBal = 'মিস্ত্রি বাকি পাবে';
         const mid = (val.startsWith('mist_') && val !== 'mistry_all') ? val.replace('mist_', '') : null;
-        db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
+        db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && e.pid === activeProjectId && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const mist = db.mistries.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
           if (isPaid) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: formatDateBN(e.date), title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, qty: '-', workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          rows.push({ date: formatDateShortBN(e.date), title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, qty: '-', workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
       } else {
-        const onlyCurr = (val !== 'all_proj');
-        db.pEntries.filter(e => (!onlyCurr || e.pid === activeProjectId) && (val !== 'labor_only' || e.type === 'labor') && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
+        db.pEntries.filter(e => (isAllProj || e.pid === activeProjectId) && (val !== 'labor_only' || e.type === 'labor') && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid), isIn = e.type === 'recv', wCount = (e.type === 'labor' && e.lCount) ? Number(e.lCount) : 0;
           totalWorkers += wCount; if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: formatDateBN(e.date), title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${!onlyCurr && p ? p.name + ' - ' : ''}${e.cat}`, qty: '-', workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: formatDateShortBN(e.date), title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${isAllProj && p ? p.name + ' - ' : ''}${e.cat}`, qty: '-', workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
 
@@ -1390,11 +1400,21 @@
       html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:700 !important;border-top:2px solid #94a3b8;"><td colspan="${isShopRep ? 3 : 2}" style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
       box.innerHTML = html;
     }
+      const box = document.getElementById('reportTableBox');
+      if (!rows.length) { box.innerHTML = '<div style="text-align:center;padding:12px;color:#94a3b8;font-size:12px;">কোনো ডাটা পাওয়া যায়নি</div>'; return; }
+
+      let html = `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;"><thead><tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;"><th style="padding:6px 4px;border:1px solid #e2e8f0;">তারিখ</th><th style="padding:6px 4px;border:1px solid #e2e8f0;">বিবরণ</th>${isShopRep ? '<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;">পরিমাণ</th>' : ''}${showWorkerCol ? '<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;">শ্রমিক</th>' : ''}<th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">জমা/প্রদান</th><th style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">খরচ/বিল</th></tr></thead><tbody>`;
+      rows.forEach(r => {
+        html += `<tr><td style="padding:5px 4px;border:1px solid #e2e8f0;white-space:nowrap;color:#64748b;font-size:10px;">${r.date}</td><td style="padding:5px 4px;border:1px solid #e2e8f0;font-size:12px;">${r.title}</td>${isShopRep ? `<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:center;color:#0369a1;white-space:nowrap;">${r.qty}</td>` : ''}${showWorkerCol ? `<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;">${r.workers}</td>` : ''}<td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;">${r.inAmt ? r.inAmt.toLocaleString('bn-BD') : '-'}</td><td style="padding:5px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;">${r.outAmt ? r.outAmt.toLocaleString('bn-BD') : '-'}</td></tr>`;
+      });
+      html += `</tbody><tfoot><tr style="background:#f8fafc;font-weight:700 !important;border-top:2px solid #94a3b8;"><td colspan="${isShopRep ? 3 : 2}" style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;">সর্বমোট:</td>${showWorkerCol ? `<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:center;color:#0284c7;white-space:nowrap;">${totalWorkers} জন</td>` : ''}<td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#16a34a;white-space:nowrap;">৳ ${totalIn.toLocaleString('bn-BD')}</td><td style="padding:6px 4px;border:1px solid #e2e8f0;text-align:right;color:#dc2626;white-space:nowrap;">৳ ${totalOut.toLocaleString('bn-BD')}</td></tr></tfoot></table></div>`;
+      box.innerHTML = html;
+    }
 
     function downloadNamedPDF() {
       const sel = document.getElementById('reportFilter');
       const repName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '') : 'নির্মাণ হিসাব রিপোর্ট';
-      const bnDate = formatDateBN(getBDDateISO());
+      const bnDate = formatDateBN(getBDTodayISO());
       const userName = localStorage.getItem('app_custom_user_name') || 'নির্মাণ হিসাব';
 
       document.getElementById('printAppTitle').innerText = userName;
