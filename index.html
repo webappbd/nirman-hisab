@@ -65,8 +65,8 @@
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 56px !important; background: #fff !important; border-top: 1px solid #cbd5e1; display: grid !important; grid-template-columns: repeat(4, 1fr); align-items: center !important; justify-items: center !important; z-index: 1000; padding: 0 4px !important; box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important; }
     .nav-btn { width: 95% !important; height: 42px !important; border-radius: 9px !important; background: none; border: none; font-size: 11px !important; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
     .nav-btn.active { background: #fff7ed !important; color: #ea580c !important; font-weight: 700 !important; }
-    .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
-    .sub-btn { border: none; background: transparent; padding: 6px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; color: #475569; }
+    .sub-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; background: #e2e8f0; padding: 4px; border-radius: 10px; }
+    .sub-btn { border: none; background: transparent; padding: 6px 2px; border-radius: 7px; font-size: 11px; cursor: pointer; color: #475569; }
     .sub-btn.active { background: #fff; color: #ea580c; font-weight: 700 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     .tab-sec { display: none; } .tab-sec.active { display: block; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 4000; align-items: center; justify-content: center; padding: 12px; }
@@ -138,7 +138,7 @@
     </div>
   </div>
   <div class="container">
-    <!-- TAB 1: PROJECT / SITE HISAB (NO CATEGORY NEEDED) -->
+    <!-- TAB 1: PROJECT / SITE HISAB -->
     <div id="tabProject" class="tab-sec active">
       <div class="card">
         <div class="card-title" style="color:#c2410c;"><span>➕ দৈনিক হিসাব এন্ট্রি</span></div>
@@ -152,11 +152,11 @@
             </select>
           </div>
           <div>
-            <label>তারিখ (দিন-মাস-বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:3px;">
-              <select id="pDay" style="padding:6px 3px;"></select>
-              <select id="pMonth" style="padding:6px 3px;"></select>
-              <select id="pYear" style="padding:6px 3px;"></select>
+            <label>তারিখ (দিন/মাস/বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+              <select id="pDay" style="padding:6px 2px;text-align:center;"></select>
+              <select id="pMonth" style="padding:6px 2px;text-align:center;"></select>
+              <select id="pYear" style="padding:6px 2px;text-align:center;"></select>
             </div>
           </div>
         </div>
@@ -177,7 +177,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: SEPARATE SHOP TAB (QTY * RATE = AUTO TOTAL + PAID/DUE) -->
+    <!-- TAB 2: SEPARATE SHOP TAB (NO UNIT DROPDOWN, AUTO UNIT & LAST RATE FROM CATEGORY) -->
     <div id="tabShop" class="tab-sec">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
@@ -197,11 +197,11 @@
         <div class="grid-2">
           <div><label>ধরন</label><select id="sType" onchange="toggleShopBuyBox()"><option value="buy">📦 মাল ক্রয় (বাকি/নগদ)</option><option value="paid">💵 শুধু বকেয়া পরিশোধ (-)</option></select></div>
           <div>
-            <label>তারিখ (দিন-মাস-বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:3px;">
-              <select id="sDay" style="padding:6px 3px;"></select>
-              <select id="sMonth" style="padding:6px 3px;"></select>
-              <select id="sYear" style="padding:6px 3px;"></select>
+            <label>তারিখ (দিন/মাস/বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+              <select id="sDay" style="padding:6px 2px;text-align:center;"></select>
+              <select id="sMonth" style="padding:6px 2px;text-align:center;"></select>
+              <select id="sYear" style="padding:6px 2px;text-align:center;"></select>
             </div>
           </div>
         </div>
@@ -209,29 +209,24 @@
         <div id="shopBuyItemBox" style="background:#f0f9ff;padding:8px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:7px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <label style="margin:0;color:#0369a1;font-weight:700 !important;">মালের নাম / ক্যাটাগরি</label>
-            <button type="button" class="btn-chip" style="padding:1px 6px;font-size:10px;" onclick="openManageModal('scat')">+ ক্যাটাগরি</button>
+            <button type="button" class="btn-chip" style="padding:1px 6px;font-size:10px;" onclick="openManageModal('scat')">+ ক্যাটাগরি ও একক</button>
           </div>
-          <select id="sItemCatSelect"></select>
-          <div class="grid-3">
-            <div><label>পরিমাণ</label><input type="number" id="sItemQty" placeholder="50" oninput="calcShopAutoTotal()" style="margin-bottom:0;" /></div>
+          <select id="sItemCatSelect" onchange="onShopCatSelectChange()"></select>
+          <div class="grid-2">
             <div>
-              <label>একক</label>
-              <select id="sItemUnit" style="margin-bottom:0;">
-                <option value="বস্তা">বস্তা</option>
-                <option value="কেজি">কেজি</option>
-                <option value="টন">টন</option>
-                <option value="পিস">পিস</option>
-                <option value="CFT">CFT</option>
-                <option value="গাড়ি">গাড়ি</option>
-              </select>
+              <label>পরিমাণ (<span id="sDispUnit" style="color:#0284c7;font-weight:700 !important;">বস্তা</span>)</label>
+              <input type="number" id="sItemQty" placeholder="50" oninput="calcShopAutoTotal()" style="margin-bottom:0;" />
             </div>
-            <div><label>দর (প্রতি একক ৳)</label><input type="number" id="sItemRate" placeholder="530" oninput="calcShopAutoTotal()" style="margin-bottom:0;" /></div>
+            <div>
+              <label>দর (প্রতি <span id="sDispUnit2">বস্তা</span> ৳)</label>
+              <input type="number" id="sItemRate" placeholder="530" oninput="calcShopAutoTotal()" style="margin-bottom:0;" />
+            </div>
           </div>
         </div>
 
         <div class="grid-2">
           <div><label id="lblShopAmt">মোট বিল / টাকা (৳)</label><input type="number" id="sAmt" placeholder="0" /></div>
-          <div id="shopCashPaidWrap"><label style="color:#16a34a;">💵 নগদ পরিশোধ (ঐচ্ছিক)</label><input type="number" id="sCashPaid" placeholder="0 (ফাঁকা রাখলে বাকি)" /></div>
+          <div id="shopCashPaidWrap"><label style="color:#16a34a;">💵 নগদ পরিশোধ (বেশি দিলে বকেয়ায় সমন্বয়)</label><input type="number" id="sCashPaid" placeholder="0 (ফাঁকা রাখলে বাকি)" /></div>
         </div>
         <label>বিবরণ / নোট (ঐচ্ছিক)</label>
         <input type="text" id="sNote" placeholder="যেমন: শাহ সিমেন্ট / BSRM রড" />
@@ -263,11 +258,11 @@
         <div class="grid-2">
           <div><label>ধরন</label><select id="mType"><option value="bill">📝 কাজের বিল / চুক্তি যোগ</option><option value="paid">💵 মিস্ত্রিকে টাকা প্রদান (-)</option></select></div>
           <div>
-            <label>তারিখ (দিন-মাস-বছর)</label>
-            <div style="display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:3px;">
-              <select id="mDay" style="padding:6px 3px;"></select>
-              <select id="mMonth" style="padding:6px 3px;"></select>
-              <select id="mYear" style="padding:6px 3px;"></select>
+            <label>তারিখ (দিন/মাস/বছর)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+              <select id="mDay" style="padding:6px 2px;text-align:center;"></select>
+              <select id="mMonth" style="padding:6px 2px;text-align:center;"></select>
+              <select id="mYear" style="padding:6px 2px;text-align:center;"></select>
             </div>
           </div>
         </div>
@@ -284,7 +279,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: ACTIVE MODE REPORT WITH MATERIAL TOTALS & PDF NAME/DATE -->
+    <!-- TAB 4: ACTIVE MODE REPORT WITH CATEGORY-WISE MATERIAL TOTALS & PDF NAME/DATE -->
     <div id="tabReport" class="tab-sec">
       <div class="card">
         <div class="print-only-hdr">
@@ -311,15 +306,16 @@
       </div>
     </div>
   </div>
-  <!-- STANDARD CONSTRUCTION CALCULATOR MODAL -->
+  <!-- STANDARD CONSTRUCTION CALCULATOR MODAL (ছাদ, কলাম, বিম, ইট ও একত্রে সর্বমোট হিসাব) -->
   <div id="calcModal" class="modal" onclick="if(event.target===this)closeModal('calcModal')">
     <div class="modal-box">
       <div class="card-title" style="color:#c2410c;"><span>🧮 স্ট্যান্ডার্ড নির্মাণ ক্যালকুলেটর</span><button onclick="closeModal('calcModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
 
-      <div class="sub-tabs">
-        <button class="sub-btn active" id="cTabSlab" onclick="switchCalcPart('slab')">🏢 ছাদ ঢালাই</button>
-        <button class="sub-btn" id="cTabCol" onclick="switchCalcPart('col')">🏛️ কলাম হিসাব</button>
-        <button class="sub-btn" id="cTabBeam" onclick="switchCalcPart('beam')">📏 বিম / গ্রেড বিম</button>
+      <div class="sub-tabs-4">
+        <button class="sub-btn active" id="cTabSlab" onclick="switchCalcPart('slab')">🏢 ছাদ</button>
+        <button class="sub-btn" id="cTabCol" onclick="switchCalcPart('col')">🏛️ কলাম</button>
+        <button class="sub-btn" id="cTabBeam" onclick="switchCalcPart('beam')">📏 বিম</button>
+        <button class="sub-btn" id="cTabBrick" onclick="switchCalcPart('brick')">🧱 ইট/গাঁথুনি</button>
       </div>
 
       <div class="grid-2">
@@ -328,6 +324,7 @@
           <select id="calcRatio" onchange="calculateStandardEstimate()">
             <option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম স্ট্যান্ডার্ড)</option>
             <option value="1:2:4" selected>১ : ২ : ৪ (ছাদ ঢালাই স্ট্যান্ডার্ড)</option>
+            <option value="1:5">১ : ৫ (ইটের গাঁথুনি স্ট্যান্ডার্ড)</option>
           </select>
         </div>
         <div>
@@ -336,28 +333,43 @@
         </div>
       </div>
 
+      <!-- ছাদের মাপ -->
       <div id="cInputSlab" class="grid-3">
         <div><label>দৈর্ঘ্য (ফুট)</label><input type="number" id="sLen" value="40" oninput="calculateStandardEstimate()" /></div>
         <div><label>প্রস্থ (ফুট)</label><input type="number" id="sWid" value="30" oninput="calculateStandardEstimate()" /></div>
         <div><label>পুরুত্ব (ইঞ্চি)</label><input type="number" id="sThick" value="5" oninput="calculateStandardEstimate()" /></div>
       </div>
 
+      <!-- কলামের মাপ -->
       <div id="cInputCol" class="grid-3" style="display:none;">
         <div><label>প্রস্থ (ইঞ্চি)</label><input type="number" id="colW" value="12" oninput="calculateStandardEstimate()" /></div>
         <div><label>পুরুত্ব (ইঞ্চি)</label><input type="number" id="colD" value="15" oninput="calculateStandardEstimate()" /></div>
         <div><label>উচ্চতা (ফুট)</label><input type="number" id="colH" value="10" oninput="calculateStandardEstimate()" /></div>
       </div>
 
+      <!-- বিমের মাপ -->
       <div id="cInputBeam" class="grid-3" style="display:none;">
         <div><label>মোট দৈর্ঘ্য (ফুট)</label><input type="number" id="bmL" value="120" oninput="calculateStandardEstimate()" /></div>
         <div><label>প্রস্থ (ইঞ্চি)</label><input type="number" id="bmW" value="10" oninput="calculateStandardEstimate()" /></div>
         <div><label>গভীরতা (ইঞ্চি)</label><input type="number" id="bmD" value="15" oninput="calculateStandardEstimate()" /></div>
       </div>
 
-      <!-- মোট বর্গফুট (Sq.ft) এবং ঘনফুট (CFT) বক্স -->
+      <!-- ইটের গাঁথুনির মাপ -->
+      <div id="cInputBrick" class="grid-3" style="display:none;">
+        <div><label>দেয়ালের দৈর্ঘ্য (ফুট)</label><input type="number" id="brLen" value="100" oninput="calculateStandardEstimate()" /></div>
+        <div><label>উচ্চতা (ফুট)</label><input type="number" id="brH" value="10" oninput="calculateStandardEstimate()" /></div>
+        <div>
+          <label>গাঁথুনি (ইঞ্চি)</label>
+          <select id="brThick" onchange="calculateStandardEstimate()">
+            <option value="5" selected>৫ ইঞ্চি দেয়াল</option>
+            <option value="10">১০ ইঞ্চি দেয়াল</option>
+          </select>
+        </div>
+      </div>
+
       <div class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
-        <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট (Sq.ft): </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
-        <div><span style="font-size:11px;color:#64748b;">ড্রাই ভলিউম: </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
+        <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট: </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
+        <div><span style="font-size:11px;color:#64748b;">আয়তন: </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
       </div>
 
       <div style="font-size:12px;font-weight:700 !important;color:#475569;margin:3px 0;">বাজার দর (প্রতি একক ৳):</div>
@@ -365,24 +377,42 @@
         <div><label>রড (কেজি)</label><input type="number" id="stRateRod" value="95" oninput="calculateStandardEstimate()" /></div>
         <div><label>সিমেন্ট (বস্তা)</label><input type="number" id="stRateCem" value="530" oninput="calculateStandardEstimate()" /></div>
         <div><label>বালু (CFT)</label><input type="number" id="stRateSand" value="40" oninput="calculateStandardEstimate()" /></div>
-        <div><label>পাথর/খোয়া (CFT)</label><input type="number" id="stRateStone" value="145" oninput="calculateStandardEstimate()" /></div>
-        <div style="grid-column: span 2;"><label id="lblCalcMistryRate">মিস্ত্রি মজুরি (প্রতি বর্গফুট / Sq.ft ৳)</label><input type="number" id="stRateLab" value="220" oninput="calculateStandardEstimate()" /></div>
+        <div><label>পাথর (CFT)</label><input type="number" id="stRateStone" value="145" oninput="calculateStandardEstimate()" /></div>
+        <div><label>ইট (প্রতি পিস)</label><input type="number" id="stRateBrick" value="13" oninput="calculateStandardEstimate()" /></div>
+        <div><label>মিস্ত্রি (Sq.ft ৳)</label><input type="number" id="stRateLab" value="220" oninput="calculateStandardEstimate()" /></div>
       </div>
 
-      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px;margin-top:2px;">
-        <div class="grid-2" style="margin-bottom:6px;">
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="stResRod" class="stat-val blue">0 কেজি</div><div id="stCostRod" style="font-size:11px;color:#475569;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="stResCem" class="stat-val orange">0 বস্তা</div><div id="stCostCem" style="font-size:11px;color:#475569;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="stResSand" class="stat-val purple">0 CFT</div><div id="stCostSand" style="font-size:11px;color:#475569;">৳ 0</div></div>
-          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="stResStone" class="stat-val">0 CFT</div><div id="stCostStone" style="font-size:11px;color:#475569;">৳ 0</div></div>
+      <!-- বর্তমান অংশের আলাদা ফলাফল -->
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px;margin-bottom:8px;">
+        <div style="font-size:12px;font-weight:700 !important;color:#92400e;margin-bottom:5px;" id="stPartTitle">📌 নির্বাচিত অংশের (ছাদ) হিসাব:</div>
+        <div class="grid-3" style="margin-bottom:6px;">
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="stResRod" class="stat-val blue">0 কেজি</div><div id="stCostRod" style="font-size:10px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="stResCem" class="stat-val orange">0 বস্তা</div><div id="stCostCem" style="font-size:10px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="stResSand" class="stat-val purple">0 CFT</div><div id="stCostSand" style="font-size:10px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🪨 পাথর</div><div id="stResStone" class="stat-val">0 CFT</div><div id="stCostStone" style="font-size:10px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 ইট</div><div id="stResBrick" class="stat-val red">0 পিস</div><div id="stCostBrick" style="font-size:10px;color:#475569;">৳ 0</div></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">👷 মিস্ত্রি</div><div id="stCostLab" class="stat-val green">৳ 0</div><div style="font-size:10px;color:#475569;">Sq.ft রেটে</div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
-          <span>👷 মিস্ত্রি ও সাটারিং মজুরি:</span>
-          <b id="stCostLab" style="color:#0f172a;">৳ 0</b>
+        <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:7px;padding:6px;text-align:center;">
+          <span style="font-size:11.5px;color:#92400e;">এই অংশের মোট খরচ: </span>
+          <b id="stPartTotalCost" style="font-size:15px !important;color:#b45309;">৳ 0</b>
         </div>
-        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:7px;text-align:center;">
-          <div style="font-size:11px;color:#166534;">💰 সর্বমোট খরচ (মালামাল + মিস্ত্রি)</div>
-          <div id="stTotalCost" style="font-size:16px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
+      </div>
+
+      <!-- সব অংশের (ছাদ + কলাম + বিম + ইট) একত্রে সর্বমোট হিসাব -->
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:9px;">
+        <div style="font-size:12px;font-weight:700 !important;color:#166534;margin-bottom:5px;">🏗️ সবগুলো (ছাদ + কলাম + বিম + ইট) একত্রে সর্বমোট:</div>
+        <div class="grid-3" style="margin-bottom:6px;font-size:11px;">
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট রড</div><b id="totAllRod" class="blue">0 কেজি</b></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট সিমেন্ট</div><b id="totAllCem" class="orange">0 বস্তা</b></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট বালু</div><b id="totAllSand" class="purple">0 CFT</b></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট পাথর</div><b id="totAllStone">0 CFT</b></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট ইট</div><b id="totAllBrick" class="red">0 পিস</b></div>
+          <div class="stat-box" style="background:#fff;"><div class="stat-lbl">মোট মিস্ত্রি</div><b id="totAllLab" class="green">৳ 0</b></div>
+        </div>
+        <div style="background:#dcfce7;border:1px solid #4ade80;border-radius:7px;padding:7px;text-align:center;">
+          <div style="font-size:11px;color:#166534;">💰 ৪টি অংশ মিলিয়ে সর্বমোট নির্মাণ খরচ</div>
+          <div id="totAllGrandCost" style="font-size:17px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
         </div>
       </div>
     </div>
@@ -399,10 +429,9 @@
       <input type="date" id="edTxDate" />
       <div id="edShopItemWrap" style="display:none;background:#f0f9ff;padding:8px;border-radius:8px;margin-bottom:8px;">
         <label>মালের ক্যাটাগরি</label>
-        <select id="edShopCat"></select>
-        <div class="grid-3">
-          <div><label>পরিমাণ</label><input type="number" id="edShopQty" oninput="calcEditShopAutoTotal()" style="margin-bottom:0;" /></div>
-          <div><label>একক</label><select id="edShopUnit" style="margin-bottom:0;"><option value="বস্তা">বস্তা</option><option value="কেজি">কেজি</option><option value="টন">টন</option><option value="পিস">পিস</option><option value="CFT">CFT</option><option value="গাড়ি">গাড়ি</option></select></div>
+        <select id="edShopCat" onchange="onEditShopCatChange()"></select>
+        <div class="grid-2">
+          <div><label>পরিমাণ (<span id="edDispUnit">বস্তা</span>)</label><input type="number" id="edShopQty" oninput="calcEditShopAutoTotal()" style="margin-bottom:0;" /></div>
           <div><label>দর (৳)</label><input type="number" id="edShopRate" oninput="calcEditShopAutoTotal()" style="margin-bottom:0;" /></div>
         </div>
       </div>
@@ -426,11 +455,23 @@
     </div>
   </div>
 
-  <!-- MANAGE MODAL -->
+  <!-- MANAGE MODAL (WITH UNIT SELECTION FOR SHOP CATEGORIES) -->
   <div id="manageModal" class="modal" onclick="if(event.target===this)closeModal('manageModal')">
     <div class="modal-box">
       <div class="card-title"><span id="manageTitle">ম্যানেজ করুন</span><button onclick="closeModal('manageModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;"><input type="text" id="manageNewInput" placeholder="নতুন নাম লিখুন..." style="margin:0;flex:1;" /><button type="button" class="btn-blue" onclick="addManageItem()">যোগ</button></div>
+      <div style="display:flex;gap:5px;margin-bottom:10px;">
+        <input type="text" id="manageNewInput" placeholder="নাম লিখুন..." style="margin:0;flex:1.4;" />
+        <select id="manageNewUnit" style="margin:0;flex:1;display:none;">
+          <option value="বস্তা">বস্তা</option>
+          <option value="কেজি">কেজি</option>
+          <option value="টন">টন</option>
+          <option value="পিস">পিস</option>
+          <option value="CFT">CFT</option>
+          <option value="গাড়ি">গাড়ি</option>
+          <option value="টি">টি</option>
+        </select>
+        <button type="button" class="btn-blue" onclick="addManageItem()">যোগ</button>
+      </div>
       <div id="manageListBox"></div>
     </div>
   </div>
@@ -473,9 +514,18 @@
 
     let db = {};
     let activeProjectId = '';
-    const bnMonths = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলা', 'আগ', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'];
 
-    // শর্ট তারিখ ফরম্যাট (যেমন: ১৫/১২/২৬)
+    // বাংলাদেশ সময় (Asia/Dhaka) অনুযায়ী আজকের তারিখ (YYYY-MM-DD)
+    function getBDTodayISO() {
+      const bdStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" });
+      const d = new Date(bdStr);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // লেনদেন তালিকার মতোই সব জায়গায় শর্ট ফরম্যাট তারিখ (যেমন: ১৫/১২/২৬)
     function formatDateShortBN(isoStr) {
       if (!isoStr || !isoStr.includes('-')) return isoStr;
       const [y, m, d] = isoStr.split('-');
@@ -488,25 +538,46 @@
       const mSel = document.getElementById(prefix + 'Month');
       const ySel = document.getElementById(prefix + 'Year');
       if (!dSel || !mSel || !ySel) return;
-      const now = new Date();
+      const [curY, curM, curD] = getBDTodayISO().split('-');
+      const toBn = s => s.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
+
       let dHtml = '';
       for (let i = 1; i <= 31; i++) {
         const v = String(i).padStart(2, '0');
-        dHtml += `<option value="${v}">${v.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x])}</option>`;
+        dHtml += `<option value="${v}">${toBn(v)}</option>`;
       }
       dSel.innerHTML = dHtml;
-      mSel.innerHTML = bnMonths.map((mn, idx) => `<option value="${String(idx + 1).padStart(2, '0')}">${mn}</option>`).join('');
+
+      let mHtml = '';
+      for (let i = 1; i <= 12; i++) {
+        const v = String(i).padStart(2, '0');
+        mHtml += `<option value="${v}">${toBn(v)}</option>`;
+      }
+      mSel.innerHTML = mHtml;
+
       let yHtml = '';
-      for (let y = now.getFullYear() - 3; y <= now.getFullYear() + 2; y++) {
-        const shortY = String(y).slice(-2);
-        yHtml += `<option value="${y}">${shortY.replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x])}</option>`;
+      const yNum = Number(curY);
+      for (let y = yNum - 3; y <= yNum + 2; y++) {
+        yHtml += `<option value="${y}">${toBn(String(y).slice(-2))}</option>`;
       }
       ySel.innerHTML = yHtml;
-      dSel.value = String(now.getDate()).padStart(2, '0');
-      mSel.value = String(now.getMonth() + 1).padStart(2, '0');
-      ySel.value = String(now.getFullYear());
+
+      dSel.value = curD;
+      mSel.value = curM;
+      ySel.value = curY;
     }
+
+    let _lastBDDate = getBDTodayISO();
     ['p', 's', 'm'].forEach(initDateDropdowns);
+
+    // বাংলাদেশ সময় রাত ১২টা বাজার সাথে সাথে স্বয়ংক্রিয়ভাবে তারিখ পরিবর্তন হবে
+    setInterval(() => {
+      const nowBD = getBDTodayISO();
+      if (nowBD !== _lastBDDate) {
+        _lastBDDate = nowBD;
+        ['p', 's', 'm'].forEach(initDateDropdowns);
+      }
+    }, 15000);
 
     function getDropdownDate(prefix) {
       return `${document.getElementById(prefix + 'Year').value}-${document.getElementById(prefix + 'Month').value}-${document.getElementById(prefix + 'Day').value}`;
@@ -516,6 +587,15 @@
       const role = localStorage.getItem('nirman_user_role') || 'owner';
       return role === 'contractor' ? 'nirman_hisab_db_contractor' : 'nirman_hisab_db_owner';
     }
+
+    const defaultShopCats = [
+      { name: 'সিমেন্ট', unit: 'বস্তা', lastRate: 530 },
+      { name: 'রড', unit: 'কেজি', lastRate: 95 },
+      { name: 'ইট', unit: 'পিস', lastRate: 13 },
+      { name: 'বালু', unit: 'CFT', lastRate: 40 },
+      { name: 'পাথর / খোয়া', unit: 'CFT', lastRate: 145 },
+      { name: 'অন্যান্য মাল', unit: 'টি', lastRate: 0 }
+    ];
 
     function loadCurrentRoleDB() {
       const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
@@ -531,13 +611,19 @@
         projects: [{ id: 'p1', name: role === 'contractor' ? 'ক্লায়েন্ট / সাইট ১' : 'আমার বাড়ি / প্রজেক্ট ১', address: '', phone: '' }],
         shops: [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }],
         mistries: [{ id: 'm1', name: role === 'contractor' ? 'সাব-কন্ট্রাক্টর' : 'প্রধান রাজমিস্ত্রি' }],
-        sCategories: ['সিমেন্ট', 'রড', 'ইট', 'বালু', 'পাথর / খোয়া', 'টাইলস ও স্যানিটারি', 'রং ও হার্ডওয়্যার', 'অন্যান্য মাল'],
+        sCatObjs: JSON.parse(JSON.stringify(defaultShopCats)),
         pEntries: [], lEntries: []
       };
       if (!db.projects || !db.projects.length) db.projects = [{ id: 'p1', name: 'প্রজেক্ট ১', address: '', phone: '' }];
       if (!db.shops) db.shops = [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }];
       if (!db.mistries) db.mistries = [{ id: 'm1', name: 'প্রধান রাজমিস্ত্রি' }];
-      if (!db.sCategories || !db.sCategories.length) db.sCategories = ['সিমেন্ট', 'রড', 'ইট', 'বালু', 'পাথর / খোয়া', 'টাইলস ও স্যানিটারি', 'রং ও হার্ডওয়্যার', 'অন্যান্য মাল'];
+      if (!db.sCatObjs || !db.sCatObjs.length) {
+        if (db.sCategories && db.sCategories.length) {
+          db.sCatObjs = db.sCategories.map(c => typeof c === 'string' ? { name: c, unit: 'বস্তা', lastRate: 0 } : c);
+        } else {
+          db.sCatObjs = JSON.parse(JSON.stringify(defaultShopCats));
+        }
+      }
       if (!db.lEntries) db.lEntries = [];
       const savedActive = localStorage.getItem(key + '_active_pid');
       activeProjectId = (savedActive && db.projects.some(p => p.id === savedActive)) ? savedActive : db.projects[0].id;
@@ -562,10 +648,21 @@
 
     function updateShopCatDropdown() {
       const sSel = document.getElementById('sItemCatSelect');
-      if (sSel) {
-        const curS = sSel.value;
-        sSel.innerHTML = db.sCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-        if (db.sCategories.includes(curS)) sSel.value = curS;
+      if (!sSel) return;
+      const curS = sSel.value;
+      sSel.innerHTML = db.sCatObjs.map(c => `<option value="${c.name}">${c.name} (${c.unit})</option>`).join('');
+      if (db.sCatObjs.some(c => c.name === curS)) sSel.value = curS;
+      onShopCatSelectChange();
+    }
+
+    function onShopCatSelectChange() {
+      const selName = document.getElementById('sItemCatSelect').value;
+      const catObj = db.sCatObjs.find(c => c.name === selName);
+      if (catObj) {
+        document.getElementById('sDispUnit').innerText = catObj.unit;
+        document.getElementById('sDispUnit2').innerText = catObj.unit;
+        document.getElementById('sItemRate').value = catObj.lastRate > 0 ? catObj.lastRate : '';
+        calcShopAutoTotal();
       }
     }
     updateShopCatDropdown();
@@ -579,8 +676,7 @@
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
     function openSidebar() { renderSidebarProjects(); document.getElementById('sbOverlay').style.display = 'block'; document.getElementById('appSidebar').classList.add('open'); }
-    function closeSidebar() { document.getElementById('sbOverlay').style.display = 'none'; document.getElementById('appSidebar').classList.remove('open'); }
-
+    function closeSidebar() { document.getElementById('sbOverlay').style.display = 'none'; document.getElementById('appSidebar').classList.remove('open
     function selectProjectFromSidebar(pid) {
       activeProjectId = pid;
       localStorage.setItem(getRoleDBKey() + '_active_pid', pid);
@@ -652,6 +748,7 @@
         </div>`;
       }).join('');
     }
+
     function updateModeLockUI() {
       const isLocked = localStorage.getItem('nirman_mode_locked') === '1';
       const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
@@ -668,7 +765,7 @@
       const isLocked = localStorage.getItem('nirman_mode_locked') === '1';
       const appPin = localStorage.getItem('app_custom_pin');
       if (isLocked) {
-              if (appPin && prompt('আনলক করতে পিন দিন:') !== appPin) return alert('❌ ভুল পিন!');
+        if (appPin && prompt('আনলক করতে পিন দিন:') !== appPin) return alert('❌ ভুল পিন!');
         localStorage.removeItem('nirman_mode_locked');
         alert('🔓 মোড আনলক হয়েছে!');
       } else {
@@ -708,18 +805,30 @@
       updateModeLockUI();
     }
     applyUserRole();
-
     let _calcPart = 'slab';
     function switchCalcPart(part) {
       _calcPart = part;
       document.getElementById('cInputSlab').style.display = part === 'slab' ? 'grid' : 'none';
       document.getElementById('cInputCol').style.display = part === 'col' ? 'grid' : 'none';
       document.getElementById('cInputBeam').style.display = part === 'beam' ? 'grid' : 'none';
+      document.getElementById('cInputBrick').style.display = part === 'brick' ? 'grid' : 'none';
+
       document.getElementById('cTabSlab').classList.toggle('active', part === 'slab');
       document.getElementById('cTabCol').classList.toggle('active', part === 'col');
       document.getElementById('cTabBeam').classList.toggle('active', part === 'beam');
-      document.getElementById('calcRatio').value = part === 'slab' ? '1:2:4' : '1:1.5:3';
-      document.getElementById('lblCalcMistryRate').innerText = part === 'slab' ? 'মিস্ত্রি মজুরি (প্রতি বর্গফুট / Sq.ft ৳)' : 'মিস্ত্রি ও সাটারিং (প্রতি বর্গফুট / Sq.ft ৳)';
+      document.getElementById('cTabBrick').classList.toggle('active', part === 'brick');
+
+      const ratioSel = document.getElementById('calcRatio');
+      if (part === 'brick') {
+        ratioSel.innerHTML = '<option value="1:4">১ : ৪ (৫" দেয়াল গাঁথুনি)</option><option value="1:5" selected>১ : ৫ (১০" দেয়াল স্ট্যান্ডার্ড)</option>';
+        document.getElementById('lblCalcMistryRate').innerText = 'গাঁথুনি মিস্ত্রি (প্রতি বর্গফুট ৳)';
+        document.getElementById('stRateLab').value = 35;
+      } else {
+        ratioSel.innerHTML = '<option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম স্ট্যান্ডার্ড)</option><option value="1:2:4">১ : ২ : ৪ (ছাদ ঢালাই স্ট্যান্ডার্ড)</option>';
+        ratioSel.value = part === 'slab' ? '1:2:4' : '1:1.5:3';
+        document.getElementById('lblCalcMistryRate').innerText = 'মিস্ত্রি মজুরি (প্রতি বর্গফুট / Sq.ft ৳)';
+        document.getElementById('stRateLab').value = 220;
+      }
       calculateStandardEstimate();
     }
 
@@ -730,42 +839,68 @@
       const sumRatio = parts.reduce((a, b) => a + b, 0);
 
       let wetVol = 0, totalSqft = 0, steelPct = 0.01;
-      if (_calcPart === 'slab') {
-        const l = Number(document.getElementById('sLen').value) || 0;
-        const w = Number(document.getElementById('sWid').value) || 0;
-        const t = (Number(document.getElementById('sThick').value) || 0) / 12;
-        totalSqft = l * w * nos;
-        wetVol = totalSqft * t;
-        steelPct = 0.01;
-      } else if (_calcPart === 'col') {
-        const cw = (Number(document.getElementById('colW').value) || 0) / 12;
-        const cd = (Number(document.getElementById('colD').value) || 0) / 12;
-        const ch = Number(document.getElementById('colH').value) || 0;
-        wetVol = cw * cd * ch * nos;
-        totalSqft = 2 * (cw + cd) * ch * nos;
-        steelPct = 0.025;
+      let cemBags = 0, sandCft = 0, stoneCft = 0, rodKg = 0, brickPcs = 0;
+
+      if (_calcPart === 'brick') {
+        const wl = Number(document.getElementById('wkL').value) || 0;
+        const wh = Number(document.getElementById('wkH').value) || 0;
+        const wt = (Number(document.getElementById('wkT').value) || 5) / 12;
+        totalSqft = wl * wh * nos;
+        wetVol = totalSqft * wt;
+        const dryMortar = wetVol * 0.35; // ইটের গাঁথুনিতে ৩৫% শুকনা মসলা
+        document.getElementById('stTotalSqft').innerText = Math.round(totalSqft).toLocaleString('bn-BD') + ' ft²';
+        document.getElementById('stDryVol').innerText = wetVol.toFixed(1) + ' CFT';
+
+        brickPcs = Math.ceil(wetVol * 12); // প্রতি ১ CFT গাঁথুনিতে স্ট্যান্ডার্ড ১২টি ইট
+        cemBags = Math.ceil(((dryMortar * parts[0]) / sumRatio) / 1.25);
+        sandCft = Math.ceil((dryMortar * parts[1]) / sumRatio);
+
+        document.getElementById('boxResRod').style.display = 'none';
+        document.getElementById('boxResStone').style.display = 'none';
+        document.getElementById('boxResBrick').style.display = 'block';
       } else {
-        const bl = Number(document.getElementById('bmL').value) || 0;
-        const bw = (Number(document.getElementById('bmW').value) || 0) / 12;
-        const bd = (Number(document.getElementById('bmD').value) || 0) / 12;
-        wetVol = bl * bw * bd * nos;
-        totalSqft = (bw + 2 * bd) * bl * nos;
-        steelPct = 0.018;
+        document.getElementById('boxResRod').style.display = 'block';
+        document.getElementById('boxResStone').style.display = 'block';
+        document.getElementById('boxResBrick').style.display = 'none';
+
+        if (_calcPart === 'slab') {
+          const l = Number(document.getElementById('sLen').value) || 0;
+          const w = Number(document.getElementById('sWid').value) || 0;
+          const t = (Number(document.getElementById('sThick').value) || 0) / 12;
+          totalSqft = l * w * nos;
+          wetVol = totalSqft * t;
+          steelPct = 0.01;
+        } else if (_calcPart === 'col') {
+          const cw = (Number(document.getElementById('colW').value) || 0) / 12;
+          const cd = (Number(document.getElementById('colD').value) || 0) / 12;
+          const ch = Number(document.getElementById('colH').value) || 0;
+          wetVol = cw * cd * ch * nos;
+          totalSqft = 2 * (cw + cd) * ch * nos;
+          steelPct = 0.025;
+        } else {
+          const bl = Number(document.getElementById('bmL').value) || 0;
+          const bw = (Number(document.getElementById('bmW').value) || 0) / 12;
+          const bd = (Number(document.getElementById('bmD').value) || 0) / 12;
+          wetVol = bl * bw * bd * nos;
+          totalSqft = (bw + 2 * bd) * bl * nos;
+          steelPct = 0.018;
+        }
+
+        const dryVol = wetVol * 1.54;
+        document.getElementById('stTotalSqft').innerText = Math.round(totalSqft).toLocaleString('bn-BD') + ' ft²';
+        document.getElementById('stDryVol').innerText = dryVol.toFixed(1) + ' CFT';
+
+        cemBags = Math.ceil(((dryVol * parts[0]) / sumRatio) / 1.25);
+        sandCft = Math.ceil((dryVol * parts[1]) / sumRatio);
+        stoneCft = Math.ceil((dryVol * parts[2]) / sumRatio);
+        rodKg = Math.ceil(wetVol * steelPct * 222);
       }
-
-      const dryVol = wetVol * 1.54;
-      document.getElementById('stTotalSqft').innerText = Math.round(totalSqft).toLocaleString('bn-BD') + ' ft²';
-      document.getElementById('stDryVol').innerText = dryVol.toFixed(1) + ' CFT';
-
-      const cemBags = Math.ceil(((dryVol * parts[0]) / sumRatio) / 1.25);
-      const sandCft = Math.ceil((dryVol * parts[1]) / sumRatio);
-      const stoneCft = Math.ceil((dryVol * parts[2]) / sumRatio);
-      const rodKg = Math.ceil(wetVol * steelPct * 222);
 
       const cRod = rodKg * (Number(document.getElementById('stRateRod').value) || 0);
       const cCem = cemBags * (Number(document.getElementById('stRateCem').value) || 0);
       const cSand = sandCft * (Number(document.getElementById('stRateSand').value) || 0);
       const cStone = stoneCft * (Number(document.getElementById('stRateStone').value) || 0);
+      const cBrick = brickPcs * (Number(document.getElementById('stRateBrick').value) || 0);
       const cLab = Math.ceil(totalSqft * (Number(document.getElementById('stRateLab').value) || 0));
 
       document.getElementById('stResRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি`;
@@ -776,8 +911,10 @@
       document.getElementById('stCostSand').innerText = `৳ ${cSand.toLocaleString('bn-BD')}`;
       document.getElementById('stResStone').innerText = `${stoneCft.toLocaleString('bn-BD')} CFT`;
       document.getElementById('stCostStone').innerText = `৳ ${cStone.toLocaleString('bn-BD')}`;
+      document.getElementById('stResBrick').innerText = `${brickPcs.toLocaleString('bn-BD')} পিস`;
+      document.getElementById('stCostBrick').innerText = `৳ ${cBrick.toLocaleString('bn-BD')}`;
       document.getElementById('stCostLab').innerText = `৳ ${cLab.toLocaleString('bn-BD')}`;
-      document.getElementById('stTotalCost').innerText = `৳ ${(cRod + cCem + cSand + cStone + cLab).toLocaleString('bn-BD')}`;
+      document.getElementById('stTotalCost').innerText = `৳ ${(cRod + cCem + cSand + cStone + cBrick + cLab).toLocaleString('bn-BD')}`;
     }
     function toggleLaborInputs() {
       const isL = document.getElementById('pType').value === 'labor';
@@ -849,27 +986,30 @@
 
       if (kind === 'shop' && type === 'buy') {
         const itemCat = document.getElementById('sItemCatSelect').value;
+        const catObj = db.sCatObjs.find(c => c.name === itemCat);
+        const itemUnit = catObj ? catObj.unit : '';
         const itemQty = Number(document.getElementById('sItemQty').value) || 0;
-        const itemUnit = document.getElementById('sItemUnit').value;
         const itemRate = Number(document.getElementById('sItemRate').value) || 0;
         const cashPaid = Number(document.getElementById('sCashPaid').value) || 0;
 
-        if (cashPaid > amt) return alert('নগদ পরিশোধ মোট বিলের চেয়ে বেশি হতে পারে না!');
+        // ক্যাটাগরি অনুযায়ী সর্বশেষ দর (Last Rate) অটো সেভ
+        if (catObj && itemRate > 0) catObj.lastRate = itemRate;
 
         const qtyTag = itemQty > 0 ? ` (${itemQty.toLocaleString('bn-BD')} ${itemUnit}${itemRate > 0 ? ' × ৳' + itemRate : ''})` : '';
         const finalNote = `${itemCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
 
         db.lEntries.unshift({ id: entryId, pid: activeProjectId, kind: 'shop', targetId, type: 'buy', date, itemCat, itemQty, itemUnit, itemRate, rawNote, note: finalNote, amt });
 
+        // নগদ পরিশোধ বিলের সমান বা বেশি হলেও তা দোকানের ব্যালেন্সে ও প্রজেক্ট খরচে সমন্বয় হবে
         if (cashPaid > 0) {
           const payId = entryId + 1;
-          const payNote = `নগদ পরিশোধ (${itemCat})`;
+          const extraTag = cashPaid > amt ? ` (বকেয়াসহ অগ্রিম পরিশোধ)` : '';
+          const payNote = `নগদ পরিশোধ (${itemCat})${extraTag}`;
           db.lEntries.unshift({ id: payId, pid: activeProjectId, kind: 'shop', targetId, type: 'paid', date, note: payNote, amt: cashPaid });
           db.pEntries.unshift({ id: entryId + 2, pid: activeProjectId, type: 'exp', date, cat: `🏪 ${obj ? obj.name : 'দোকান'}: ${payNote}`, amt: cashPaid, linkedLedgerId: payId });
         }
 
         document.getElementById('sItemQty').value = '';
-        document.getElementById('sItemRate').value = '';
         document.getElementById('sCashPaid').value = '';
         document.getElementById('sNote').value = '';
         document.getElementById('sAmt').value = '';
@@ -899,6 +1039,12 @@
       document.getElementById('edShopItemWrap').style.display = (kind === 'shop' && type === 'buy') ? 'block' : 'none';
     }
 
+    function onEditShopCatChange() {
+      const selName = document.getElementById('edShopCat').value;
+      const catObj = db.sCatObjs.find(c => c.name === selName);
+      if (catObj) document.getElementById('edDispUnit').innerText = catObj.unit;
+    }
+
     function calcEditShopAutoTotal() {
       const q = Number(document.getElementById('edShopQty').value) || 0;
       const r = Number(document.getElementById('edShopRate').value) || 0;
@@ -925,10 +1071,10 @@
           document.getElementById('edTxKind').value = 'shop';
           typeSel.innerHTML = '<option value="buy">📦 মাল ক্রয়</option><option value="paid">💵 পরিশোধ (-)</option>';
           typeSel.value = e.type;
-          document.getElementById('edShopCat').innerHTML = db.sCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-          if (e.itemCat && db.sCategories.includes(e.itemCat)) document.getElementById('edShopCat').value = e.itemCat;
+          document.getElementById('edShopCat').innerHTML = db.sCatObjs.map(c => `<option value="${c.name}">${c.name} (${c.unit})</option>`).join('');
+          if (e.itemCat && db.sCatObjs.some(c => c.name === e.itemCat)) document.getElementById('edShopCat').value = e.itemCat;
+          onEditShopCatChange();
           document.getElementById('edShopQty').value = e.itemQty || '';
-          if (e.itemUnit) document.getElementById('edShopUnit').value = e.itemUnit;
           document.getElementById('edShopRate').value = e.itemRate || '';
           shopItemWrap.style.display = e.type === 'buy' ? 'block' : 'none';
           document.getElementById('edTxNote').value = e.rawNote !== undefined ? e.rawNote : e.note;
@@ -969,9 +1115,11 @@
           e.type = type; e.date = date; e.amt = amt;
           if (e.kind === 'shop' && type === 'buy') {
             e.itemCat = document.getElementById('edShopCat').value;
+            const catObj = db.sCatObjs.find(c => c.name === e.itemCat);
+            e.itemUnit = catObj ? catObj.unit : (e.itemUnit || '');
             e.itemQty = Number(document.getElementById('edShopQty').value) || 0;
-            e.itemUnit = document.getElementById('edShopUnit').value;
             e.itemRate = Number(document.getElementById('edShopRate').value) || 0;
+            if (catObj && e.itemRate > 0) catObj.lastRate = e.itemRate;
             e.rawNote = rawNote;
             const qtyTag = e.itemQty > 0 ? ` (${e.itemQty.toLocaleString('bn-BD')} ${e.itemUnit}${e.itemRate > 0 ? ' × ৳' + e.itemRate : ''})` : '';
             e.note = `${e.itemCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
@@ -993,17 +1141,20 @@
       closeModal('editTxModal'); saveDB();
     }
 
+    // দোকান ক্যাটাগরি (এককসহ যোগ/এডিট) ও দোকান/মিস্ত্রি ম্যানেজ
     let _manageMode = 'scat';
     function openManageModal(mode) {
-      _manageMode = mode; document.getElementById('manageNewInput').value = '';
-      document.getElementById('manageTitle').innerText = { scat: 'দোকানের মালের ক্যাটাগরি', shop: 'দোকান ম্যানেজ করুন', mistry: 'মিস্ত্রি / কন্ট্রাক্টর ম্যানেজ' }[mode] || 'ম্যানেজ';
+      _manageMode = mode;
+      document.getElementById('manageNewInput').value = '';
+      document.getElementById('manageNewUnit').style.display = mode === 'scat' ? 'block' : 'none';
+      document.getElementById('manageTitle').innerText = { scat: 'দোকানের মালের ক্যাটাগরি ও একক', shop: 'দোকান ম্যানেজ করুন', mistry: 'মিস্ত্রি / কন্ট্রাক্টর ম্যানেজ' }[mode] || 'ম্যানেজ';
       renderManageList(); openModal('manageModal');
     }
 
     function renderManageList() {
       const box = document.getElementById('manageListBox');
       if (_manageMode === 'scat') {
-        box.innerHTML = db.sCategories.map((c, i) => `<div class="list-item"><b>${c}</b><div><button class="act-btn edit-btn" onclick="editManageItem(${i})">✏️ এডিট</button><button class="act-btn del-btn" onclick="delManageItem(${i})">✕</button></div></div>`).join('');
+        box.innerHTML = db.sCatObjs.map((c, i) => `<div class="list-item"><div><b>${c.name}</b> <span class="badge bg-due">${c.unit}</span></div><div><button class="act-btn edit-btn" onclick="editManageItem(${i})">✏️ এডিট</button><button class="act-btn del-btn" onclick="delManageItem(${i})">✕</button></div></div>`).join('');
         return;
       }
       const list = _manageMode === 'shop' ? db.shops : db.mistries;
@@ -1012,19 +1163,26 @@
 
     function addManageItem() {
       const val = document.getElementById('manageNewInput').value.trim(); if (!val) return alert('নাম লিখুন!');
-      if (_manageMode === 'scat') { if (!db.sCategories.includes(val)) db.sCategories.push(val); }
-      else { const id = _manageMode[0] + Date.now(); if (_manageMode === 'shop') db.shops.push({ id, name: val }); else db.mistries.push({ id, name: val }); }
+      if (_manageMode === 'scat') {
+        const unit = document.getElementById('manageNewUnit').value;
+        if (!db.sCatObjs.some(c => c.name === val)) db.sCatObjs.push({ name: val, unit, lastRate: 0 });
+      } else {
+        const id = _manageMode[0] + Date.now();
+        if (_manageMode === 'shop') db.shops.push({ id, name: val }); else db.mistries.push({ id, name: val });
+      }
       document.getElementById('manageNewInput').value = ''; saveDB(); renderManageList();
     }
 
     function editManageItem(key) {
       if (_manageMode === 'scat') {
-        const oldName = db.sCategories[key];
-        const newName = prompt('নতুন ক্যাটাগরির নাম লিখুন:', oldName);
-        if (!newName || !newName.trim() || newName.trim() === oldName) return;
-        const clean = newName.trim();
-        db.sCategories[key] = clean;
-        db.lEntries.forEach(e => { if (e.itemCat === oldName) { e.itemCat = clean; e.note = e.note.replace(oldName, clean); } });
+        const cObj = db.sCatObjs[key];
+        const newName = prompt('ক্যাটাগরির নতুন নাম লিখুন:', cObj.name);
+        if (!newName || !newName.trim()) return;
+        const newUnit = prompt('একক লিখুন (যেমন: বস্তা, কেজি, পিস, CFT, গাড়ি):', cObj.unit) || cObj.unit;
+        const oldName = cObj.name;
+        cObj.name = newName.trim();
+        cObj.unit = newUnit.trim();
+        db.lEntries.forEach(e => { if (e.itemCat === oldName) { e.itemCat = cObj.name; e.itemUnit = cObj.unit; e.note = e.note.replace(oldName, cObj.name); } });
         saveDB(); renderManageList();
       } else {
         const arr = _manageMode === 'shop' ? db.shops : db.mistries;
@@ -1037,10 +1195,10 @@
 
     function delManageItem(key) {
       if (_manageMode === 'scat') {
-        const catName = db.sCategories[key];
-        if (db.sCategories.length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
+        const catName = db.sCatObjs[key].name;
+        if (db.sCatObjs.length <= 1) return alert('কমপক্ষে ১টি ক্যাটাগরি থাকতে হবে!');
         if (db.lEntries.some(e => e.itemCat === catName)) return alert('⚠️ এই ক্যাটাগরিতে ডাটা এন্ট্রি আছে! এটি ডিলিট করা যাবে না, চাইলে ✏️ এডিট করতে পারেন।');
-        db.sCategories.splice(key, 1); saveDB(); renderManageList();
+        db.sCatObjs.splice(key, 1); saveDB(); renderManageList();
       } else {
         const arrName = _manageMode === 'shop' ? 'shops' : 'mistries';
         if (db[arrName].length <= 1) return alert('কমপক্ষে ১টি নাম থাকতে হবে!');
@@ -1065,15 +1223,18 @@
       const sItems = db.lEntries.filter(e => e.kind === 'shop' && e.targetId === sid && (!e.pid || e.pid === activeProjectId)).sort(sortByDateDesc);
       const sBuy = sItems.filter(e => e.type === 'buy').reduce((a, b) => a + b.amt, 0);
       const sPaid = sItems.filter(e => e.type === 'paid').reduce((a, b) => a + b.amt, 0);
+      const sBal = sBuy - sPaid;
       document.getElementById('sTotalBuy').innerText = '৳ ' + sBuy.toLocaleString('bn-BD');
       document.getElementById('sTotalPaid').innerText = '৳ ' + sPaid.toLocaleString('bn-BD');
-      document.getElementById('sTotalDue').innerText = '৳ ' + (sBuy - sPaid).toLocaleString('bn-BD');
+      document.getElementById('sDueLbl').innerText = sBal < 0 ? 'দোকানে অগ্রিম জমা' : 'দোকান বাকি পাবে';
+      document.getElementById('sTotalDue').innerText = '৳ ' + Math.abs(sBal).toLocaleString('bn-BD');
+      document.getElementById('sTotalDue').className = sBal < 0 ? 'stat-val green' : 'stat-val red';
 
       document.getElementById('shopList').innerHTML = sItems.length ? sItems.map(e => `
         <div class="list-item">
           <div style="flex:1;min-width:0;">
             <div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'পরিশোধ' : (e.itemCat || 'মাল ক্রয়')}</span> <b style="font-size:13.5px !important;">${e.note}</b></div>
-            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateShortBN(e.date)}${projBadge}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}${projBadge}</div>
           </div>
           <div style="display:flex;align-items:center;flex-shrink:0;">
             <b class="${e.type === 'paid' ? 'green' : 'blue'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
@@ -1098,7 +1259,7 @@
         <div class="list-item">
           <div style="flex:1;min-width:0;">
             <div><span class="badge ${e.type === 'paid' ? 'bg-in' : 'bg-due'}">${e.type === 'paid' ? 'প্রদান' : 'কাজের বিল'}</span> <b style="font-size:13.5px !important;">${e.note}</b></div>
-            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateShortBN(e.date)}${projBadge}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}${projBadge}</div>
           </div>
           <div style="display:flex;align-items:center;flex-shrink:0;">
             <b class="${e.type === 'paid' ? 'green' : 'purple'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
@@ -1129,7 +1290,7 @@
         <div class="list-item">
           <div style="flex:1;min-width:0;">
             <div><span class="badge ${e.type === 'recv' ? 'bg-in' : 'bg-out'}">${e.type === 'recv' ? 'জমা' : (e.type === 'labor' ? '👷 লেবার' : 'খরচ')}</span> <b style="font-size:13.5px !important;">${e.cat}</b></div>
-            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateShortBN(e.date)}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${formatDateBN(e.date)}</div>
           </div>
           <div style="display:flex;align-items:center;flex-shrink:0;">
             <b class="${e.type === 'recv' ? 'green' : 'red'}" style="font-size:12px !important;white-space:nowrap;">৳ ${e.amt.toLocaleString('bn-BD')}</b>
@@ -1139,6 +1300,7 @@
         </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">কোনো এন্ট্রি নেই</div>';
     }
     renderSidebarProjects(); renderAll(); renderLedger();
+
     function renderReport() {
       const role = localStorage.getItem('nirman_user_role') === 'contractor' ? 'contractor' : 'owner';
       const filter = document.getElementById('reportFilter'), cur = filter.value;
@@ -1162,12 +1324,13 @@
       const isShopRep = (val === 'shop_all' || val.startsWith('shop_'));
       const isMistRep = (val === 'mistry_all' || val.startsWith('mist_'));
       const showWorkerCol = (!isShopRep && !isMistRep);
-      const matTotals = {};
+      const matTotals = {}; // ক্যাটাগরি অনুযায়ী পরিমাণ ও টাকার যোগফল
 
       db.lEntries.filter(e => e.kind === 'shop' && e.type === 'buy' && (val === 'all_proj' || !e.pid || e.pid === activeProjectId) && (!val.startsWith('shop_') || val === 'shop_all' || e.targetId === val.replace('shop_', '')) && inRange(e.date)).forEach(e => {
-        if (e.itemCat && e.itemQty > 0) {
-          const k = `${e.itemCat} (${e.itemUnit || ''})`;
-          matTotals[k] = (matTotals[k] || 0) + Number(e.itemQty);
+        if (e.itemCat) {
+          if (!matTotals[e.itemCat]) matTotals[e.itemCat] = { qty: 0, unit: e.itemUnit || '', amt: 0 };
+          matTotals[e.itemCat].qty += Number(e.itemQty) || 0;
+          matTotals[e.itemCat].amt += Number(e.amt) || 0;
         }
       });
 
@@ -1178,7 +1341,7 @@
           const shop = db.shops.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
           if (isPaid) totalIn += e.amt; else totalOut += e.amt;
           const qtyStr = (!isPaid && e.itemQty > 0) ? `${e.itemQty.toLocaleString('bn-BD')} ${e.itemUnit || ''}` : '-';
-          rows.push({ date: formatDateShortBN(e.date), title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, qty: qtyStr, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          rows.push({ date: formatDateBN(e.date), title: `🏪 ${shop ? shop.name + ' - ' : ''}${e.note}`, qty: qtyStr, workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
       } else if (isMistRep) {
         lblIn = 'মিস্ত্রিকে প্রদান'; lblOut = 'মোট কাজের বিল'; lblBal = 'মিস্ত্রি বাকি পাবে';
@@ -1186,14 +1349,14 @@
         db.lEntries.filter(e => e.kind === 'mistry' && (!mid || e.targetId === mid) && (!e.pid || e.pid === activeProjectId) && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const mist = db.mistries.find(x => x.id === e.targetId), isPaid = e.type === 'paid';
           if (isPaid) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: formatDateShortBN(e.date), title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, qty: '-', workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
+          rows.push({ date: formatDateBN(e.date), title: `👷‍♂️ ${mist ? mist.name + ' - ' : ''}${e.note}`, qty: '-', workers: '-', inAmt: isPaid ? e.amt : 0, outAmt: !isPaid ? e.amt : 0 });
         });
       } else {
         const onlyCurr = (val !== 'all_proj');
         db.pEntries.filter(e => (!onlyCurr || e.pid === activeProjectId) && (val !== 'labor_only' || e.type === 'labor') && inRange(e.date)).sort(sortByDateDesc).forEach(e => {
           const p = db.projects.find(x => x.id === e.pid), isIn = e.type === 'recv', wCount = (e.type === 'labor' && e.lCount) ? Number(e.lCount) : 0;
           totalWorkers += wCount; if (isIn) totalIn += e.amt; else totalOut += e.amt;
-          rows.push({ date: formatDateShortBN(e.date), title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${!onlyCurr && p ? p.name + ' - ' : ''}${e.cat}`, qty: '-', workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
+          rows.push({ date: formatDateBN(e.date), title: `${e.type === 'labor' ? '👷 ' : '🏗️ '}${!onlyCurr && p ? p.name + ' - ' : ''}${e.cat}`, qty: '-', workers: wCount > 0 ? wCount + ' জন' : '-', inAmt: isIn ? e.amt : 0, outAmt: !isIn ? e.amt : 0 });
         });
       }
 
@@ -1207,8 +1370,11 @@
       const matBox = document.getElementById('reportMaterialSummaryBox');
       const matKeys = Object.keys(matTotals);
       if (!isMistRep && val !== 'labor_only' && matKeys.length) {
-        matBox.innerHTML = `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;"><div style="font-size:11.5px;font-weight:700 !important;color:#0369a1;margin-bottom:5px;">📦 মোট ক্রয়কৃত মালামাল (রড, সিমেন্ট, ইট, বালু):</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">` +
-          matKeys.map(k => `<div style="background:#fff;border:1px solid #cbd5e1;padding:4px 7px;border-radius:6px;font-size:11.5px;display:flex;justify-content:space-between;"><span>${k}</span><b class="blue">${matTotals[k].toLocaleString('bn-BD')}</b></div>`).join('') + `</div></div>`;
+        matBox.innerHTML = `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;"><div style="font-size:11.5px;font-weight:700 !important;color:#0369a1;margin-bottom:5px;">📦 মোট ক্রয়কৃত মালামাল (ক্যাটাগরি অনুযায়ী যোগফল):</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">` +
+          matKeys.map(k => {
+            const m = matTotals[k];
+            return `<div style="background:#fff;border:1px solid #cbd5e1;padding:5px 7px;border-radius:6px;font-size:11px;"><b>${k}:</b> <span class="blue">${m.qty.toLocaleString('bn-BD')} ${m.unit}</span><div style="color:#16a34a;font-size:10.5px;">মোট: ৳ ${m.amt.toLocaleString('bn-BD')}</div></div>`;
+          }).join('') + `</div></div>`;
       } else {
         matBox.innerHTML = '';
       }
@@ -1227,7 +1393,7 @@
     function downloadNamedPDF() {
       const sel = document.getElementById('reportFilter');
       const repName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '') : 'নির্মাণ হিসাব রিপোর্ট';
-      const bnDate = formatDateShortBN(new Date().toISOString().slice(0, 10));
+      const bnDate = formatDateBN(getBDDateISO());
       const userName = localStorage.getItem('app_custom_user_name') || 'নির্মাণ হিসাব';
 
       document.getElementById('printAppTitle').innerText = userName;
@@ -1242,11 +1408,10 @@
 
     function exportCSV() {
       let csv = "\uFEFFCategory,Name/Project,ItemCategory,Quantity,Unit,Rate,Detail,Type,Date,Amount\n";
-      db.pEntries.forEach(e => { const p = db.projects.find(x => x.id === e.pid); csv += `"Project","${p ? p.name : ''}","","","","","${e.cat}","${e.type}","${formatDateShortBN(e.date)}",${e.amt}\n`; });
-      db.lEntries.forEach(e => { const obj = (e.kind === 'shop' ? db.shops : db.mistries).find(x => x.id === e.targetId); csv += `"${e.kind === 'shop' ? 'Shop' : 'Mistry'}","${obj ? obj.name : ''}","${e.itemCat || ''}","${e.itemQty || ''}","${e.itemUnit || ''}","${e.itemRate || ''}","${e.note}","${e.type}","${formatDateShortBN(e.date)}",${e.amt}\n`; });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `Nirman_Hisab_${formatDateShortBN(new Date().toISOString().slice(0, 10))}.csv`; a.click();
+      db.pEntries.forEach(e => { const p = db.projects.find(x => x.id === e.pid); csv += `"Project","${p ? p.name : ''}","","","","","${e.cat}","${e.type}","${formatDateBN(e.date)}",${e.amt}\n`; });
+      db.lEntries.forEach(e => { const obj = (e.kind === 'shop' ? db.shops : db.mistries).find(x => x.id === e.targetId); csv += `"${e.kind === 'shop' ? 'Shop' : 'Mistry'}","${obj ? obj.name : ''}","${e.itemCat || ''}","${e.itemQty || ''}","${e.itemUnit || ''}","${e.itemRate || ''}","${e.note}","${e.type}","${formatDateBN(e.date)}",${e.amt}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `Nirman_Hisab_${formatDateBN(getBDDateISO())}.csv`; a.click();
     }
-
     const G_CLIENT_ID = ["641866914385-t0g7iahel44q4r0tntk9hfg3absq5dq7", "apps", "googleusercontent", "com"].join(".");
     const G_HOST = ["https://www", "googleapis", "com"].join(".");
     const G_SCOPE = G_HOST + "/auth/drive.appdata";
@@ -1325,6 +1490,7 @@
         }
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে!"); }
     }
+
     function shareNirmanApp() {
       if (navigator.share) navigator.share({ title: "নির্মাণ হিসাব", text: "বাড়ি নির্মাণ, দোকান বাকি, মিস্ত্রি বিল ও স্ট্যান্ডার্ড ক্যালকুলেটর অ্যাপ:", url: window.location.href }).catch(() => {});
       else { navigator.clipboard.writeText(window.location.href); alert("অ্যাপের লিংক কপি হয়েছে!"); }
@@ -1373,4 +1539,3 @@
   </script>
 </body>
 </html>
-
