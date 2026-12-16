@@ -486,12 +486,13 @@
     </div>
   </div>
 
-  <div class="bottom-nav">
+    <div class="bottom-nav">
     <button class="nav-btn active" id="navProjBtn" onclick="switchTab('tabProject', this)">🏗️<span>সাইট/বাড়ি</span></button>
     <button class="nav-btn" id="navShopBtn" onclick="switchTab('tabShop', this); renderLedger();">🏪<span>দোকান বাকি</span></button>
     <button class="nav-btn" id="navMistBtn" onclick="switchTab('tabMistry', this); renderLedger();">👷<span>মিস্ত্রি বিল</span></button>
     <button class="nav-btn" id="navRepBtn" onclick="switchTab('tabReport', this); renderReport();">📄<span>রিপোর্ট</span></button>
   </div>
+    
   <script>
     document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
     const gsiScr = document.createElement("script");
