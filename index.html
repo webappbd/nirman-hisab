@@ -102,7 +102,7 @@
      <div class="sb-foot">
       <button onclick="closeSidebar(); toggleModeLock();" id="sbLockBtn" style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;margin-bottom:6px;">🔓 মোড আনলক আছে</button>
       <button onclick="closeSidebar(); openModal('backupModal');" style="width:100%;background:#e2e8f0;color:#334155;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;margin-bottom:6px;">⚙️ ব্যাকআপ ও প্রোফাইল</button>
-      <button onclick="closeSidebar(); shareNirmanApp();" style="width:100%;background:#059669;color:#fff;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
+      <button onclick="closeSidebar(); ShareNirmarHisabAPP();" style="width:100%;background:#059669;color:#fff;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
     </div>
   </aside>
 
@@ -1476,13 +1476,22 @@
         }
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে!"); }
     }
-        function shareNirmanApp() {
-      const shareText = "🏗️ বাড়ি নির্মাণের সব হিসাব এখন এক অ্যাপে! রড-সিমেন্টের খরচ, দোকান বাকি, মিস্ত্রি বিল ও বিল্ডিং এস্টিমেট ক্যালকুলেটর—সবকিছু রাখুন আপনার হাতের মুঠোয়। এখনই ব্যবহার করে দেখুন 👇";
+           function shareNirmanHisabApp() {
+      const cleanUrl = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
+      const shareText =
+        "🏗️ কনস্ট্রাকশন কাজের সব হিসাব এখন এক স্মার্ট অ্যাপে!\n\n" +
+        "বাড়ির মালিক, কন্ট্রাক্টর ও সাইট ইঞ্জিনিয়ারদের প্রতিদিনের হিসাব রাখতে ব্যবহার করুন 'নির্মাণ হিসাব' অ্যাপ:\n" +
+        "✅ মালিক ও কন্ট্রাক্টর আলাদা মোড\n" +
+        "✅ দোকানের মাল ক্রয়, বাকি ও মোট মালামালের হিসাব\n" +
+        "✅ মিস্ত্রি ও লেবার বিল এবং PDF/Excel রিপোর্ট\n" +
+        "✅ ছাদ, কলাম, বিম ও ইটের স্ট্যান্ডার্ড ক্যালকুলেটর\n\n" +
+        "এখনি ব্যবহার করে দেখুন 👇";
+
       if (navigator.share) {
-        navigator.share({ title: "নির্মাণ হিসাব - ডিজিটাল কনস্ট্রাকশন খাতা", text: shareText, url: window.location.href }).catch(() => {});
+        navigator.share({ title: "নির্মাণ হিসাব - কনস্ট্রাকশন ও এস্টিমেট অ্যাপ", text: shareText, url: cleanUrl }).catch(() => {});
       } else {
-        navigator.clipboard.writeText(shareText + "\n" + window.location.href);
-        alert("✅ আকর্ষণীয় শেয়ার মেসেজ ও লিংক কপি হয়েছে!");
+        navigator.clipboard.writeText(shareText + "\n" + cleanUrl);
+        alert("✅ শেয়ার মেসেজ ও পরিষ্কার লিংক কপি হয়েছে!");
       }
     }
 
