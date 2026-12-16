@@ -395,7 +395,15 @@
             <div style="font-size:10px;color:#166534;">এই অংশের মোট খরচ</div>
             <div id="stTotalCost" style="font-size:14.5px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
           </div>
-          <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:8px;padding:6px;text-align:center;">
+             <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:8px;padding:6px;text-align:center;">
+            <div style="font-size:10px;color:#0369a1;">সবগুলো একত্রে সর্বমোট</div>
+            <div id="stGrandAllCost" style="font-size:14.5px !important;font-weight:700 !important;color:#0284c7;">৳ 0</div>
+          </div>
+        </div>
+        <div id="stGrandMatList" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:11px;color:#0369a1;line-height:1.5;">
+          <b>📦 সবগুলো মিলিয়ে মোট মালামাল:</b> হিসাব হচ্ছে...
+        </div>
+
             <div style="font-size:10px;color:#0369a1;">সবগুলো একত্রে সর্বমোট</div>
             <div id="stGrandAllCost" style="font-size:14.5px !important;font-weight:700 !important;color:#0284c7;">৳ 0</div>
           </div>
@@ -755,31 +763,12 @@
     applyUserRole();
 
     let _calcPart = 'slab';
-    const _calcGrandStore = { slab: 0, col: 0, beam: 0, brick: 0 };
-
-    function switchCalcPart(part) {
-      _calcPart = part;
-      ['slab', 'col', 'beam', 'brick'].forEach(p => {
-        const key = p.charAt(0).toUpperCase() + p.slice(1);
-        const inp = document.getElementById('cInput' + key);
-        if (inp) inp.style.display = (part === p) ? 'grid' : 'none';
-        const tab = document.getElementById('cTab' + key);
-        if (tab) tab.classList.toggle('active', part === p);
-      });
-
-      const ratioSel = document.getElementById('calcRatio');
-      if (part === 'brick') {
-        ratioSel.innerHTML = '<option value="1:4">১ : ৪ (৫" দেয়াল)</option><option value="1:5" selected>১ : ৫ (১০" দেয়াল)</option>';
-        document.getElementById('lblCalcMistryRate').innerText = 'গাঁথুনি মিস্ত্রি (Sq.ft ৳)';
-        document.getElementById('stRateLab').value = 35;
-      } else {
-        ratioSel.innerHTML = '<option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম)</option><option value="1:2:4">১ : ২ : ৪ (ছাদ ঢালাই)</option>';
-        ratioSel.value = part === 'slab' ? '1:2:4' : '1:1.5:3';
-        document.getElementById('lblCalcMistryRate').innerText = 'মিস্ত্রি (Sq.ft ৳)';
-        document.getElementById('stRateLab').value = 220;
-      }
-      calculateStandardEstimate();
-    }
+    const _calcGrandStore = {
+      slab: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
+      col:  { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
+      beam: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
+      brick:{ cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 }
+    };
 
     function calculateStandardEstimate() {
       const nos = Number(document.getElementById('calcNos')?.value) || 1;
@@ -852,7 +841,7 @@
       const cLab = Math.ceil(totalSqft * (Number(document.getElementById('stRateLab')?.value) || 0));
 
       const partTotal = cRod + cCem + cSand + cStone + cBrick + cLab;
-      _calcGrandStore[_calcPart] = partTotal;
+      _calcGrandStore[_calcPart] = { cost: partTotal, rod: rodKg, cem: cemBags, sand: sandCft, stone: stoneCft, brick: brickPcs, lab: cLab };
 
       document.getElementById('stResRod').innerText = `${rodKg.toLocaleString('bn-BD')} কেজি`;
       document.getElementById('stCostRod').innerText = `৳ ${cRod.toLocaleString('bn-BD')}`;
@@ -867,9 +856,26 @@
       document.getElementById('stCostLab').innerText = `৳ ${cLab.toLocaleString('bn-BD')}`;
       document.getElementById('stTotalCost').innerText = `৳ ${partTotal.toLocaleString('bn-BD')}`;
 
-      const grandSum = _calcGrandStore.slab + _calcGrandStore.col + _calcGrandStore.beam + _calcGrandStore.brick;
-      document.getElementById('stGrandAllCost').innerText = `৳ ${grandSum.toLocaleString('bn-BD')}`;
+      const allParts = Object.values(_calcGrandStore);
+      const gCost = allParts.reduce((a, b) => a + b.cost, 0);
+      const gRod = allParts.reduce((a, b) => a + b.rod, 0);
+      const gCem = allParts.reduce((a, b) => a + b.cem, 0);
+      const gSand = allParts.reduce((a, b) => a + b.sand, 0);
+      const gStone = allParts.reduce((a, b) => a + b.stone, 0);
+      const gBrick = allParts.reduce((a, b) => a + b.brick, 0);
+      const gLab = allParts.reduce((a, b) => a + b.lab, 0);
+
+      document.getElementById('stGrandAllCost').innerText = `৳ ${gCost.toLocaleString('bn-BD')}`;
+      const gMatBox = document.getElementById('stGrandMatList');
+      if (gMatBox) {
+        gMatBox.innerHTML = `<b>📦 সবগুলো মিলিয়ে সর্বমোট মালামাল:</b><br>` +
+          `🔩 রড: <b>${gRod.toLocaleString('bn-BD')} কেজি</b> • 🧱 সিমেন্ট: <b>${gCem.toLocaleString('bn-BD')} বস্তা</b><br>` +
+          `⏳ বালু: <b>${gSand.toLocaleString('bn-BD')} CFT</b> • 🪨 পাথর: <b>${gStone.toLocaleString('bn-BD')} CFT</b>` +
+          (gBrick > 0 ? ` • 🧱 ইট: <b>${gBrick.toLocaleString('bn-BD')} পিস</b>` : '') +
+          `<br>👷 মোট মিস্ত্রি মজুরি: <b>৳ ${gLab.toLocaleString('bn-BD')}</b>`;
+      }
     }
+
     function toggleLaborInputs() {
       const isL = document.getElementById('pType').value === 'labor';
       document.getElementById('laborBox').style.display = isL ? 'grid' : 'none';
