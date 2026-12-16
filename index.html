@@ -145,7 +145,8 @@
     <div id="tabProject" class="tab-sec active">
       <div class="card">
         <div class="card-title" style="color:#c2410c;"><span>➕ দৈনিক হিসাব এন্ট্রি</span></div>
-        <div class="grid-2">
+        <div style="display:grid;grid-template-columns:1fr 112px;gap:6px;">
+
           <div>
             <label>ধরন</label>
             <select id="pType" onchange="toggleLaborInputs()">
@@ -196,7 +197,7 @@
 
       <div class="card">
         <div class="card-title" style="color:#0284c7;"><span>🏪 দোকানের হিসাব এন্ট্রি</span></div>
-        <div class="grid-2">
+        <div style="display:grid;grid-template-columns:1fr 112px;gap:6px;">
           <div><label>ধরন</label><select id="sType" onchange="toggleShopBuyBox()"><option value="buy">📦 মাল ক্রয় (বাকি/নগদ)</option><option value="paid">💵 শুধু বকেয়া পরিশোধ (-)</option></select></div>
           <div>
             <label>তারিখ</label>
@@ -250,7 +251,7 @@
 
       <div class="card">
         <div class="card-title" style="color:#7c3aed;"><span>👷 মিস্ত্রির বিল ও পেমেন্ট এন্ট্রি</span></div>
-        <div class="grid-2">
+        <div style="display:grid;grid-template-columns:1fr 112px;gap:6px;">
           <div><label>ধরন</label><select id="mType"><option value="bill">📝 কাজের বিল / চুক্তি যোগ</option><option value="paid">💵 মিস্ত্রিকে টাকা প্রদান (-)</option></select></div>
           <div>
             <label>তারিখ</label>
