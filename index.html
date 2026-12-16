@@ -769,7 +769,30 @@
       beam: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
       brick:{ cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 }
     };
+    function switchCalcPart(part) {
+      _calcPart = part;
+      ['slab', 'col', 'beam', 'brick'].forEach(p => {
+        const key = p.charAt(0).toUpperCase() + p.slice(1);
+        const inp = document.getElementById('cInput' + key);
+        if (inp) inp.style.display = (part === p) ? 'grid' : 'none';
+        const tab = document.getElementById('cTab' + key);
+        if (tab) tab.classList.toggle('active', part === p);
+      });
 
+      const ratioSel = document.getElementById('calcRatio');
+      if (part === 'brick') {
+        ratioSel.innerHTML = '<option value="1:4">১ : ৪ (৫" দেয়াল)</option><option value="1:5" selected>১ : ৫ (১০" দেয়াল)</option>';
+        document.getElementById('lblCalcMistryRate').innerText = 'গাঁথুনি মিস্ত্রি (Sq.ft ৳)';
+        document.getElementById('stRateLab').value = 35;
+      } else {
+        ratioSel.innerHTML = '<option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম)</option><option value="1:2:4">১ : ২ : ৪ (ছাদ ঢালাই)</option>';
+        ratioSel.value = part === 'slab' ? '1:2:4' : '1:1.5:3';
+        document.getElementById('lblCalcMistryRate').innerText = 'মিস্ত্রি (Sq.ft ৳)';
+        document.getElementById('stRateLab').value = 220;
+      }
+      calculateStandardEstimate();
+    }
+    
     function calculateStandardEstimate() {
       const nos = Number(document.getElementById('calcNos')?.value) || 1;
       const ratioStr = document.getElementById('calcRatio')?.value || '1:2:4';
