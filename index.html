@@ -403,11 +403,6 @@
         <div id="stGrandMatList" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:11px;color:#0369a1;line-height:1.5;">
           <b>📦 সবগুলো মিলিয়ে মোট মালামাল:</b> হিসাব হচ্ছে...
         </div>
-
-            <div style="font-size:10px;color:#0369a1;">সবগুলো একত্রে সর্বমোট</div>
-            <div id="stGrandAllCost" style="font-size:14.5px !important;font-weight:700 !important;color:#0284c7;">৳ 0</div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -889,16 +884,27 @@
       const gLab = allParts.reduce((a, b) => a + b.lab, 0);
 
       document.getElementById('stGrandAllCost').innerText = `৳ ${gCost.toLocaleString('bn-BD')}`;
+          const rRod = Number(document.getElementById('stRateRod')?.value) || 0;
+      const rCem = Number(document.getElementById('stRateCem')?.value) || 0;
+      const rSand = Number(document.getElementById('stRateSand')?.value) || 0;
+      const rStone = Number(document.getElementById('stRateStone')?.value) || 0;
+      const rBrick = Number(document.getElementById('stRateBrick')?.value) || 0;
+
       const gMatBox = document.getElementById('stGrandMatList');
       if (gMatBox) {
-        gMatBox.innerHTML = `<b>📦 সবগুলো মিলিয়ে সর্বমোট মালামাল:</b><br>` +
-          `🔩 রড: <b>${gRod.toLocaleString('bn-BD')} কেজি</b> • 🧱 সিমেন্ট: <b>${gCem.toLocaleString('bn-BD')} বস্তা</b><br>` +
-          `⏳ বালু: <b>${gSand.toLocaleString('bn-BD')} CFT</b> • 🪨 পাথর: <b>${gStone.toLocaleString('bn-BD')} CFT</b>` +
-          (gBrick > 0 ? ` • 🧱 ইট: <b>${gBrick.toLocaleString('bn-BD')} পিস</b>` : '') +
-          `<br>👷 মোট মিস্ত্রি মজুরি: <b>৳ ${gLab.toLocaleString('bn-BD')}</b>`;
+        let rowsHtml = `<div style="font-weight:700 !important;color:#0369a1;margin-bottom:4px;border-bottom:1px dashed #bae6fd;padding-bottom:3px;">📦 সবগুলো মিলিয়ে সর্বমোট মালামাল ও খরচ:</div>`;
+        rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>🔩 রড (${gRod.toLocaleString('bn-BD')} কেজি)</span><b>৳ ${(gRod * rRod).toLocaleString('bn-BD')}</b></div>`;
+        rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>🧱 সিমেন্ট (${gCem.toLocaleString('bn-BD')} বস্তা)</span><b>৳ ${(gCem * rCem).toLocaleString('bn-BD')}</b></div>`;
+        rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>⏳ বালু (${gSand.toLocaleString('bn-BD')} CFT)</span><b>৳ ${(gSand * rSand).toLocaleString('bn-BD')}</b></div>`;
+        rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>🪨 পাথর/খোয়া (${gStone.toLocaleString('bn-BD')} CFT)</span><b>৳ ${(gStone * rStone).toLocaleString('bn-BD')}</b></div>`;
+        if (gBrick > 0) {
+          rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>🧱 ইট (${gBrick.toLocaleString('bn-BD')} পিস)</span><b>৳ ${(gBrick * rBrick).toLocaleString('bn-BD')}</b></div>`;
+        }
+        rowsHtml += `<div style="display:flex;justify-content:space-between;border-top:1px dashed #bae6fd;margin-top:3px;padding-top:3px;color:#0284c7;"><span>👷 মোট মিস্ত্রি মজুরি</span><b>৳ ${gLab.toLocaleString('bn-BD')}</b></div>`;
+        gMatBox.innerHTML = rowsHtml;
       }
     }
-
+    
     function toggleLaborInputs() {
       const isL = document.getElementById('pType').value === 'labor';
       document.getElementById('laborBox').style.display = isL ? 'grid' : 'none';
