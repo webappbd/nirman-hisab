@@ -40,8 +40,8 @@
     .sb-foot { padding: 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
 
     .container { max-width: 540px; margin: 0 auto; padding: 2px 10px 10px 10px !important; }
-    .card { background: #fff; border-radius: 11px; padding: 11px; margin-bottom: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-    .card-title { font-size: 14.5px !important; font-weight: 700 !important; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+    .card { background: #fff; border-radius: 11px; padding: 9px 11px !important; margin-bottom: 5px !important; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .card-title { font-size: 14.5px !important; font-weight: 700 !important; margin-bottom: 5px !important; display: flex; justify-content: space-between; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .stat-box { background: #f8fafc; padding: 6px 4px; border-radius: 8px; border: 1px solid #e2e8f0; }
@@ -99,9 +99,10 @@
       <div style="font-size:12px;color:#64748b;margin-bottom:6px;font-weight:700 !important;">প্রজেক্ট নির্বাচন বা কল করুন:</div>
       <div id="sidebarProjectList"></div>
     </div>
-    <div class="sb-foot">
+     <div class="sb-foot">
       <button onclick="closeSidebar(); toggleModeLock();" id="sbLockBtn" style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;margin-bottom:6px;">🔓 মোড আনলক আছে</button>
-      <button onclick="closeSidebar(); openModal('backupModal');" style="width:100%;background:#e2e8f0;color:#334155;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;">⚙️ ব্যাকআপ ও প্রোফাইল</button>
+      <button onclick="closeSidebar(); openModal('backupModal');" style="width:100%;background:#e2e8f0;color:#334155;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;margin-bottom:6px;">⚙️ ব্যাকআপ ও প্রোফাইল</button>
+      <button onclick="closeSidebar(); shareNirmanApp();" style="width:100%;background:#059669;color:#fff;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700 !important;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
     </div>
   </aside>
 
@@ -225,7 +226,7 @@
           <div id="shopCashPaidWrap"><label style="color:#16a34a;">💵 নগদ পরিশোধ (ঐচ্ছিক)</label><input type="number" id="sCashPaid" placeholder="0" /></div>
         </div>
         <label>বিবরণ / নোট (ঐচ্ছিক)</label>
-        <input type="text" id="sNote" placeholder="যেমন: শাহ সিমেন্ট / BSRM রড" />
+        <input type="text" id="sNote" placeholder="যেমন: ক্রাউন সিমেন্ট / GPH রড" />
         <button class="btn-primary" style="background:#0284c7;" onclick="saveLedgerEntry('shop')">✅ দোকানের হিসাব সেভ করুন</button>
       </div>
 
@@ -440,7 +441,7 @@
     <div class="modal-box">
       <div class="card-title"><span id="projFormTitle" style="color:#0284c7;">➕ নতুন প্রজেক্ট / মালিক</span><button onclick="closeModal('projectFormModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
       <input type="hidden" id="editProjId" />
-      <label>প্রজেক্ট বা মালিকের নাম *</label><input type="text" id="inProjName" placeholder="যেমন: হাজী আব্দুল করিম" />
+      <label>প্রজেক্ট বা মালিকের নাম *</label><input type="text" id="inProjName" placeholder="যেমন: মেহেমুদ হাসান সুমন" />
       <label>ঠিকানা</label><input type="text" id="inProjAddr" placeholder="যেমন: ধাপ, রংপুর" />
       <label>মোবাইল নম্বর</label><input type="tel" id="inProjPhone" placeholder="017XXXXXXXX" />
       <button class="btn-primary" style="background:#0284c7;" onclick="saveProjectDetails()">💾 সেভ করুন</button>
@@ -480,9 +481,7 @@
           <button class="btn-blue" onclick="restoreFromGoogleDrive()">📥 রিস্টোর করুন</button>
         </div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #86efac;">
-          <button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:700 !important;width:100%;cursor:pointer;margin-bottom:6px;">👤 নাম, ছবি ও পিন (PIN) সেটআপ</button>
-          <button onclick="shareNirmanApp()" style="background:#059669;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:700 !important;width:100%;cursor:pointer;">📤 অ্যাপটি শেয়ার করুন</button>
-        </div>
+          <button type="button" onclick="openUserProfileBox()" style="background:#0284c7;color:#fff;border:none;padding:9px;border-radius:8px;font-size:12px;font-weight:700 !important;width:100%;cursor:pointer;margin-bottom:0;">👤 নাম, ছবি ও পিন (PIN) সেটআপ</button>
       </div>
     </div>
   </div>
@@ -573,7 +572,7 @@
         pEntries: [], lEntries: []
       };
       if (!db.projects || !db.projects.length) db.projects = [{ id: 'p1', name: 'প্রজেক্ট ১', address: '', phone: '' }];
-      if (!db.shops) db.shops = [{ id: 's1', name: 'মেসার্স ভাই ভাই ট্রেডার্স' }];
+      if (!db.shops) db.shops = [{ id: 's1', name: 'মেসার্স সুমন এন্টারপ্রাইজ' }];
       if (!db.mistries) db.mistries = [{ id: 'm1', name: 'প্রধান রাজমিস্ত্রি' }];
       if (!db.sCatObjs || !db.sCatObjs.length) db.sCatObjs = JSON.parse(JSON.stringify(defaultShopCats));
       if (!db.lEntries) db.lEntries = [];
@@ -1476,9 +1475,14 @@
         }
       } catch (e) { alert("রিস্টোর করতে সমস্যা হয়েছে!"); }
     }
-    function shareNirmanApp() {
-      if (navigator.share) navigator.share({ title: "নির্মাণ হিসাব", text: "বাড়ি নির্মাণ, দোকান বাকি, মিস্ত্রি বিল ও স্ট্যান্ডার্ড ক্যালকুলেটর অ্যাপ:", url: window.location.href }).catch(() => {});
-      else { navigator.clipboard.writeText(window.location.href); alert("অ্যাপের লিংক কপি হয়েছে!"); }
+        function shareNirmanApp() {
+      const shareText = "🏗️ বাড়ি নির্মাণের সব হিসাব এখন এক অ্যাপে! রড-সিমেন্টের খরচ, দোকান বাকি, মিস্ত্রি বিল ও বিল্ডিং এস্টিমেট ক্যালকুলেটর—সবকিছু রাখুন আপনার হাতের মুঠোয়। এখনই ব্যবহার করে দেখুন 👇";
+      if (navigator.share) {
+        navigator.share({ title: "নির্মাণ হিসাব - ডিজিটাল কনস্ট্রাকশন খাতা", text: shareText, url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText + "\n" + window.location.href);
+        alert("✅ আকর্ষণীয় শেয়ার মেসেজ ও লিংক কপি হয়েছে!");
+      }
     }
 
     (function() {
