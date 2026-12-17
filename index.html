@@ -403,9 +403,13 @@
             <b id="trTotalCftRes" style="font-size:15px !important;color:#0284c7;">334.83 CFT</b>
           </div>
         </div>
+        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:7px;text-align:center;margin-top:6px;">
+          <div style="font-size:11px;color:#166534;">💰 গাড়ির মালের সর্বমোট দাম</div>
+          <div id="trTotalMoneyRes" style="font-size:16px !important;font-weight:700 !important;color:#15803d;">৳ ১৩,৩৯৩</div>
+        </div>
       </div>
       <div id="cSqftVolRow" class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
-      <div class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
+
         <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট: </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
         <div><span style="font-size:11px;color:#64748b;">ভলিউম (CFT): </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
       </div>
@@ -860,7 +864,7 @@
     }
 
     function calculateStandardEstimate() {
-      if (_calcPart === 'truck') {
+        if (_calcPart === 'truck') {
         const lenFt = (Number(document.getElementById('trLFt')?.value) || 0) + ((Number(document.getElementById('trLIn')?.value) || 0) / 12);
         const widFt = (Number(document.getElementById('trWFt')?.value) || 0) + ((Number(document.getElementById('trWIn')?.value) || 0) / 12);
         const hgtFt = (Number(document.getElementById('trHFt')?.value) || 0) + ((Number(document.getElementById('trHIn')?.value) || 0) / 12);
@@ -869,9 +873,8 @@
         const totalCft = lenFt * widFt * hgtFt;
         const totalPrice = Math.round(totalCft * tRate);
 
-        if (document.getElementById('stTotalSqft')) document.getElementById('stTotalSqft').innerText = (lenFt * widFt).toFixed(2) + ' ft²';
-        if (document.getElementById('stDryVol')) document.getElementById('stDryVol').innerText = totalCft.toFixed(2) + ' CFT';
         if (document.getElementById('trTotalCftRes')) document.getElementById('trTotalCftRes').innerText = totalCft.toFixed(2) + ' CFT';
+        if (document.getElementById('trTotalMoneyRes')) document.getElementById('trTotalMoneyRes').innerText = `৳ ${totalPrice.toLocaleString('bn-BD')}`;
         if (document.getElementById('stTotalCost')) document.getElementById('stTotalCost').innerText = `৳ ${totalPrice.toLocaleString('bn-BD')}`;
         return;
       }
