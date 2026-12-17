@@ -832,8 +832,8 @@
         const tab = document.getElementById('cTab' + key);
         if (tab) tab.classList.toggle('active', part === p);
       });
-      if (document.getElementById('cResultYellowBox')) document.getElementById('cResultYellowBox').style.display = isTruck ? 'none' : 'block';
        const isTruck = (part === 'truck');
+       if (document.getElementById('cResultYellowBox')) document.getElementById('cResultYellowBox').style.display = isTruck ? 'none' : 'block';
       ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap', 'stGrandMatList', 'cSqftVolRow', 'cTipsWrap'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = isTruck ? 'none' : ((id === 'cLabRowWrap') ? 'flex' : ((id === 'cMarketRatesWrap' || id === 'stGrandMatList' || id === 'cTipsWrap') ? 'block' : 'grid'));
