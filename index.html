@@ -323,14 +323,16 @@
     <div class="modal-box">
       <div class="card-title" style="color:#c2410c;"><span>🧮 স্ট্যান্ডার্ড নির্মাণ ক্যালকুলেটর</span><button onclick="closeModal('calcModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
 
-      <div class="sub-tabs">
+         <div class="sub-tabs" style="grid-template-columns:repeat(5,1fr);">
         <button class="sub-btn active" id="cTabSlab" onclick="switchCalcPart('slab')">🏢 ছাদ</button>
         <button class="sub-btn" id="cTabCol" onclick="switchCalcPart('col')">🏛️ কলাম</button>
         <button class="sub-btn" id="cTabBeam" onclick="switchCalcPart('beam')">📏 বিম</button>
         <button class="sub-btn" id="cTabBrick" onclick="switchCalcPart('brick')">🧱 ইট</button>
+        <button class="sub-btn" id="cTabTruck" onclick="switchCalcPart('truck')">🚚 গাড়ি</button>
       </div>
 
-      <div class="grid-2">
+
+        <div id="cRatioRow" class="grid-2">
         <div>
           <label>মসলার অনুপাত (Ratio)</label>
           <select id="calcRatio" onchange="calculateStandardEstimate()">
@@ -367,12 +369,37 @@
         <div><label>উচ্চতা (ফুট)</label><input type="number" id="wkH" value="10" oninput="calculateStandardEstimate()" /></div>
         <div><label>গাঁথুনি (ইঞ্চি)</label><select id="wkT" onchange="calculateStandardEstimate()"><option value="5">৫ ইঞ্চি</option><option value="10">১০ ইঞ্চি</option></select></div>
       </div>
+      
+      <div id="cInputTruck" style="display:none;background:#f8fafc;padding:7px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;">
+        <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px;align-items:center;margin-bottom:5px;">
+          <b style="font-size:12px;color:#334155;">📏 দৈর্ঘ্য:</b>
+          <input type="number" id="trLFt" value="14" placeholder="ফুট" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+          <input type="number" id="trLIn" value="0" placeholder="ইঞ্চি" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+        </div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px;align-items:center;margin-bottom:5px;">
+          <b style="font-size:12px;color:#334155;">📐 প্রস্থ:</b>
+          <input type="number" id="trWFt" value="7" placeholder="ফুট" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+          <input type="number" id="trWIn" value="0" placeholder="ইঞ্চি" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+        </div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px;align-items:center;margin-bottom:7px;">
+          <b style="font-size:12px;color:#334155;">⬆️ উচ্চতা:</b>
+          <input type="number" id="trHFt" value="3" placeholder="ফুট" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+          <input type="number" id="trHIn" value="5" placeholder="ইঞ্চি" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+        </div>
+        <div class="grid-2" style="background:#f0f9ff;padding:6px 8px;border-radius:8px;border:1px solid #bae6fd;">
+          <div><label style="color:#0369a1;">প্রতি CFT দর (৳)</label><input type="number" id="trRate" value="40" oninput="calculateStandardEstimate()" style="margin-bottom:0;" /></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;">
+            <span style="font-size:11px;color:#0369a1;">মোট মাল (CFT)</span>
+            <b id="trTotalCftRes" style="font-size:15px !important;color:#0284c7;">334.83 CFT</b>
+          </div>
+        </div>
+      </div>
 
       <div class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
         <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট: </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
         <div><span style="font-size:11px;color:#64748b;">ভলিউম: </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
       </div>
-
+      <div id="cMarketRatesWrap">
       <div style="font-size:12px;font-weight:700 !important;color:#475569;margin:3px 0;">বাজার দর (প্রতি একক ৳):</div>
       <div class="grid-3">
         <div><label>রড (কেজি)</label><input type="number" id="stRateRod" value="95" oninput="calculateStandardEstimate()" /></div>
@@ -382,16 +409,16 @@
         <div><label>ইট (প্রতি পিস)</label><input type="number" id="stRateBrick" value="12" oninput="calculateStandardEstimate()" /></div>
         <div><label id="lblCalcMistryRate">মিস্ত্রি (Sq.ft ৳)</label><input type="number" id="stRateLab" value="220" oninput="calculateStandardEstimate()" /></div>
       </div>
-
+    </div>
       <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px;margin-top:2px;">
-        <div class="grid-2" style="margin-bottom:6px;">
+         <div id="cMatGridWrap" class="grid-2" style="margin-bottom:6px;">
           <div class="stat-box" id="boxResRod" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="stResRod" class="stat-val blue">0 কেজি</div><div id="stCostRod" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="stResCem" class="stat-val orange">0 বস্তা</div><div id="stCostCem" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="stResSand" class="stat-val purple">0 CFT</div><div id="stCostSand" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" id="boxResStone" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="stResStone" class="stat-val">0 CFT</div><div id="stCostStone" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" id="boxResBrick" style="background:#fff;display:none;grid-column:span 2;"><div class="stat-lbl">🧱 মোট ইট</div><div id="stResBrick" class="stat-val red">0 পিস</div><div id="stCostBrick" style="font-size:11px;color:#475569;">৳ 0</div></div>
         </div>
-        <div style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
+         <div id="cLabRowWrap" style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
           <span>👷 মিস্ত্রি ও সাটারিং মজুরি:</span>
           <b id="stCostLab" style="color:#0f172a;">৳ 0</b>
         </div>
