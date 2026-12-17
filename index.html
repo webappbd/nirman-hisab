@@ -404,6 +404,7 @@
           </div>
         </div>
       </div>
+      <div id="cSqftVolRow" class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
       <div class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
         <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট: </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
         <div><span style="font-size:11px;color:#64748b;">ভলিউম (CFT): </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
@@ -450,7 +451,8 @@
           <b>📦 সবগুলো মিলিয়ে সর্বমোট মালামাল ও খরচ:</b> হিসাব হচ্ছে...
         </div>
       </div>
-
+        
+      <div id="cTipsWrap" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin-top:7px;font-size:10.5px;color:#475569;line-height:1.45;">
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin-top:7px;font-size:10.5px;color:#475569;line-height:1.45;">
         <b style="color:#0f172a;">💡 বাস্তবসম্মত টিপস:</b><br>
         • <b>১–২ তলা বাড়ি:</b> কলামে ১.৫%–২.০% রড ও ৫% অপচয় (Wastage) দিন।<br>
@@ -827,11 +829,12 @@
         if (tab) tab.classList.toggle('active', part === p);
       });
 
-      const isTruck = (part === 'truck');
-      ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap', 'stGrandMatList'].forEach(id => {
+       const isTruck = (part === 'truck');
+      ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap', 'stGrandMatList', 'cSqftVolRow', 'cTipsWrap'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.style.display = isTruck ? 'none' : (id === 'cLabRowWrap' ? 'flex' : (id === 'cMarketRatesWrap' || id === 'stGrandMatList' ? 'block' : 'grid'));
+        if (el) el.style.display = isTruck ? 'none' : ((id === 'cLabRowWrap') ? 'flex' : ((id === 'cMarketRatesWrap' || id === 'stGrandMatList' || id === 'cTipsWrap') ? 'block' : 'grid'));
       });
+
 
       if (!isTruck) {
         const ratioSel = document.getElementById('calcRatio');
