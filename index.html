@@ -323,7 +323,7 @@
     <div class="modal-box">
       <div class="card-title" style="color:#c2410c;"><span>🧮 স্ট্যান্ডার্ড নির্মাণ ক্যালকুলেটর</span><button onclick="closeModal('calcModal')" style="border:none;background:#fee2e2;color:#dc2626;border-radius:6px;padding:4px 9px;">✕</button></div>
 
-         <div class="sub-tabs" style="grid-template-columns:repeat(5,1fr);">
+      <div class="sub-tabs" style="grid-template-columns:repeat(5,1fr);">
         <button class="sub-btn active" id="cTabSlab" onclick="switchCalcPart('slab')">🏢 ছাদ</button>
         <button class="sub-btn" id="cTabCol" onclick="switchCalcPart('col')">🏛️ কলাম</button>
         <button class="sub-btn" id="cTabBeam" onclick="switchCalcPart('beam')">📏 বিম</button>
@@ -331,8 +331,7 @@
         <button class="sub-btn" id="cTabTruck" onclick="switchCalcPart('truck')">🚚 গাড়ি</button>
       </div>
 
-
-        <div id="cRatioRow" class="grid-2">
+      <div id="cRatioRow" class="grid-2">
         <div>
           <label>মসলার অনুপাত (Ratio)</label>
           <select id="calcRatio" onchange="calculateStandardEstimate()">
@@ -343,6 +342,17 @@
         <div>
           <label>সংখ্যা / তলা (Nos)</label>
           <input type="number" id="calcNos" value="1" min="1" oninput="calculateStandardEstimate()" />
+        </div>
+      </div>
+
+      <div id="cSteelWasteRow" class="grid-2">
+        <div>
+          <label>রডের হার (Steel %)</label>
+          <input type="number" id="stSteelPct" value="1.0" step="0.1" oninput="calculateStandardEstimate()" />
+        </div>
+        <div>
+          <label>অপচয় / বাড়তি (Wastage %)</label>
+          <input type="number" id="stWastePct" value="5" min="0" max="20" oninput="calculateStandardEstimate()" />
         </div>
       </div>
 
@@ -369,7 +379,7 @@
         <div><label>উচ্চতা (ফুট)</label><input type="number" id="wkH" value="10" oninput="calculateStandardEstimate()" /></div>
         <div><label>গাঁথুনি (ইঞ্চি)</label><select id="wkT" onchange="calculateStandardEstimate()"><option value="5">৫ ইঞ্চি</option><option value="10">১০ ইঞ্চি</option></select></div>
       </div>
-      
+
       <div id="cInputTruck" style="display:none;background:#f8fafc;padding:7px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;">
         <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px;align-items:center;margin-bottom:5px;">
           <b style="font-size:12px;color:#334155;">📏 দৈর্ঘ্য:</b>
@@ -394,50 +404,61 @@
           </div>
         </div>
       </div>
-
       <div class="grid-2" style="background:#f8fafc;padding:6px 8px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:7px;text-align:center;">
         <div><span style="font-size:11px;color:#64748b;">মোট বর্গফুট: </span><b id="stTotalSqft" style="font-size:13px;color:#ea580c;">0 ft²</b></div>
-        <div><span style="font-size:11px;color:#64748b;">ভলিউম: </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
+        <div><span style="font-size:11px;color:#64748b;">ভলিউম (CFT): </span><b id="stDryVol" style="font-size:13px;color:#0284c7;">0 CFT</b></div>
       </div>
+
       <div id="cMarketRatesWrap">
-      <div style="font-size:12px;font-weight:700 !important;color:#475569;margin:3px 0;">বাজার দর (প্রতি একক ৳):</div>
-      <div class="grid-3">
-        <div><label>রড (কেজি)</label><input type="number" id="stRateRod" value="95" oninput="calculateStandardEstimate()" /></div>
-        <div><label>সিমেন্ট (বস্তা)</label><input type="number" id="stRateCem" value="530" oninput="calculateStandardEstimate()" /></div>
-        <div><label>বালু (CFT)</label><input type="number" id="stRateSand" value="40" oninput="calculateStandardEstimate()" /></div>
-        <div><label>পাথর/খোয়া (CFT)</label><input type="number" id="stRateStone" value="145" oninput="calculateStandardEstimate()" /></div>
-        <div><label>ইট (প্রতি পিস)</label><input type="number" id="stRateBrick" value="12" oninput="calculateStandardEstimate()" /></div>
-        <div><label id="lblCalcMistryRate">মিস্ত্রি (Sq.ft ৳)</label><input type="number" id="stRateLab" value="220" oninput="calculateStandardEstimate()" /></div>
+        <div style="font-size:12px;font-weight:700 !important;color:#475569;margin:3px 0;">বাজার দর (প্রতি একক ৳):</div>
+        <div class="grid-3">
+          <div><label>রড (কেজি)</label><input type="number" id="stRateRod" value="95" oninput="calculateStandardEstimate()" /></div>
+          <div><label>সিমেন্ট (বস্তা)</label><input type="number" id="stRateCem" value="530" oninput="calculateStandardEstimate()" /></div>
+          <div><label>বালু (CFT)</label><input type="number" id="stRateSand" value="40" oninput="calculateStandardEstimate()" /></div>
+          <div><label>পাথর/খোয়া (CFT)</label><input type="number" id="stRateStone" value="145" oninput="calculateStandardEstimate()" /></div>
+          <div><label>ইট (প্রতি পিস)</label><input type="number" id="stRateBrick" value="12" oninput="calculateStandardEstimate()" /></div>
+          <div>
+            <label>মিস্ত্রি (৳)</label>
+            <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:3px;">
+              <input type="number" id="stRateLab" value="220" oninput="calculateStandardEstimate()" style="margin-bottom:0;" />
+              <select id="stLabUnit" onchange="calculateStandardEstimate()" style="padding:5px 2px;margin-bottom:0;font-size:11px !important;">
+                <option value="sqft">/ Sq.ft</option>
+                <option value="cft">/ CFT</option>
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+
       <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px;margin-top:2px;">
-         <div id="cMatGridWrap" class="grid-2" style="margin-bottom:6px;">
+        <div id="cMatGridWrap" class="grid-2" style="margin-bottom:6px;">
           <div class="stat-box" id="boxResRod" style="background:#fff;"><div class="stat-lbl">🔩 রড</div><div id="stResRod" class="stat-val blue">0 কেজি</div><div id="stCostRod" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" style="background:#fff;"><div class="stat-lbl">🧱 সিমেন্ট</div><div id="stResCem" class="stat-val orange">0 বস্তা</div><div id="stCostCem" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" style="background:#fff;"><div class="stat-lbl">⏳ বালু</div><div id="stResSand" class="stat-val purple">0 CFT</div><div id="stCostSand" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" id="boxResStone" style="background:#fff;"><div class="stat-lbl">🪨 পাথর / খোয়া</div><div id="stResStone" class="stat-val">0 CFT</div><div id="stCostStone" style="font-size:11px;color:#475569;">৳ 0</div></div>
           <div class="stat-box" id="boxResBrick" style="background:#fff;display:none;grid-column:span 2;"><div class="stat-lbl">🧱 মোট ইট</div><div id="stResBrick" class="stat-val red">0 পিস</div><div id="stCostBrick" style="font-size:11px;color:#475569;">৳ 0</div></div>
         </div>
-         <div id="cLabRowWrap" style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
+        <div id="cLabRowWrap" style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;font-size:12px;">
           <span>👷 মিস্ত্রি ও সাটারিং মজুরি:</span>
           <b id="stCostLab" style="color:#0f172a;">৳ 0</b>
         </div>
-        <div class="grid-2">
-          <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:6px;text-align:center;">
-            <div style="font-size:10px;color:#166534;">এই অংশের মোট খরচ</div>
-            <div id="stTotalCost" style="font-size:14.5px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
-          </div>
-             <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:8px;padding:6px;text-align:center;">
-            <div style="font-size:10px;color:#0369a1;">সবগুলো একত্রে সর্বমোট</div>
-            <div id="stGrandAllCost" style="font-size:14.5px !important;font-weight:700 !important;color:#0284c7;">৳ 0</div>
-          </div>
+        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:7px;text-align:center;">
+          <div style="font-size:11px;color:#166534;">💰 এই অংশের মোট খরচ</div>
+          <div id="stTotalCost" style="font-size:15.5px !important;font-weight:700 !important;color:#15803d;">৳ 0</div>
         </div>
-        <div id="stGrandMatList" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:11px;color:#0369a1;line-height:1.5;">
-          <b>📦 সবগুলো মিলিয়ে মোট মালামাল:</b> হিসাব হচ্ছে...
+        <div id="stGrandMatList" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;margin-top:6px;font-size:11.5px;color:#0f172a;line-height:1.6;">
+          <b>📦 সবগুলো মিলিয়ে সর্বমোট মালামাল ও খরচ:</b> হিসাব হচ্ছে...
         </div>
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;margin-top:7px;font-size:10.5px;color:#475569;line-height:1.45;">
+        <b style="color:#0f172a;">💡 বাস্তবসম্মত টিপস:</b><br>
+        • <b>১–২ তলা বাড়ি:</b> কলামে ১.৫%–২.০% রড ও ৫% অপচয় (Wastage) দিন।<br>
+        • <b>৩–৫ তলা বাড়ি:</b> কলামে ২.৫%–৩.০% রড ও ৫% অপচয় দিন।
       </div>
     </div>
   </div>
+
   <!-- TRANSACTION EDIT MODAL -->
   <div id="editTxModal" class="modal" onclick="if(event.target===this)closeModal('editTxModal')">
     <div class="modal-box">
@@ -788,14 +809,15 @@
     }
     applyUserRole();
 
-    let _calcPart = 'slab';
+        let _calcPart = 'slab';
     const _calcGrandStore = {
       slab: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
       col:  { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
       beam: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
       brick:{ cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 }
     };
-        function switchCalcPart(part) {
+
+    function switchCalcPart(part) {
       _calcPart = part;
       ['slab', 'col', 'beam', 'brick', 'truck'].forEach(p => {
         const key = p.charAt(0).toUpperCase() + p.slice(1);
@@ -806,9 +828,9 @@
       });
 
       const isTruck = (part === 'truck');
-      ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap'].forEach(id => {
+      ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap', 'stGrandMatList'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.style.display = isTruck ? 'none' : (id === 'cLabRowWrap' ? 'flex' : (id === 'cMarketRatesWrap' ? 'block' : 'grid'));
+        if (el) el.style.display = isTruck ? 'none' : (id === 'cLabRowWrap' ? 'flex' : (id === 'cMarketRatesWrap' || id === 'stGrandMatList' ? 'block' : 'grid'));
       });
 
       if (!isTruck) {
