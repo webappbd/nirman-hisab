@@ -795,37 +795,70 @@
       beam: { cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 },
       brick:{ cost: 0, rod: 0, cem: 0, sand: 0, stone: 0, brick: 0, lab: 0 }
     };
-    function switchCalcPart(part) {
+        function switchCalcPart(part) {
       _calcPart = part;
-      ['slab', 'col', 'beam', 'brick'].forEach(p => {
+      ['slab', 'col', 'beam', 'brick', 'truck'].forEach(p => {
         const key = p.charAt(0).toUpperCase() + p.slice(1);
         const inp = document.getElementById('cInput' + key);
-        if (inp) inp.style.display = (part === p) ? 'grid' : 'none';
+        if (inp) inp.style.display = (part === p) ? (p === 'truck' ? 'block' : 'grid') : 'none';
         const tab = document.getElementById('cTab' + key);
         if (tab) tab.classList.toggle('active', part === p);
       });
 
-      const ratioSel = document.getElementById('calcRatio');
-      if (part === 'brick') {
-        ratioSel.innerHTML = '<option value="1:4">১ : ৪ (৫" দেয়াল)</option><option value="1:5" selected>১ : ৫ (১০" দেয়াল)</option>';
-        document.getElementById('lblCalcMistryRate').innerText = 'গাঁথুনি মিস্ত্রি (Sq.ft ৳)';
-        document.getElementById('stRateLab').value = 35;
-      } else {
-        ratioSel.innerHTML = '<option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম)</option><option value="1:2:4">১ : ২ : ৪ (ছাদ ঢালাই)</option>';
-        ratioSel.value = part === 'slab' ? '1:2:4' : '1:1.5:3';
-        document.getElementById('lblCalcMistryRate').innerText = 'মিস্ত্রি (Sq.ft ৳)';
-        document.getElementById('stRateLab').value = 220;
+      const isTruck = (part === 'truck');
+      ['cRatioRow', 'cSteelWasteRow', 'cMarketRatesWrap', 'cMatGridWrap', 'cLabRowWrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = isTruck ? 'none' : (id === 'cLabRowWrap' ? 'flex' : (id === 'cMarketRatesWrap' ? 'block' : 'grid'));
+      });
+
+      if (!isTruck) {
+        const ratioSel = document.getElementById('calcRatio');
+        const steelInp = document.getElementById('stSteelPct');
+        const labUnitSel = document.getElementById('stLabUnit');
+        if (part === 'brick') {
+          ratioSel.innerHTML = '<option value="1:4">১ : ৪ (৫" দেয়াল)</option><option value="1:5" selected>১ : ৫ (১০" দেয়াল)</option>';
+          if (labUnitSel) labUnitSel.value = 'sqft';
+          document.getElementById('stRateLab').value = 35;
+          if (steelInp) { steelInp.value = 0; steelInp.disabled = true; }
+        } else {
+          ratioSel.innerHTML = '<option value="1:1.5:3">১ : ১.৫ : ৩ (কলাম/বিম)</option><option value="1:2:4">১ : ২ : ৪ (ছাদ ঢালাই)</option>';
+          ratioSel.value = part === 'slab' ? '1:2:4' : '1:1.5:3';
+          if (labUnitSel) labUnitSel.value = (part === 'slab') ? 'sqft' : 'cft';
+          document.getElementById('stRateLab').value = (part === 'slab') ? 220 : 85;
+          if (steelInp) {
+            steelInp.disabled = false;
+            steelInp.value = part === 'slab' ? '1.0' : (part === 'col' ? '2.5' : '1.8');
+          }
+        }
       }
       calculateStandardEstimate();
     }
-    
+
     function calculateStandardEstimate() {
+      if (_calcPart === 'truck') {
+        const lenFt = (Number(document.getElementById('trLFt')?.value) || 0) + ((Number(document.getElementById('trLIn')?.value) || 0) / 12);
+        const widFt = (Number(document.getElementById('trWFt')?.value) || 0) + ((Number(document.getElementById('trWIn')?.value) || 0) / 12);
+        const hgtFt = (Number(document.getElementById('trHFt')?.value) || 0) + ((Number(document.getElementById('trHIn')?.value) || 0) / 12);
+        const tRate = Number(document.getElementById('trRate')?.value) || 0;
+
+        const totalCft = lenFt * widFt * hgtFt;
+        const totalPrice = Math.round(totalCft * tRate);
+
+        if (document.getElementById('stTotalSqft')) document.getElementById('stTotalSqft').innerText = (lenFt * widFt).toFixed(2) + ' ft²';
+        if (document.getElementById('stDryVol')) document.getElementById('stDryVol').innerText = totalCft.toFixed(2) + ' CFT';
+        if (document.getElementById('trTotalCftRes')) document.getElementById('trTotalCftRes').innerText = totalCft.toFixed(2) + ' CFT';
+        if (document.getElementById('stTotalCost')) document.getElementById('stTotalCost').innerText = `৳ ${totalPrice.toLocaleString('bn-BD')}`;
+        return;
+      }
+
       const nos = Number(document.getElementById('calcNos')?.value) || 1;
       const ratioStr = document.getElementById('calcRatio')?.value || '1:2:4';
       const parts = ratioStr.split(':').map(Number);
       const sumRatio = parts.reduce((a, b) => a + b, 0) || 1;
+      const steelPct = (Number(document.getElementById('stSteelPct')?.value) || 0) / 100;
+      const wasteMult = 1 + ((Number(document.getElementById('stWastePct')?.value) || 0) / 100);
 
-      let wetVol = 0, totalSqft = 0, steelPct = 0.01;
+      let wetVol = 0, totalSqft = 0;
       let cemBags = 0, sandCft = 0, stoneCft = 0, rodKg = 0, brickPcs = 0;
 
       if (_calcPart === 'brick') {
@@ -835,9 +868,9 @@
         totalSqft = wl * wh * nos;
         wetVol = totalSqft * wt;
         const dryMortar = wetVol * 0.35;
-        brickPcs = Math.ceil(wetVol * 12);
-        cemBags = Math.ceil(((dryMortar * parts[0]) / sumRatio) / 1.25);
-        sandCft = Math.ceil((dryMortar * parts[1]) / sumRatio);
+        brickPcs = Math.ceil(wetVol * 12 * wasteMult);
+        cemBags = Math.ceil((((dryMortar * parts[0]) / sumRatio) / 1.25) * wasteMult);
+        sandCft = Math.ceil(((dryMortar * parts[1]) / sumRatio) * wasteMult);
 
         document.getElementById('stTotalSqft').innerText = Math.round(totalSqft).toLocaleString('bn-BD') + ' ft²';
         document.getElementById('stDryVol').innerText = wetVol.toFixed(1) + ' CFT';
@@ -848,46 +881,50 @@
         document.getElementById('boxResRod').style.display = 'block';
         document.getElementById('boxResStone').style.display = 'block';
         document.getElementById('boxResBrick').style.display = 'none';
-
         if (_calcPart === 'slab') {
           const l = Number(document.getElementById('sLen')?.value) || 0;
           const w = Number(document.getElementById('sWid')?.value) || 0;
           const t = (Number(document.getElementById('sThick')?.value) || 0) / 12;
           totalSqft = l * w * nos;
           wetVol = totalSqft * t;
-          steelPct = 0.01;
         } else if (_calcPart === 'col') {
           const cw = (Number(document.getElementById('colW')?.value) || 0) / 12;
           const cd = (Number(document.getElementById('colD')?.value) || 0) / 12;
           const ch = Number(document.getElementById('colH')?.value) || 0;
           wetVol = cw * cd * ch * nos;
           totalSqft = 2 * (cw + cd) * ch * nos;
-          steelPct = 0.025;
         } else {
           const bl = Number(document.getElementById('bmL')?.value) || 0;
           const bw = (Number(document.getElementById('bmW')?.value) || 0) / 12;
           const bd = (Number(document.getElementById('bmD')?.value) || 0) / 12;
           wetVol = bl * bw * bd * nos;
           totalSqft = (bw + 2 * bd) * bl * nos;
-          steelPct = 0.018;
         }
 
         const dryVol = wetVol * 1.54;
         document.getElementById('stTotalSqft').innerText = Math.round(totalSqft).toLocaleString('bn-BD') + ' ft²';
         document.getElementById('stDryVol').innerText = dryVol.toFixed(1) + ' CFT';
 
-        cemBags = Math.ceil(((dryVol * parts[0]) / sumRatio) / 1.25);
-        sandCft = Math.ceil((dryVol * parts[1]) / sumRatio);
-        stoneCft = Math.ceil((dryVol * parts[2]) / sumRatio);
-        rodKg = Math.ceil(wetVol * steelPct * 222);
+        cemBags = Math.ceil((((dryVol * parts[0]) / sumRatio) / 1.25) * wasteMult);
+        sandCft = Math.ceil(((dryVol * parts[1]) / sumRatio) * wasteMult);
+        stoneCft = Math.ceil(((dryVol * parts[2]) / sumRatio) * wasteMult);
+        rodKg = Math.ceil(wetVol * steelPct * 222 * wasteMult);
       }
 
-      const cRod = rodKg * (Number(document.getElementById('stRateRod')?.value) || 0);
-      const cCem = cemBags * (Number(document.getElementById('stRateCem')?.value) || 0);
-      const cSand = sandCft * (Number(document.getElementById('stRateSand')?.value) || 0);
-      const cStone = stoneCft * (Number(document.getElementById('stRateStone')?.value) || 0);
-      const cBrick = brickPcs * (Number(document.getElementById('stRateBrick')?.value) || 0);
-      const cLab = Math.ceil(totalSqft * (Number(document.getElementById('stRateLab')?.value) || 0));
+      const rRod = Number(document.getElementById('stRateRod')?.value) || 0;
+      const rCem = Number(document.getElementById('stRateCem')?.value) || 0;
+      const rSand = Number(document.getElementById('stRateSand')?.value) || 0;
+      const rStone = Number(document.getElementById('stRateStone')?.value) || 0;
+      const rBrick = Number(document.getElementById('stRateBrick')?.value) || 0;
+
+      const cRod = rodKg * rRod;
+      const cCem = cemBags * rCem;
+      const cSand = sandCft * rSand;
+      const cStone = stoneCft * rStone;
+      const cBrick = brickPcs * rBrick;
+      const labUnit = document.getElementById('stLabUnit')?.value || 'sqft';
+      const labBaseQty = (labUnit === 'cft') ? wetVol : totalSqft;
+      const cLab = Math.ceil(labBaseQty * (Number(document.getElementById('stRateLab')?.value) || 0));
 
       const partTotal = cRod + cCem + cSand + cStone + cBrick + cLab;
       _calcGrandStore[_calcPart] = { cost: partTotal, rod: rodKg, cem: cemBags, sand: sandCft, stone: stoneCft, brick: brickPcs, lab: cLab };
@@ -914,13 +951,6 @@
       const gBrick = allParts.reduce((a, b) => a + b.brick, 0);
       const gLab = allParts.reduce((a, b) => a + b.lab, 0);
 
-      document.getElementById('stGrandAllCost').innerText = `৳ ${gCost.toLocaleString('bn-BD')}`;
-          const rRod = Number(document.getElementById('stRateRod')?.value) || 0;
-      const rCem = Number(document.getElementById('stRateCem')?.value) || 0;
-      const rSand = Number(document.getElementById('stRateSand')?.value) || 0;
-      const rStone = Number(document.getElementById('stRateStone')?.value) || 0;
-      const rBrick = Number(document.getElementById('stRateBrick')?.value) || 0;
-
       const gMatBox = document.getElementById('stGrandMatList');
       if (gMatBox) {
         let rowsHtml = `<div style="font-weight:700 !important;color:#0369a1;margin-bottom:4px;border-bottom:1px dashed #bae6fd;padding-bottom:3px;">📦 সবগুলো মিলিয়ে সর্বমোট মালামাল ও খরচ:</div>`;
@@ -932,9 +962,11 @@
           rowsHtml += `<div style="display:flex;justify-content:space-between;"><span>🧱 ইট (${gBrick.toLocaleString('bn-BD')} পিস)</span><b>৳ ${(gBrick * rBrick).toLocaleString('bn-BD')}</b></div>`;
         }
         rowsHtml += `<div style="display:flex;justify-content:space-between;border-top:1px dashed #bae6fd;margin-top:3px;padding-top:3px;color:#0284c7;"><span>👷 মোট মিস্ত্রি মজুরি</span><b>৳ ${gLab.toLocaleString('bn-BD')}</b></div>`;
+        rowsHtml += `<div style="display:flex;justify-content:space-between;background:#dcfce7;padding:4px 6px;border-radius:6px;margin-top:4px;color:#15803d;font-weight:700 !important;"><span>💰 সবগুলো একত্রে সর্বমোট</span><b>৳ ${gCost.toLocaleString('bn-BD')}</b></div>`;
         gMatBox.innerHTML = rowsHtml;
       }
     }
+
     
     function toggleLaborInputs() {
       const isL = document.getElementById('pType').value === 'labor';
