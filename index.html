@@ -89,16 +89,38 @@
     .bottom-nav { z-index: 900 !important; display: grid !important; }
     .modal { z-index: 10000 !important; }
     
-    /* ক্যালকুলেটর সম্পূর্ণ স্ক্রিন জুড়ে (Full Screen) দেখানোর জন্য */
-       #calcModal .modal-box {
+     /* সব মোবাইল, ট্যাবলেট ও ল্যাপটপ রেজোলিউশনের সাথে অটো-অ্যাডজাস্ট */
+    .bottom-nav { z-index: 90 !important; display: grid !important; }
+    .modal { z-index: 99999 !important; padding: 10px !important; }
+    .modal-box { max-height: 92dvh !important; padding: 12px !important; }
+    #stLabUnit { padding: 4px 1px !important; font-size: 10.5px !important; text-align: center; }
+
+    #calcModal {
+      padding: 0 !important;
+      background: #f1f5f9 !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+    }
+    #calcModal .modal-box {
       width: 100% !important;
-      max-width: 100% !important;
+      max-width: 650px !important;
+      margin: 0 auto !important;
       height: 100dvh !important;
       max-height: 100dvh !important;
       border-radius: 0 !important;
-      padding: 48px 14px 30px 14px !important;
-      box-shadow: none !important;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px)) 14px !important;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08) !important;
     }
+
+    @media (max-width: 480px) {
+      .hdr-title { font-size: 14.5px !important; }
+      .hdr-sub { font-size: 9.5px !important; }
+      .role-pill { padding: 4px 6px !important; font-size: 10.5px !important; }
+      .calc-hdr-btn { padding: 3px 5px !important; font-size: 13px !important; }
+      .sub-btn { font-size: 11px !important; padding: 5px 2px !important; }
+      #calcModal .modal-box { padding-left: 10px !important; padding-right: 10px !important; }
+    }
+
 
   </style>
 </head>
