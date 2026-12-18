@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nirman Hisab - নির্মাণ হিসাব</title>
   <meta property="og:title" content="Nirman Hisab - নির্মাণ হিসাব" />
-  <meta property="og:description" content="বাড়ির মালিক, কন্ট্রাক্টর ও সাইট ইঞ্জিনিয়ারদের প্রতিদিনের হিসাব রাখতে ব্যবহার করুন 'নির্মাণ হিসাব' অ্যাপ।" />
+  <meta property="og:description" content="🏗️ কনস্ট্রাকশন কাজের সব হিসাব এখন এক অ্যাপ" />
   <meta property="og:image" content="https://github.io" />
   <meta property="og:url" content="https://github.io" />
   <link rel="manifest" href="./manifest.json" />
@@ -44,7 +44,7 @@
     .sb-foot { padding: 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
 
     .container { max-width: 540px; margin: 0 auto; padding: 2px 10px 10px 10px !important; }
-    .card { background: #fff; border-radius: 11px; padding: 9px 11px !important; margin-bottom: 5px !important; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .card { background: #fff; border-radius: 11px; padding: 8px 10px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .card-title { font-size: 14.5px !important; font-weight: 700 !important; margin-bottom: 5px !important; display: flex; justify-content: space-between; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
@@ -1605,16 +1605,16 @@
            function ShareNirmanHisabApp() {
       const cleanUrl = window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
       const shareText =
-        "🏗️ কনস্ট্রাকশন কাজের সব হিসাব এখন এক স্মার্ট অ্যাপে!\n\n" +
+        "🏗️ কনস্ট্রাকশন কাজের সব হিসাব এখন এক অ্যাপে!\n\n" +
         "বাড়ির মালিক, কন্ট্রাক্টর ও সাইট ইঞ্জিনিয়ারদের প্রতিদিনের হিসাব রাখতে ব্যবহার করুন 'নির্মাণ হিসাব' অ্যাপ:\n" +
         "✅ মালিক ও কন্ট্রাক্টর আলাদা মোড\n" +
         "✅ দোকানের মাল ক্রয়, বাকি ও মোট মালামালের হিসাব\n" +
         "✅ মিস্ত্রি ও লেবার বিল এবং PDF/Excel রিপোর্ট\n" +
-        "✅ ছাদ, কলাম, বিম ও ইটের স্ট্যান্ডার্ড ক্যালকুলেটর\n\n" +
+        "✅ ছাদ, কলাম, বিম, ইট ও CFT এর স্ট্যান্ডার্ড ক্যালকুলেটর\n\n" +
         "এখনি ব্যবহার করে দেখুন 👇";
 
       if (navigator.share) {
-        navigator.share({ title: "নির্মাণ হিসাব - কনস্ট্রাকশন ও এস্টিমেট অ্যাপ", text: shareText, url: cleanUrl }).catch(() => {});
+        navigator.share({ title: "নির্মাণ হিসাব = আমার বাড়ি-আমার হিসাব", text: shareText, url: cleanUrl }).catch(() => {});
       } else {
         navigator.clipboard.writeText(shareText + "\n" + cleanUrl);
         alert("✅ শেয়ার মেসেজ ও পরিষ্কার লিংক কপি হয়েছে!");
