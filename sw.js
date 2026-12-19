@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nirman-hisab-fast-v6.9';
+const CACHE_NAME = 'nirman-hisab-fast-v7.2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -15,14 +15,16 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// আগে ফোনের ক্যাশ থেকে তাৎক্ষণিক ওপেন হবে, আর ব্যাকগ্রাউন্ডে আপডেট হবে
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = e.request.url;
+  if (url.includes('https://google.com') || url.includes('https://googleapis.com') || url.includes('https://googleapis.com')) return;
+
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const networkFetch = fetch(e.request)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && (res.status === 200 || res.type === 'opaque')) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
           }
