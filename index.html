@@ -98,11 +98,11 @@
       .card { box-shadow: none; border: none; padding: 0; }
       .print-only-hdr { display: block !important; text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 12px; }
     }
-    .bottom-nav { z-index: 900 !important; display: grid !important; }
+    . { z-index: 900 !important; display: grid !important; }
     .modal { z-index: 10000 !important; }
     
      /* সব মোবাইল, ট্যাবলেট ও ল্যাপটপ রেজোলিউশনের সাথে অটো-অ্যাডজাস্ট */
-    .bottom-nav { z-index: 90 !important; display: grid !important; }
+    . { z-index: 90 !important; display: grid !important; }
     .modal { z-index: 99999 !important; padding: 10px !important; }
     .modal-box { max-height: 92dvh !important; padding: 12px !important; }
     #stLabUnit { padding: 4px 1px !important; font-size: 10.5px !important; text-align: center; }
@@ -618,18 +618,22 @@
     </div>
   </div>
 </div>
-       <!-- সব ট্যাবে নিচের নেভিগেশন বারের ঠিক ওপরে ফিক্সড বিজ্ঞাপন ব্যানার -->
+  <!-- সব ট্যাবে নিচের নেভিগেশন বারের ঠিক ওপরে ফিক্সড বিজ্ঞাপন ব্যানার -->
   <div id="sponsorBannerWrap">
     <div id="sponsorBannerCard">
+      <img id="spImg" src="./icon.png" alt="Logo" style="width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #bae6fd;background:#fff;flex-shrink:0;" />
       <div style="min-width:0;flex:1;">
         <div style="display:flex;align-items:center;gap:5px;margin-bottom:1px;">
           <span id="spTag" style="font-size:9px;background:#0284c7;color:#fff;padding:1px 5px;border-radius:4px;font-weight:700 !important;">সহযোগী প্রতিষ্ঠান</span>
           <span id="spDots" style="font-size:9.5px;color:#0284c7;">● ○ ○</span>
         </div>
         <div id="spTitle" style="font-size:12.5px !important;font-weight:700 !important;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">মেসার্স সুমন এন্টারপ্রাইজ</div>
-        <div id="spDesc" style="font-size:10.5px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">রড, সিমেন্ট, ইট, বালু ও টাইলসের বিশ্বস্ত প্রতিষ্ঠান।</div>
+        <div id="spDesc" style="font-size:10.5px;color:#334155;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">রড, সিমেন্ট, ইট, বালু ও টাইলসের বিশ্বস্ত প্রতিষ্ঠান।</div>
       </div>
-      <a id="spCallBtn" href="tel:01700000000" style="background:#16a34a;color:#fff;text-decoration:none;padding:6px 10px;border-radius:7px;font-size:11.5px;font-weight:700 !important;white-space:nowrap;flex-shrink:0;">📞 কল</a>
+      <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+        <a id="spCallBtn" href="tel:01700000000" style="background:#0284c7;color:#fff;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700 !important;text-align:center;white-space:nowrap;">📞 কল</a>
+        <a id="spWaBtn" href="https://wa.me" target="_blank" style="background:#16a34a;color:#fff;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:10.5px;font-weight:700 !important;text-align:center;white-space:nowrap;">💬 WhatsApp</a>
+      </div>
     </div>
   </div>
 
@@ -1722,24 +1726,27 @@
       applyProf();
     })();
            // সহযোগী ব্যবসার বিজ্ঞাপন তালিকা (এখানে নতুন স্পন্সর যোগ বা পরিবর্তন করুন)
-    const sponsorAds = [
+       const sponsorAds = [
       {
-        tag: "প্রধান পরিবেশক",
+        tag: "প্রধান পরিবেশক" Crown Cement, GPH Ispat & KSRM Rod,
         title: "মেসার্স সুমন এন্টারপ্রাইজ",
-        desc: "সুলভ মূল্যে রড, সিমেন্ট, ইট, বালু ও পাথর। ফ্রি সাইট ডেলিভারি।",
-        phone: "01713219635"
+        desc: "সুলভ মূল্যে রড, সিমেন্ট, ইট, বালু, পাথর ও খোয়া বিক্রয়কারী।<br>🚚 ফ্রি সাইট ডেলিভারি সুবিধা।",
+        phone: "01713219635",
+        img: "./icon.png"
       },
       {
-        tag: "সহযোগী বিজ্ঞাপন",
-        title: "রংপুর ইলেকট্রিক ও স্যানিটারি হাউজ",
-        desc: "বাড়ির ওয়্যারিং তার, সুইচ, লাইট ও বাথরুম ফিটিংস পাইকারি দরে।",
-        phone: "01711000000"
+        tag: "নির্মাণ কাজ কন্ট্রাক্ট দিন,
+        title: "আনিছুর রহমান কনস্ট্রাকশন",
+        desc: "সাটারিং রড বার্নিং সহ যাবতীয় নির্মাণ কাজ করা হয়।<b>ঠিকানাঃ পূর্ব  শালবন মিস্ত্রিপাড়া রংপুর”,
+        phone: "০১৭৩৭৯০৮৫৪৬",
+        img: "./icon.png"
       },
       {
         tag: "বিজ্ঞাপন দিন",
         title: "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন!",
-        desc: "শত শত বাড়ির মালিক ও কন্ট্রাক্টরের কাছে পৌঁছাতে যোগাযোগ করুন।",
-        phone: "01700000000"
+        desc: "শত শত বাড়ির মালিক ও কন্ট্রাক্টরের কাছে পৌঁছাতে এখনি যোগাযোগ করুন।",
+        phone: "01774313577",
+        img: "./icon.png"
       }
     ];
 
@@ -1748,10 +1755,15 @@
       const card = document.getElementById('sponsorBannerCard');
       if (!card || !sponsorAds.length) return;
       const ad = sponsorAds[_spIdx % sponsorAds.length];
+      const cleanPhone = ad.phone.replace(/[^0-9]/g, '');
+      const waPhone = cleanPhone.startsWith('88') ? cleanPhone : '88' + cleanPhone;
+
       document.getElementById('spTag').innerText = ad.tag;
       document.getElementById('spTitle').innerText = ad.title;
-      document.getElementById('spDesc').innerText = ad.desc;
-      document.getElementById('spCallBtn').href = "tel:" + ad.phone;
+      document.getElementById('spDesc').innerHTML = ad.desc;
+      document.getElementById('spCallBtn').href = "tel:" + cleanPhone;
+      if (document.getElementById('spWaBtn')) document.getElementById('spWaBtn').href = "https://wa.me" + waPhone;
+      if (document.getElementById('spImg')) document.getElementById('spImg').src = ad.img || "./icon.png";
       document.getElementById('spDots').innerText = sponsorAds.map((_, i) => i === (_spIdx % sponsorAds.length) ? '●' : '○').join(' ');
       _spIdx++;
     }
