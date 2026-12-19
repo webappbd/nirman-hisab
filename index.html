@@ -229,9 +229,25 @@
 
       <div class="card">
         <div class="card-title"><span>📋 এই প্রজেক্টের লেনদেন তালিকা</span></div>
-        <div id="pList"></div>
+      <div id="pList"></div>
+      </div>
+
+      <!-- সহযোগী ব্যবসার বিজ্ঞাপন ব্যানার -->
+      <div id="sponsorBannerCard" class="card" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px solid #7dd3fc;padding:8px 10px !important;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:5px;margin-bottom:2px;">
+              <span id="spTag" style="font-size:9.5px;background:#0284c7;color:#fff;padding:1px 6px;border-radius:4px;font-weight:700 !important;">সহযোগী প্রতিষ্ঠান</span>
+              <span id="spDots" style="font-size:10px;color:#0284c7;">● ○ ○</span>
+            </div>
+            <div id="spTitle" style="font-size:13.5px !important;font-weight:700 !important;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">মেসার্স সুমন এন্টারপ্রাইজ</div>
+            <div id="spDesc" style="font-size:11px;color:#334155;line-height:1.3;">রড, সিমেন্ট, ইট, বালু ও টাইলসের বিশ্বস্ত প্রতিষ্ঠান।</div>
+          </div>
+          <a id="spCallBtn" href="tel:01700000000" style="background:#16a34a;color:#fff;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700 !important;white-space:nowrap;flex-shrink:0;">📞 কল</a>
+        </div>
       </div>
     </div>
+
 
     <!-- TAB 2: SEPARATE SHOP TAB -->
     <div id="tabShop" class="tab-sec">
@@ -1679,6 +1695,43 @@
       };
       applyProf();
     })();
+           // সহযোগী ব্যবসার বিজ্ঞাপন তালিকা (এখানে নতুন স্পন্সর যোগ বা পরিবর্তন করুন)
+    const sponsorAds = [
+      {
+        tag: "প্রধান পরিবেশক",
+        title: "মেসার্স সুমন এন্টারপ্রাইজ",
+        desc: "সুলভ মূল্যে রড, সিমেন্ট, ইট, বালু ও পাথর। ফ্রি সাইট ডেলিভারি।",
+        phone: "01700000000"
+      },
+      {
+        tag: "সহযোগী বিজ্ঞাপন",
+        title: "রংপুর ইলেকট্রিক ও স্যানিটারি হাউজ",
+        desc: "বাড়ির ওয়্যারিং তার, সুইচ, লাইট ও বাথরুম ফিটিংস পাইকারি দরে।",
+        phone: "01711000000"
+      },
+      {
+        tag: "বিজ্ঞাপন দিন",
+        title: "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন!",
+        desc: "শত শত বাড়ির মালিক ও কন্ট্রাক্টরের কাছে পৌঁছাতে যোগাযোগ করুন।",
+        phone: "01700000000"
+      }
+    ];
+
+    let _spIdx = 0;
+    function rotateSponsorBanner() {
+      const card = document.getElementById('sponsorBannerCard');
+      if (!card || !sponsorAds.length) return;
+      const ad = sponsorAds[_spIdx % sponsorAds.length];
+      document.getElementById('spTag').innerText = ad.tag;
+      document.getElementById('spTitle').innerText = ad.title;
+      document.getElementById('spDesc').innerText = ad.desc;
+      document.getElementById('spCallBtn').href = "tel:" + ad.phone;
+      document.getElementById('spDots').innerText = sponsorAds.map((_, i) => i === (_spIdx % sponsorAds.length) ? '●' : '○').join(' ');
+      _spIdx++;
+    }
+    rotateSponsorBanner();
+    setInterval(rotateSponsorBanner, 6000);
+
   </script>
 </body>
 </html>
