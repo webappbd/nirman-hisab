@@ -587,10 +587,12 @@
   </div>
     
   <script>
-    document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
-    const gsiScr = document.createElement("script");
-    gsiScr.src = ["https://accounts", "google", "com/gsi/client"].join(".");
-    gsiScr.async = true; gsiScr.defer = true; document.head.appendChild(gsiScr);
+     setTimeout(() => {
+      document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
+      const gsiScr = document.createElement("script");
+      gsiScr.src = ["https://accounts", "google", "com/gsi/client"].join(".");
+      gsiScr.async = true; gsiScr.defer = true; document.head.appendChild(gsiScr);
+    }, 2000);
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then(r => r.update()).catch(() => {});
