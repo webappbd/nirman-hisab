@@ -158,6 +158,9 @@
       pointer-events: auto;
     }
     @media print { #sponsorBannerWrap { display: none !important; } }
+    body { padding-bottom: 152px !important; }
+    #spTag { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 165px !important; display: inline-block !important; }
+    #spDesc { white-space: normal !important; line-height: 1.25 !important; -webkit-line-clamp: 2 !important; }
 
   </style>
 </head>
@@ -1732,25 +1735,26 @@
         title: "মেসার্স সুমন এন্টারপ্রাইজ",
         desc: "সুলভ মূল্যে রড, সিমেন্ট, ইট, বালু, পাথর ও খোয়া বিক্রয়কারী।<br>🚚 ফ্রি সাইট ডেলিভারি সুবিধা।",
         phone: "01713219635",
-        img: "./icon.png"
+        img: "./ad1.jpg"
       },
       {
         tag: "নির্মাণ কাজ কন্ট্রাক্ট দিন",
         title: "আনিছুর রহমান কনস্ট্রাকশন",
-        desc: "সাটারিং রড বার্নিং সহ যাবতীয় নির্মাণ কাজ করা হয়।<b>ঠিকানাঃ পূর্ব শালবন মিস্ত্রিপাড়া রংপুর",
-        phone: "০১৭৩৭৯০৮৫৪৬",
-        img: "./icon.png"
+        desc: "সাটারিং, রড বার্নিংসহ যাবতীয় নির্মাণ কাজ করা হয়।<br>ঠিকানাঃ পূর্ব শালবন মিস্ত্রিপাড়া রংপুর",
+        phone: "01737908546",
+       img: "./ad2.jpg"
       },
       {
         tag: "বিজ্ঞাপন দিন",
         title: "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন!",
         desc: "শত শত বাড়ির মালিক ও কন্ট্রাক্টরের কাছে পৌঁছাতে এখনি যোগাযোগ করুন।",
         phone: "01774313577",
-        img: "./icon.png"
+        img: "./ad3.jpg"
+
       }
     ];
 
-    let _spIdx = 0;
+        let _spIdx = 0;
     function rotateSponsorBanner() {
       const card = document.getElementById('sponsorBannerCard');
       if (!card || !sponsorAds.length) return;
@@ -1762,13 +1766,14 @@
       document.getElementById('spTitle').innerText = ad.title;
       document.getElementById('spDesc').innerHTML = ad.desc;
       document.getElementById('spCallBtn').href = "tel:" + cleanPhone;
-      if (document.getElementById('spWaBtn')) document.getElementById('spWaBtn').href = "https://wa.me" + waPhone;
+      if (document.getElementById('spWaBtn')) document.getElementById('spWaBtn').href = ["https://wa", "me/" + waPhone].join(".");
       if (document.getElementById('spImg')) document.getElementById('spImg').src = ad.img || "./icon.png";
       document.getElementById('spDots').innerText = sponsorAds.map((_, i) => i === (_spIdx % sponsorAds.length) ? '●' : '○').join(' ');
       _spIdx++;
     }
     rotateSponsorBanner();
     setInterval(rotateSponsorBanner, 6000);
+
 
   </script>
 </body>
