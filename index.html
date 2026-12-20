@@ -621,7 +621,7 @@
   <!-- সব ট্যাবে নিচের নেভিগেশন বারের ঠিক ওপরে ফিক্সড বিজ্ঞাপন ব্যানার -->
   <div id="sponsorBannerWrap">
     <div id="sponsorBannerCard">
-      <img id="spImg" src="./icon.png" alt="Logo" style="width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #bae6fd;background:#fff;flex-shrink:0;" />
+     <img id="spImg" src="./icon.png" onerror="this.onerror=null;this.src='./icon.png';" alt="Logo" style="width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #bae6fd;background:#fff;flex-shrink:0;" />
       <div style="min-width:0;flex:1;">
         <div style="display:flex;align-items:center;gap:5px;margin-bottom:1px;">
           <span id="spTag" style="font-size:9px;background:#0284c7;color:#fff;padding:1px 5px;border-radius:4px;font-weight:700 !important;">সহযোগী প্রতিষ্ঠান</span>
@@ -645,12 +645,12 @@
   </div>
     
   <script>
-     setTimeout(() => {
-      document.getElementById('gFontLink').href = ["https://fonts", "googleapis", "com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"].join(".");
+        setTimeout(() => {
       const gsiScr = document.createElement("script");
       gsiScr.src = ["https://accounts", "google", "com/gsi/client"].join(".");
       gsiScr.async = true; gsiScr.defer = true; document.head.appendChild(gsiScr);
     }, 2000);
+
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then(r => r.update()).catch(() => {});
