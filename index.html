@@ -1112,23 +1112,24 @@
 
     window._shopMemoCart = window._shopMemoCart || [];
 
-    function renderShopMemoCart() {
+       function renderShopMemoCart() {
       const box = document.getElementById('shopMemoCartList');
       if (!box) return;
       if (!window._shopMemoCart.length) { box.innerHTML = ''; return; }
       box.innerHTML = window._shopMemoCart.map((it, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:4px 7px;border-radius:6px;border:1px solid #bae6fd;margin-top:4px;font-size:11.5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:5px 8px;border-radius:6px;border:1px solid #bae6fd;margin-top:4px;font-size:12px;">
           <span><b>${it.cat}</b> (${it.qty.toLocaleString('bn-BD')} ${it.unit} × ৳${it.rate})</span>
-          <div style="display:flex;align-items:center;gap:5px;">
+          <div style="display:flex;align-items:center;gap:6px;">
             <b style="color:#0284c7;">৳ ${it.sub.toLocaleString('bn-BD')}</b>
-            <button type="button" onclick="removeShopMemoItem(${idx})" style="border:none;background:#fee2e2;color:#dc2626;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer;">✕</button>
+            <button type="button" onclick="removeShopMemoItem(${idx})" title="ভুল হলে বাদ দিন" style="border:none;background:#fee2e2;color:#dc2626;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700 !important;cursor:pointer;">✕ বাদ</button>
           </div>
         </div>
       `).join('');
     }
 
     function addShopMemoItem() {
-      const itemCat = document.getElementById('sItemCatSelect').value;
+      const catSel = document.getElementById('sItemCatSelect');
+      const itemCat = catSel.value;
       const catObj = db.sCatObjs.find(c => c.name === itemCat);
       const unit = catObj ? catObj.unit : '';
       const qty = Number(document.getElementById('sItemQty').value) || 0;
@@ -1140,8 +1141,12 @@
       document.getElementById('sItemQty').value = '';
       renderShopMemoCart();
       calcShopAutoTotal();
-    }
 
+      // স্বয়ংক্রিয়ভাবে ক্যাটাগরি ড্রপডাউন ওপেন করার জন্য
+      catSel.focus();
+      try { if (typeof catSel.showPicker === 'function') catSel.showPicker(); } catch (e) {}
+    }
+       
     function removeShopMemoItem(idx) {
       window._shopMemoCart.splice(idx, 1);
       renderShopMemoCart();
@@ -1802,16 +1807,16 @@
       {
         tag: "নির্মাণ কাজ কন্ট্রাক্ট দিন",
         title: "আনিছুর রহমান কনস্ট্রাকশন",
-        desc: "সাটারিং, রড বার্নিংসহ যাবতীয় নির্মাণ কাজ করা হয়।<br>ঠিকানাঃ পূর্ব শালবন মিস্ত্রিপাড়া রংপুর",
+        desc: "সাটারিং, রড বার্নিংসহ যাবতীয় নির্মাণ কাজ করা হয়। পূর্ব শালবন, মিস্ত্রিপাড়া রংপুর",
         phone: "01737908546",
-       img: "./ad2.jpg"
+       img: "./icon.png"
       },
       {
         tag: "বিজ্ঞাপন দিন",
         title: "আপনার ব্যবসার বিজ্ঞাপন এখানে দিন!",
         desc: "শত শত বাড়ির মালিক ও কন্ট্রাক্টরের কাছে পৌঁছাতে এখনি যোগাযোগ করুন।",
         phone: "01774313577",
-        img: "./ad2.jpg"
+        img: "./icon.png"
 
       }
     ];
