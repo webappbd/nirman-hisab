@@ -1110,13 +1110,13 @@
       document.getElementById('lblShopAmt').innerText = isBuy ? 'মোট বিল / টাকা (৳)' : 'পরিশোধিত টাকা (৳)';
     }
 
-       let _shopMemoCart = [];
+    window._shopMemoCart = window._shopMemoCart || [];
 
     function renderShopMemoCart() {
       const box = document.getElementById('shopMemoCartList');
       if (!box) return;
-      if (!_shopMemoCart.length) { box.innerHTML = ''; return; }
-      box.innerHTML = _shopMemoCart.map((it, idx) => `
+      if (!window._shopMemoCart.length) { box.innerHTML = ''; return; }
+      box.innerHTML = window._shopMemoCart.map((it, idx) => `
         <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:4px 7px;border-radius:6px;border:1px solid #bae6fd;margin-top:4px;font-size:11.5px;">
           <span><b>${it.cat}</b> (${it.qty.toLocaleString('bn-BD')} ${it.unit} × ৳${it.rate})</span>
           <div style="display:flex;align-items:center;gap:5px;">
@@ -1136,26 +1136,27 @@
       if (qty <= 0 || rate <= 0) return alert('মালের পরিমাণ ও দর লিখুন!');
 
       if (catObj) catObj.lastRate = rate;
-      _shopMemoCart.push({ cat: itemCat, unit, qty, rate, sub: Math.round(qty * rate) });
+      window._shopMemoCart.push({ cat: itemCat, unit, qty, rate, sub: Math.round(qty * rate) });
       document.getElementById('sItemQty').value = '';
       renderShopMemoCart();
       calcShopAutoTotal();
     }
 
     function removeShopMemoItem(idx) {
-      _shopMemoCart.splice(idx, 1);
+      window._shopMemoCart.splice(idx, 1);
       renderShopMemoCart();
       calcShopAutoTotal();
     }
 
     function calcShopAutoTotal() {
-      const cartSum = _shopMemoCart.reduce((a, b) => a + b.sub, 0);
+      const cart = window._shopMemoCart || [];
+      const cartSum = cart.reduce((a, b) => a + b.sub, 0);
       const q = Number(document.getElementById('sItemQty').value) || 0;
       const r = Number(document.getElementById('sItemRate').value) || 0;
       const curSub = (q > 0 && r > 0) ? Math.round(q * r) : 0;
       const grand = cartSum + curSub;
       if (grand > 0) document.getElementById('sAmt').value = grand;
-      else if (_shopMemoCart.length === 0) document.getElementById('sAmt').value = '';
+      else if (cart.length === 0) document.getElementById('sAmt').value = '';
     }
 
     function saveProjectEntry() {
@@ -1211,7 +1212,7 @@
         const itemQty = Number(document.getElementById('sItemQty').value) || 0;
         const itemRate = Number(document.getElementById('sItemRate').value) || 0;
 
-        const allItems = [..._shopMemoCart];
+        const allItems = [...window._shopMemoCart];
         if (itemQty > 0 && itemRate > 0) {
           if (catObj) catObj.lastRate = itemRate;
           allItems.push({ cat: itemCat, unit: itemUnit, qty: itemQty, rate: itemRate, sub: Math.round(itemQty * itemRate) });
@@ -1243,7 +1244,7 @@
           db.pEntries.unshift({ id: entryId + 51, pid: activeProjectId, type: 'exp', date, cat: `🏪 ${obj ? obj.name : 'দোকান'}: ${payNote}`, amt: cashPaid, linkedLedgerId: payId });
         }
 
-        _shopMemoCart = [];
+        window._shopMemoCart = [];
         renderShopMemoCart();
         document.getElementById('sItemQty').value = '';
         document.getElementById('sCashPaid').value = '';
