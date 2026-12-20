@@ -288,7 +288,7 @@
           </div>
         </div>
 
-        <div id="shopBuyItemBox" style="background:#f0f9ff;padding:8px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:7px;">
+               <div id="shopBuyItemBox" style="background:#f0f9ff;padding:8px;border-radius:8px;border:1px solid #bae6fd;margin-bottom:7px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <label style="margin:0;color:#0369a1;font-weight:700 !important;">মালের ক্যাটাগরি</label>
             <button type="button" class="btn-chip" style="padding:1px 6px;font-size:10px;" onclick="openManageModal('scat')">+ ক্যাটাগরি</button>
@@ -298,6 +298,8 @@
             <div><label>পরিমাণ (<span id="lblShopDispUnit" style="color:#0284c7;font-weight:700 !important;">বস্তা</span>)</label><input type="number" id="sItemQty" placeholder="50" oninput="calcShopAutoTotal()" style="margin-bottom:0;" /></div>
             <div><label>দর (প্রতি <span id="lblShopRateUnit">বস্তা</span> ৳)</label><input type="number" id="sItemRate" placeholder="530" oninput="calcShopAutoTotal()" style="margin-bottom:0;" /></div>
           </div>
+          <button type="button" onclick="addShopMemoItem()" style="width:100%;margin-top:6px;background:#e0f2fe;color:#0369a1;border:1px dashed #0284c7;padding:5px;border-radius:7px;font-size:12px;font-weight:700 !important;cursor:pointer;">➕ মেমোতে আরও মাল যোগ করুন (রড/সিমেন্ট/ইট)</button>
+          <div id="shopMemoCartList" style="margin-top:5px;"></div>
         </div>
 
         <div class="grid-2">
@@ -1108,10 +1110,52 @@
       document.getElementById('lblShopAmt').innerText = isBuy ? 'মোট বিল / টাকা (৳)' : 'পরিশোধিত টাকা (৳)';
     }
 
+       let _shopMemoCart = [];
+
+    function renderShopMemoCart() {
+      const box = document.getElementById('shopMemoCartList');
+      if (!box) return;
+      if (!_shopMemoCart.length) { box.innerHTML = ''; return; }
+      box.innerHTML = _shopMemoCart.map((it, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:4px 7px;border-radius:6px;border:1px solid #bae6fd;margin-top:4px;font-size:11.5px;">
+          <span><b>${it.cat}</b> (${it.qty.toLocaleString('bn-BD')} ${it.unit} × ৳${it.rate})</span>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <b style="color:#0284c7;">৳ ${it.sub.toLocaleString('bn-BD')}</b>
+            <button type="button" onclick="removeShopMemoItem(${idx})" style="border:none;background:#fee2e2;color:#dc2626;border-radius:4px;padding:1px 5px;font-size:10px;cursor:pointer;">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addShopMemoItem() {
+      const itemCat = document.getElementById('sItemCatSelect').value;
+      const catObj = db.sCatObjs.find(c => c.name === itemCat);
+      const unit = catObj ? catObj.unit : '';
+      const qty = Number(document.getElementById('sItemQty').value) || 0;
+      const rate = Number(document.getElementById('sItemRate').value) || 0;
+      if (qty <= 0 || rate <= 0) return alert('মালের পরিমাণ ও দর লিখুন!');
+
+      if (catObj) catObj.lastRate = rate;
+      _shopMemoCart.push({ cat: itemCat, unit, qty, rate, sub: Math.round(qty * rate) });
+      document.getElementById('sItemQty').value = '';
+      renderShopMemoCart();
+      calcShopAutoTotal();
+    }
+
+    function removeShopMemoItem(idx) {
+      _shopMemoCart.splice(idx, 1);
+      renderShopMemoCart();
+      calcShopAutoTotal();
+    }
+
     function calcShopAutoTotal() {
+      const cartSum = _shopMemoCart.reduce((a, b) => a + b.sub, 0);
       const q = Number(document.getElementById('sItemQty').value) || 0;
       const r = Number(document.getElementById('sItemRate').value) || 0;
-      if (q > 0 && r > 0) document.getElementById('sAmt').value = Math.round(q * r);
+      const curSub = (q > 0 && r > 0) ? Math.round(q * r) : 0;
+      const grand = cartSum + curSub;
+      if (grand > 0) document.getElementById('sAmt').value = grand;
+      else if (_shopMemoCart.length === 0) document.getElementById('sAmt').value = '';
     }
 
     function saveProjectEntry() {
@@ -1160,28 +1204,47 @@
       const obj = (kind === 'shop' ? db.shops : db.mistries).find(x => x.id === targetId);
 
       if (kind === 'shop' && type === 'buy') {
+        const cashPaid = Number(document.getElementById('sCashPaid').value) || 0;
         const itemCat = document.getElementById('sItemCatSelect').value;
         const catObj = db.sCatObjs.find(c => c.name === itemCat);
         const itemUnit = catObj ? catObj.unit : '';
         const itemQty = Number(document.getElementById('sItemQty').value) || 0;
         const itemRate = Number(document.getElementById('sItemRate').value) || 0;
-        const cashPaid = Number(document.getElementById('sCashPaid').value) || 0;
 
-        if (catObj && itemRate > 0) catObj.lastRate = itemRate;
-
-        const qtyTag = itemQty > 0 ? ` (${itemQty.toLocaleString('bn-BD')} ${itemUnit}${itemRate > 0 ? ' × ৳' + itemRate : ''})` : '';
-        const finalNote = `${itemCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
-
-        db.lEntries.unshift({ id: entryId, pid: activeProjectId, kind: 'shop', targetId, type: 'buy', date, itemCat, itemQty, itemUnit, itemRate, rawNote, note: finalNote, amt });
-
-        if (cashPaid > 0) {
-          const payId = entryId + 1;
-          const extraTag = cashPaid > amt ? ` (বকেয়াসহ অগ্রিম পরিশোধ)` : '';
-          const payNote = `নগদ পরিশোধ (${itemCat})${extraTag}`;
-          db.lEntries.unshift({ id: payId, pid: activeProjectId, kind: 'shop', targetId, type: 'paid', date, note: payNote, amt: cashPaid });
-          db.pEntries.unshift({ id: entryId + 2, pid: activeProjectId, type: 'exp', date, cat: `🏪 ${obj ? obj.name : 'দোকান'}: ${payNote}`, amt: cashPaid, linkedLedgerId: payId });
+        const allItems = [..._shopMemoCart];
+        if (itemQty > 0 && itemRate > 0) {
+          if (catObj) catObj.lastRate = itemRate;
+          allItems.push({ cat: itemCat, unit: itemUnit, qty: itemQty, rate: itemRate, sub: Math.round(itemQty * itemRate) });
         }
 
+        if (allItems.length > 1) {
+          allItems.forEach((it, idx) => {
+            const qtyTag = ` (${it.qty.toLocaleString('bn-BD')} ${it.unit} × ৳${it.rate})`;
+            const noteTxt = `${it.cat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
+            db.lEntries.unshift({ id: entryId + idx, pid: activeProjectId, kind: 'shop', targetId, type: 'buy', date, itemCat: it.cat, itemQty: it.qty, itemUnit: it.unit, itemRate: it.rate, rawNote, note: noteTxt, amt: it.sub });
+          });
+        } else {
+          const single = allItems[0];
+          const uCat = single ? single.cat : itemCat;
+          const uUnit = single ? single.unit : itemUnit;
+          const uQty = single ? single.qty : itemQty;
+          const uRate = single ? single.rate : itemRate;
+          if (catObj && uRate > 0) catObj.lastRate = uRate;
+          const qtyTag = uQty > 0 ? ` (${uQty.toLocaleString('bn-BD')} ${uUnit}${uRate > 0 ? ' × ৳' + uRate : ''})` : '';
+          const finalNote = `${uCat}${qtyTag}${rawNote ? ' - ' + rawNote : ''}`;
+          db.lEntries.unshift({ id: entryId, pid: activeProjectId, kind: 'shop', targetId, type: 'buy', date, itemCat: uCat, itemQty: uQty, itemUnit: uUnit, itemRate: uRate, rawNote, note: finalNote, amt });
+        }
+
+        if (cashPaid > 0) {
+          const payId = entryId + 50;
+          const extraTag = cashPaid > amt ? ` (বকেয়াসহ অগ্রিম পরিশোধ)` : '';
+          const payNote = `নগদ পরিশোধ${extraTag}${rawNote ? ' - ' + rawNote : ''}`;
+          db.lEntries.unshift({ id: payId, pid: activeProjectId, kind: 'shop', targetId, type: 'paid', date, note: payNote, amt: cashPaid });
+          db.pEntries.unshift({ id: entryId + 51, pid: activeProjectId, type: 'exp', date, cat: `🏪 ${obj ? obj.name : 'দোকান'}: ${payNote}`, amt: cashPaid, linkedLedgerId: payId });
+        }
+
+        _shopMemoCart = [];
+        renderShopMemoCart();
         document.getElementById('sItemQty').value = '';
         document.getElementById('sCashPaid').value = '';
         document.getElementById('sNote').value = '';
@@ -1199,6 +1262,7 @@
       }
       saveDB();
     }
+
 
     function delLEntry(id) {
       if (!confirm('মুছে ফেলবেন?')) return;
